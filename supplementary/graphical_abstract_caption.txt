@@ -1,0 +1,7 @@
+Coalition readiness in multi-robot rendezvous
+
+Research overview for the project repository. This illustration and its caption are separate from the manuscript submission package.
+
+A lift and a gripper can serve a station together. For an idle robot, the strict policy first considers whether the idle pool and reliable reservations can cover the skills required at each eligible station. The central strips illustrate the full task input and two ways to keep 16 legal tasks when the candidate limit is exceeded. The grey first slot is retained. Rate ranks by estimated completion rate and ETA by predicted arrival, both after readiness. The points give mean tasks completed by 120 s over 20 simulated missions and five fits of the same strict policy at 150 robots and 500 tasks. The dashed line marks the classical PCFA comparator (330.40). The scene and candidate patterns are illustrative.
+
+The original scene was modelled and rendered in Blender 5.2.2. Native PowerPoint shapes and data marks were assembled with Python. OpenAI Codex (GPT-6) assisted with the modelling and drawing scripts. No image-generation model supplied the scene or the data marks.

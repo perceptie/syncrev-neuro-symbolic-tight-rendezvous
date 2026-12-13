@@ -49,3 +49,18 @@ for model in (S,U,'pcfa'):
         diff=a[key+'_v']-a[key+'_p']
         print(model,mode,'pairs',len(a),'zero sends',int(no.sum()),'unequal outcomes',int((diff[no]!=0).sum()),
               'total / no-send / sent',*(round(float(d.sum()/len(a)),6) for d in (diff,diff[no],diff[~no])))
+
+print('Complete budget sweep. Mean capped return (s), including all seven protocols.')
+for model in (U,'pcfa'):
+    b=sub(suite='budget',model=model)
+    assert not b.duplicated(['mission','train','gate','protocol','budget']).any()
+    by_fit=b.groupby(['protocol','budget','mission','train'],dropna=False)
+    for pr in b.protocol.unique():
+        assert by_fit.size().loc[pr].eq(3 if pr.startswith('learned_') else 1).all()
+    by_mission=by_fit.time.mean().groupby(level=[0,1,2]).mean()
+    summaries=by_mission.groupby(level=[0,1])
+    assert summaries.size().eq(100).all()
+    results=summaries.mean().unstack('budget')
+    assert results.shape==(7,5)
+    print(model)
+    print(results.round(4).to_string())

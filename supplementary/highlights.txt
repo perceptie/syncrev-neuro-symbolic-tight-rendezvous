@@ -1,5 +1,5 @@
-Coalition readiness determines when an idle robot may wait.
-One graph policy serves both a fixed work horizon and a full return mission.
-At 150 robots, a 16-task shortlist adds 43.77 completions for the strict policy.
-Robots price a blocked gate using their own travel time to reach it.
-In simulation, the severe-alert protocol raises full returns from 56.4% to 75.2%.
+Idle skills and reliable reservations determine when a robot may wait
+Strict dispatch leads nonprivileged learners on four mean capped return-time tests
+No fixed ranking explains all three choices in 632 of 8,370 shortlist tests
+At 150 robots, shortlists raise both average throughput and on-site waiting
+Severe alerts with soft routing cut secondary contacts in 100 missions and time in 84

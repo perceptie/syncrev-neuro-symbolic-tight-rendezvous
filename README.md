@@ -1,71 +1,79 @@
-# SyncRev
-
-**Learning when to commit in multi-robot rendezvous under uncertain arrivals**
+# Coalition readiness in graph policies for multi-robot rendezvous under uncertain arrivals
 
 [Zixi Wang](https://orcid.org/0009-0005-0050-1598) and [Weimin Wu](https://orcid.org/0000-0002-1958-1920) · Zhejiang University
 
-[Technical supplement](supplementary/supplement.pdf) · [Highlights](supplementary/highlights.txt) · [Numerical results](data/analysis/) · [Experiment guide](code/dispatch/README.md) · [Citation](CITATION.cff)
+[Technical supplement](supplementary/supplement.pdf) · [Highlights](supplementary/highlights.txt) · [Visual overview and tool disclosure](supplementary/graphical_abstract_caption.txt) · [Experiment guide](code/dispatch/README.md) · [Citation](CITATION.cff)
 
-![A lift and a gripper need to arrive together. A readiness test constrains waiting. The same strict graph policy completes more work with a shortlist at 150 robots.](figures/graphical_abstract.png)
+**SyncRev** checks whether idle robots and reliable reservations can cover a task's skill requirements. This determines when a robot may wait and helps select tasks for the graph policy.
 
-A free robot can waste time at an empty station or hold up a team that needs just one more skill. SyncRev tests which teams can form before a graph policy ranks tasks. The same test helps order candidates for a large fleet. At a blocked gate, a warning lets each recipient choose between waiting and taking a detour.
+![A lift and a gripper must meet. The chart compares the full graph with two shortlists of 16 tasks.](figures/graphical_abstract.png)
 
-The reported results come from simulation. The strict policy has the shortest mean capped return time among nonprivileged learned policies on four stochastic tests. At 150 robots the arrival shortlist adds 43.77 tasks for that policy. The classical PCFA adaptation still completes more. On 100 corridor missions the strict policy with the eight-slot severe-alert protocol reduces secondary contacts on all 100 after averaging across seeds. It cuts capped time on 84.
+The visual overview above is for project communication. It was assembled in Blender and editable PowerPoint using scripts written with Codex assistance. It is separate from the submission package.
 
-## Reproduce the archived comparisons
+All results come from simulation. The strict policy (S) had the lowest mean capped return time among learned schedulers without privileged observations on four stochastic benchmarks.
 
-Use a fresh Python 3.11 or 3.12 environment at the repository root. No GPU, training or robotics simulator is needed for this step. The checksums apply to the distributed files before any local regeneration.
+At 150 robots and 500 tasks, we held S's weights fixed and replaced the full graph with a shortlist of 16 tasks ranked by predicted arrival (ETA). On average, S completed **43.77 more tasks in 120 s** and waited **9.01 s longer per robot** on site. Both rose on all 20 missions after averaging over five fits. Mean completions reached 291.18 with ETA and 330.40 with the classical PCFA comparator.
+
+## Verify the release and rebuild the results
+
+Use a fresh Python 3.12 environment and **Liberation Sans** for the figures. Run from the repository root. On Linux replace the first command with `sha256sum -c SHA256SUMS`.
 
 ```bash
 shasum -a 256 -c SHA256SUMS
 python -m pip install -r requirements-analysis.txt
-python analysis/paired.py
-python analysis/diagnostics.py
-python analysis/sensitivity.py
-python analysis/timing.py
-python analysis/bounds.py
+unset PYTHONOPTIMIZE
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+mkdir -p tmp
+python analysis/replay_summary.py
+python analysis/certify.py
+python analysis/consistency.py
 python analysis/tables.py --out tmp/tables
 python figures/results.py --out tmp/plots
-python theory/verify_v3_theory.py
 ```
 
-On Linux, `sha256sum -c SHA256SUMS` is equivalent. The figure and table scripts reuse the mission records, exported probe and timing summaries, and aggregated training curves. The supplement contains its tables inline and builds independently with `latexmk -pdf supplement.tex` in `supplementary/` using elsarticle and the standard TeX Live packages.
+The archived records and execution flags yield **18 LaTeX tables** (7 main and 11 supplementary, including one derived from the simulator configuration) and Figures 4–8 and S1–S2 (PDF and PNG). To build the supplement separately with TeX Live and `elsarticle`, run `(cd supplementary && latexmk -pdf -outdir=../tmp/supplement supplement.tex)`.
 
-| Question | Evidence and analysis |
-|---|---|
-| Which teams can form and which actors finish? | Tables 1–3, S1 and Figure 4. Compare joint-mode strict S (`tgsr_mixed_strict`), permissive U (`tgsr_mixed`) and strict Horizon H* (`tgsr_strict_h`). |
-| What changes when a large graph is cropped? | Figure 5, Tables S2–S3, [selection](data/selected_sparse.json), [probes](data/analysis/probe_summary.json) and [timings](data/analysis/latency_pooled.json). ETA and rate use the same limit of 16. |
-| Does avoiding a closure save time? | Figures 6–7, Tables 4–5 and S4–S6. Pair the same missions under severe alerts and passive execution. Keep timeouts at 360 s. |
-| Does the result transfer to rigid bodies? | Figure 8, Tables 6 and S7. Fixed-public-map and shared-gate tests use different missions. No physical robot is involved. |
-| Why can recovery terminate? | [Proofs](supplementary/supplement.pdf), [stress records](data/stress/stress_960.json) and [finite checks](analysis/bounds.py). The tighter launch bound reuses the same runs. |
+For Figures 1–3 and the graphical abstract, run `python figures/diagrams.py` with LibreOffice's `soffice` on the path. **Use a disposable copy** because this overwrites [editable PowerPoint files and PDFs](figures/). Optionally rebuild the station illustration first with Blender 5.2 via `blender --background --factory-startup --python figures/scene.py`.
 
-### Reading the data
+## Replay the initial decisions
 
-* [missions.csv.gz](analysis/missions.csv.gz) holds 175,890 outcomes. Core contributes 46,190 including 3,000 validation cases, corridors 120,300 and PyBullet 9,400. The remaining 1,200 corridor records are deletion baselines. [deletions.csv.gz](analysis/deletions.csv.gz) contains their 7,667 individual message interventions. Repeated defaults in sweeps share cases. Row counts are not independent sample sizes.
-* Filter by `suite` and design factors before grouping by `mission`. The actor seed is `train` and the learned sender seed is `gate`. Blank fields depend on the design. `wt` is weighted work. For Return (`makespan`), `time` is capped seconds and `success` records completion and return. In the corridor and shared-gate tests `contacts` counts distinct secondary robot encounters per closure summed over the mission. `sent` is the recorded communication count where supplied. `ready` and `stays` are ready opportunities and voluntary waits, with `partial` and `partial_stays` for the remaining eligible turns.
-* [paired.py](analysis/paired.py) averages over replicates within each mission and uses 100,000 mission resamples with seed 271828. Deletion estimates divide the resampled sum of changes by the resampled number of deletions. Mission identifiers are sorted here. The original [statistical archive](data/analysis/statistics.json.gz) used encounter order for deletion clusters, which can slightly shift finite bootstrap endpoints. [sensitivity.py](analysis/sensitivity.py) also resamples matched training seeds using seed 314159. These are exploratory marginal intervals. [diagnostics.py](analysis/diagnostics.py) reconstructs waiting denominators, seed means, message counts and the contribution of each pair of return outcomes to the overall time difference.
-* In the shared-gate comparisons, passive execution starts with zero slots. Enabling the alert budget changes task inputs and can enable extra turns even with no sends. For U in rigid-body Return, 108 of 200 pairs have no sends on either side. In 69 of those pairs the outcomes differ. The overall 19.83 s mean saving compares complete protocols. Grouping by realized traffic cannot identify the effect of information alone. Run [diagnostics.py](analysis/diagnostics.py) for the decomposition.
-* The [original checks](theory/) retain the original experiment's numbering. They test algebra, sampled attention graphs and simulated single-decision costs. The analytical arguments and assumptions in the current supplement govern the results. In particular a check on a silent-channel identity does not validate a history-dependent posterior. [timing.py](analysis/timing.py) compares pooled calls on the one common 150-robot timing mission using [the projected latencies](analysis/timing.csv.gz). The [parity audit](data/analysis/trajectory_parity.json) records one FP32 mismatch out of 230 CPU/GPU pairs. A separate FP64 diagnostic does not change this result.
+The [paired rows](analysis/replay.csv.gz) and [slot scores](analysis/replay.npz) compare filtering full-graph scores with scoring the shortened graph again. The replay freezes each initial ledger without applying actions.
 
-### Editable diagrams
+Across five scales, 130 ledgers × 8 focal robots × 3 policies × 5 fits × 2 rankings yield **31,200 paired rows**. Only 16,740 rows involved actual cropping. Matching the full graph, ETA and Rate (estimated completion rate) on the same observation, policy and fit gives 8,370 triples with both inputs shortened. In **632 triples**, no fixed ordering reproduces all three choices.
 
-In a disposable checkout, run `python figures/diagrams.py` with Arial and LibreOffice's `soffice` on the path. It rewrites the PowerPoint and PDF versions of Figures 1–3 and the graphical abstract. The timeline and network use native shapes. The station is an illustrative render, separate from the experimental simulator. To regenerate that image and its annotation coordinates first run `blender --background --factory-startup --python figures/scene.py` with Blender 5.2. PDF metadata, fonts and rasterization can vary by platform.
-
-## Build and run the simulator
-
-Use Python 3.11 with a C++17 compiler and Make. Select an appropriate PyTorch build for your hardware and install [runtime requirements](requirements.txt). Keep assertions enabled.
+For fresh inference with the [15 actors](models/), add Make and a C++17 compiler. Keep the single-thread settings above. No PyTorch, PyBullet or GPU is needed.
 
 ```bash
-python -m pip install -r requirements.txt
-make -B -C code test PYTHON=python
-export PYTHONPATH="$PWD/code:$PWD/code/experiments"
-python code/experiments/run_v3_train.py --plan
-python code/dispatch/prepare_core.py plan
-python code/dispatch/matrix.py plan
+make -C code native
+python analysis/replay.py --first --out tmp/first.csv.gz
 ```
 
-The [full run guide](code/dispatch/README.md) specifies Linux, device selection, training, required evaluation stages, input generation, checks and packaging. The original experiment used 107 training runs. The [15 exported actors](models/) and [six sender fits](data/push_training/) are a subset of the assets required for a fresh run. The full training logs, intermediate weights and raw execution archives are outside this repository. The `v3` identifiers preserve the experimental design. The revised analysis uses those same observations.
+`--first` checks one ledger per scale (1,200 rows). Expect zero disagreements across [1,800 archived actions](data/analysis/probe_summary.json). The stability and ordering checks require the full replay and its companion `tmp/replay.npz`. The first eight observations per ledger are evaluated without applying the preceding actions. All eligible tasks are initially ready. This comparison tests selection within that class.
 
-After a complete new run, `python analysis/extract.py --source runs --out tmp/projected` produces new compact records from the three cell directories. Keep these separate from the released records. For a fresh analysis, use a separate checkout with the new CSVs in `analysis/` and the corresponding summaries in `data/`. Do not mix training or evaluation generations.
+```bash
+python analysis/replay.py --out tmp/replay.csv.gz
+python analysis/certify.py --file tmp/replay.csv.gz
+python analysis/consistency.py --file tmp/replay.csv.gz
+```
+
+## Read the mission comparisons
+
+[175,890 rows](analysis/missions.csv.gz) cover 46,190 core runs including validation, 120,300 corridor records and 9,400 PyBullet runs. The corridor sweeps reuse 24,600 reference rows, leaving 95,700 distinct combinations of settings, missions and seeds. The fixed-layout and shared-gate physics tests use different depot criteria, as detailed in the supplement. Within each design, average fits before pairing missions. The fields `wt` and `awt` give completed weight and on-site waiting per robot. The standard Return tests count timeouts at 360 s. In the timing projection, the legacy `decision` column indexes evaluation calls, including re-evaluations with one reply withheld. Resample the [7,667 message deletions](analysis/deletions.csv.gz) by mission.
+
+With S, severe alerts and SoftBayes reduced secondary contacts on all 100 corridor missions and shortened capped return time on 84. This compares the eight-slot protocol with passive execution. The budget can affect decisions even without transmissions.
+
+| Analysis | Commands |
+| --- | --- |
+| Paired outcomes and disruption penalties | `python analysis/paired.py` and `python analysis/contrasts.py` |
+| Waiting, alerts and sensitivity to training seeds | `python analysis/diagnostics.py` and `python analysis/sensitivity.py` |
+| 186,922 timed policy calls including reply checks on one common 150-robot mission | `python analysis/timing.py` |
+| Finite checks and symbolic identities | `python analysis/bounds.py` and `python theory/verify_v3_theory.py` |
+
+The 95% intervals use 100,000 mission resamples (seed 271828). Crossed intervals independently resample matched fits (seed 314159). The [CPU/GPU comparison](data/analysis/trajectory_parity.json) matched 229 of 230 FP32 trajectories.
+
+## Run new experiments
+
+Use a separate Linux checkout and follow the [experiment guide](code/dispatch/README.md) for Python 3.11, [runtime dependencies](requirements.txt), CUDA training and evaluation. The exported actors and [six sender fits](data/push_training/) cover only part of the design, which requires 107 training runs. After a complete run, keep new records separate with `python analysis/extract.py --source runs --out tmp/projected`. The distributed analysis uses compact projections. Full cell archives and the remaining training checkpoints are not required to reproduce the tables or figures.
 
 The software is distributed under the [MIT license](LICENSE).

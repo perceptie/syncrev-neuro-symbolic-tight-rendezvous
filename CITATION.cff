@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, checkpoints, or datasets in your research, please cite the accompanying manuscript."
-title: "Learning when to commit in multi-robot rendezvous under uncertain arrivals"
+title: "Coalition readiness in graph policies for multi-robot rendezvous under uncertain arrivals"
 type: software
 authors:
   - family-names: Wang
@@ -15,8 +15,9 @@ repository-code: "https://github.com/perceptie/syncrev-neuro-symbolic-tight-rend
 license: MIT
 keywords:
   - multi-robot task allocation
-  - neuro-symbolic reinforcement learning
+  - coalition readiness
+  - multi-agent reinforcement learning
   - heterogeneous graph transformer
   - tight rendezvous
-  - sparse attention scaling
+  - candidate selection
   - event-triggered hazard communication

@@ -4,10 +4,11 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{graphicx}
+\usepackage{flushend}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\renewcommand{\ttdefault}{cmtt}
-\renewcommand{\texttt}[1]{{\fontencoding{OT1}\fontfamily{cmtt}\fontseries{m}\fontshape{n}\selectfont #1}}
+\renewcommand{\ttdefault}{lmtt}
 \usepackage{microtype}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \pdfstringdefDisableCommands{\def\corref#1{}\def\cnotenum#1{}}
@@ -16,11 +17,11 @@
 
 \journal{Neurocomputing}
 \raggedbottom
-\setlength{\dbltextfloatsep}{7pt plus 1pt minus 1pt}
-\setlength{\dblfloatsep}{7pt plus 1pt minus 1pt}
-\renewcommand{\dbltopfraction}{0.89}
-\renewcommand{\textfraction}{0.10}
-\setcounter{dbltopnumber}{3}
+\setlength{\dbltextfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{5pt plus 1pt minus 1pt}
+\renewcommand{\dbltopfraction}{0.94}
+\renewcommand{\textfraction}{0.05}
+\setcounter{dbltopnumber}{4}
 \AtBeginDocument{\setlength{\abovedisplayskip}{2.5pt}\setlength{\belowdisplayskip}{2.5pt}\linespread{0.97}\selectfont}
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep2\p@\@plus1\p@\relax\trivlist\item[\hskip\labelsep\itshape#1\@addpunct{.}]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
@@ -28,6 +29,7 @@
 
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thealgorithm}{S\arabic{algorithm}}
 \renewcommand{\thesection}{\Alph{section}}
 
@@ -37,149 +39,314 @@
 \newcommand{\HGCM}{\textup{\textsc{HGCM}}}
 \newcommand{\SyncRev}{\textup{\textsc{SyncRev}}}
 
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\WT}{\mathrm{WT}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\figwide}[3]{\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{../figures/#1.pdf}\caption{#2}\label{fig:#3}\end{figure*}}
 \begin{document}
 
 \begin{frontmatter}
-\title{Online supplement\\[3pt]Learning when to commit in multi-robot rendezvous under uncertain arrivals}
+\title{Online supplement\\Coalition readiness in graph policies for multi-robot rendezvous under uncertain arrivals}
 \author[zju]{\href{https://orcid.org/0009-0005-0050-1598}{Zixi Wang}}\ead{zixi.wang@zju.edu.cn}
 \author[zju]{\href{https://orcid.org/0000-0002-1958-1920}{Weimin Wu}\corref{cor1}}\ead{wmwu@iipc.zju.edu.cn}
 \cortext[cor1]{Corresponding author.}
 \address[zju]{State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, College of Control Science and Engineering, Zhejiang University, Hangzhou 310027, China}
 \end{frontmatter}
 
-\section{Why the admissible choices survive pruning}
+This supplement uses the notation and numbering of the main paper for its theorems and propositions. We first establish which decisions can change when the input graph is reduced, then give the routing and recovery arguments. The remaining sections specify the executable policy, experimental comparisons and records needed to reconstruct the results.
 
-\paragraph{Proof of Theorem 1.}
-For an ordinary idle robot the two cases of the gate exhaust the possibilities. If a ready task exists, both variants allow all ready tasks and exclude zero. If none exists, both include zero even if there are no eligible real tasks. Let $L$ count the legal real tasks. For $L>K$, readiness as the primary sort key puts exactly $\min(K,|\mathcal R_i|)$ ready tasks in the retained prefix. For $L\le K$ the input is unchanged and $|\mathcal R_i|\le K$. Copying slot zero and its mask preserves both alternatives. Thus a permissive gate facing at least $K$ ready tasks has only ready real choices after selection. This conclusion concerns a single turn. Reserving the same idle supplier twice on later turns would invalidate the test, so each action updates the ledger before the next turn.
+\section{Skill supply and graph reduction}
+\label{sec:proof}
+\subsection{From eligibility to a ready coalition}
+Consider a newly assigned robot that stays at the site until service. Every admissible start time measured from dispatch is at least $\tau_{ij}$ and at least $l_s$ for each outstanding skill $s$. Subtracting the robot's journey from the maximum of these bounds gives the waiting inequality in the paper. If there are no outstanding requirements the skill contribution to this lower bound is zero. The argument allows replacement and redirection because $l_s$ already permits them. The actual time of a particular reserved traveller is generally unsuitable as a lower bound when substitutes are available.
 
-For the waiting bound, let $s_j$ be time from dispatch to service. For each missing skill $s$, a valid supply lower bound must consider every potential source, including substitutes and robots already en route. Relaxing conflicts between tasks can only lower the earliest supply time. In particular, one can sort valid lower bounds on arrival and add skill quantities until the shortfall is covered. Each such $b_s^{\rm time}$ is at most $s_j$. Taking their maximum and subtracting realized travel proves the claimed positive-part bound for a robot remaining on site. No deterministic upper bound on an exponential delay was used. An intervening reassignment can end a wait before service. \hfill$\square$
+For a fixed eligible $j$, let $\mathcal D_j=(\mathbf q_j-\mathbf b_j)_+$ be its componentwise deficit. Suppose a set $U\subseteq\I$ containing $i$ can supply $\mathcal D_j$. Nonnegative skills imply that the entire idle pool can do so. Conversely, if the entire pool covers the deficit, it is one witness for $U$. Removing redundant members other than $i$ produces an inclusion-minimal witness among those containing $i$. This is a skill calculation. A member can contribute several skills together, and a witness need not meet every eventual travel deadline. The witnesses for two tasks can intersect.
 
-\paragraph{Proof of Proposition 1.}
-Exponentiate the real logits after subtracting their common minimum. Every term is at least one, and legal terms are at most $E$. The total legal weight is at most $LE$, with at least $m-L$ opposing weight. The largest legal term faces $m-1$ others, each of weight at least one. Monotonicity of $x/(x+c)$ gives both inequalities. After cropping, exactly $K$ legal real terms remain. They sum to one after renormalization, so at least one is at least $1/K$. Comparing this number with $E/(E+m-1)$ yields the sufficient condition. With the sentinel included the corresponding lower bound for the best real task is $(1-p_0)/K$, where $p_0$ is its sentinel mass. The proof permits different logits after recomputation.
+\begin{proof}[Proof of Theorem 1]
+If $\R_i$ is empty, the gate admits slot zero, even with no real choices. If $\R_i$ is nonempty both policies remove zero and admit all of $\R_i$. The shortlist copies the status of zero. When $L\le K$, all ready choices remain since $|\R_i|\le L$. When $L>K$, all ready choices precede every other legal task. The prefix therefore contains exactly $\min\{K,|\R_i|\}$ of them, independently of ties within either group. Sorting back into original slot order preserves membership. The argument applies to legal actions on ordinary idle turns. On committed turns zero retains the plan. During recovery the manager can assign a supplier directly.
+\end{proof}
 
-For a fixed finite network the pre-normalization of each attention input gives a per-token norm bound $\sqrt{d}\|\gamma\|_\infty+\|\beta\|_2$ after layer normalization with affine parameters $\gamma,\beta$. Apply each query and key projection, including its bias, to obtain finite bounds $Q_h,K_h$ on head $h$. The relation inputs are bounded in these benchmarks. Time-like channels undergo $\operatorname{sign}(x)\log(1+\min(|x|,10^6))/4$, flags and match fractions are bounded, and the completion rate is bounded by the maximum task weight. Denote a bound on the resulting edge norm by $B_e$. For head dimension $d_h$ and edge projection row $b_h$, valid logits satisfy
-\[
- |z_{hj}|\le Q_h K_h/\sqrt{d_h}+\|b_h\|_2B_e=:C_h .
-\]
-Thus $E\le\exp(2C_h)$ and the real peak is $O(1/m)$ under this fixed-parameter bound. The constant may be large. Without a common bound, one logit $\log m$ against $m-1$ zero logits gives a peak tending to $1/2$. \hfill$\square$
+\subsection{Attention before and after reduction}
+\begin{proof}[Proof of Proposition 1]
+For the focal head let $x_j$ be its task logits and shift each real-task logit by $-\min_{\rm real}x_j$. The exponentials on real tasks are at least one. On legal tasks they are at most $E$. If the legal sum is $U$ and the remaining real sum is $V$, then $U\le LE$ and $V\ge m-L$. Monotonicity of $U/(U+V)$ gives the bound on total legal attention. For a single legal task use the upper bound $E$ on its exponential and the lower bound $m-1$ on the rest. Both bounds can hold at equality for their respective extremal logits.
 
-\section{Routing with imperfect arrival information}
-\paragraph{Proof of Theorem 2.}
-Survival up to a known age leaves $X=d_0+E_L$ by memorylessness. Conditional on a correct severe observation, write $s(u)=\exp(-(u-d_0)_+/20)$. Integrating the tail and adding the independent expected stoppage cost on contact gives
+Every real token that remains after reduction is legal. Its new weight can depend on the entire recomputed network. Since the $K$ real weights sum to one after conditioning, at least one is at least $1/K$. Comparing this with $E/(E+m-1)$ gives the sufficient inequality in the paper. With the sentinel retained in the normalization the corresponding lower bound is $(1-\alpha'_0)/K$.
+\end{proof}
+
+There is also a useful uniform estimate. In a fixed trained layer, normalization with gain $\gamma$ and bias $\beta$ gives token norm at most $\sqrt d\|\gamma\|_\infty+\|\beta\|_2$. Denote by $Q_h,K_h$ bounds on the projected query and key norms, including affine bias. For normalized edges of norm at most $B_e$,
+\begin{equation}
+ |x_j|\le Q_hK_h/\sqrt{d_h}+\|\mathbf b_h\|_2 B_e=:C_h .
+\end{equation}
+Consequently $E\le e^{2C_h}$. When the edge bound is uniform, the legal peak conditioned on all real tasks is $O(1/m)$ for fixed weights. The constant can be large. In the tested family, indicator and fraction channels are bounded, weights and skill demands are bounded and the time transform saturates. The estimate says little about which individual head will meet the sufficient condition at a given test size.
+
+\subsection{Three scores for the same observation}
+\begin{proof}[Proof of Proposition 2 and the decomposition]
+Use finite logits on the legal support. Let $w$ be the first maximizing slot under $P$ in original order. Define $r=P_J$ and let $a,c$ be the first maximizers of $r,Q$, respectively. Because conditioning preserves ties and order, $a=w$ if and only if $w\in J$. For a retained competitor $b$,
+\begin{equation}
+ z'_b-z'_a=(\delta_b-\delta_a)-(z_a-z_b).
+ \label{eq:margin}
+\end{equation}
+A positive right-hand side defeats $a$. Equality defeats $a$ only if $b$ comes first. If no competitor defeats $a$, the decision is unchanged. In particular, a range of logit changes smaller than the gap between the two largest restricted logits suffices to preserve a unique maximizer.
+
+On $J$, $P_j=P(J)r_j$ and $P(J)>0$. Taking the $Q$-expectation of
+\begin{equation}
+ \log(Q_j/P_j)=\log(Q_j/r_j)-\log P(J)
+\end{equation}
+proves the identity. The within-set term vanishes precisely when all retained scores change by a common additive constant, since all pairwise log odds then agree. The reverse divergence $\KL(P\|Q)$ is infinite whenever positive mass is excluded. On an unchanged input both terms vanish.
+
+We specialize the categorical inequality in J.~Hayes, \emph{Extensions and limitations of randomized smoothing for robustness guarantees}, CVPR Workshops, 2020, \href{https://arxiv.org/pdf/2006.04208\#page=11}{extended version, p.~11, Theorem A.2, Eq.~(51)}, to the conditional distribution. For any competitor $b$, put $x_j=\ind\{j=b\}-\ind\{j=a\}$ and
 \begin{align}
- w_L(u)&=\int_u^\infty s(x)\,dx+13.5s(u)\nonumber\\
- &=(d_0-u)_++(20+13.5)s(u).
+ T_j&=r_j e^{\theta x_j}/Z,\qquad
+ \theta=\tfrac12\log(r_a/r_b)\ge0,\\
+ Z&=1-r_a-r_b+2\sqrt{r_ar_b}.
 \end{align}
-For the short law the mean residual time given contact is 2.5 and the expected additional stall is 0.75. Both functions decrease continuously. The two fixed choices cost $w_z$ and $b$. Subtracting their minimum from each gives the two savings. Put $g=w_z-b$, $\hat g=\hat w-\hat b$. Regret vanishes on agreement. When the choices differ, zero lies between $g$ and $\hat g$, and regret is $|g|\le|g-\hat g|$. The triangle inequality proves the error bound. As a function of $u-d_0$, the absolute slope is one on the negative half-line and at most $33.5/20$ on the positive half-line. Splitting an interval at zero gives the global Lipschitz bound. The short law similarly has constant $3.25/2.5$. \hfill$\square$
-
-A closure already 25\,s old with $u=20$\,s has expected cost $33.5/e=12.32$\,s. Assuming age zero gives 38.5\,s. Against a 20\,s bypass the latter estimate changes the decision and costs an extra 7.68\,s in expectation. In simulation a contact can cause an immediate reroute, and a drive stoppage and closure can overlap. These dynamics explain why the one-decision calculation is a score for multi-gate use.
-
-\subsection{What silence and timing can reveal}
-The following calculations distinguish the information available in different communication protocols.
-
-\paragraph{Silence.}
-Let $A$ denote no received push after the delivery window and let $a_z(\delta)=\Pr(A\mid z,D>\delta)$. For positive $a_z$ the conditional severe log odds at overdue age $\delta$ are
-\[
- \ell(\delta)+\log\frac{a_L(\delta)}{a_S(\delta)}.
-\]
-This follows by factoring the joint probability of survival and no delivery within each class. If delivery is independent of duration given class, write $a_z=1-q_z^{\rm eff}$ with $q_z^{\rm eff}<1$. More frequent delivery on severe incidents lowers the posterior in silence. If a silent fault precludes delivery and has class-conditional probability $p_{\rm sil}$ independent of duration, its joint posterior mass with the severe class is $p_{\rm sil}\Pr(L\mid A,D>\delta)/(1-q_L^{\rm eff})$. For fixed positive nondelivery probabilities and a nondegenerate prior, the severe survival tail dominates, so this tends to $p_{\rm sil}/(1-q_L^{\rm eff})$. For an independent silent channel with conditional push probabilities $q_z$ when audible and no packet loss, $q_z^{\rm eff}=(1-p_{\rm sil})q_z$. In a history-dependent sender the conditional factors can vary with age. The bilateral comparators approximate them using $(q_S,q_L)=(0.05,0.90)$ when budget remains. The severe-only rule does not rely on this approximation.
-
-\paragraph{When an early report buys time.}
-Measure time from a severe encounter. Let the remaining nominal leg take $r$, the substitute trip take $v$, the query start at overdue age $\delta_q$, and the round trip take $c$. For successful delivery, immediate dispatch and no credit before nominal arrival, substitute availability is $\max(r,c/2+v)$ under push and $r+\delta_q+c+v$ under pull. Subtraction gives the lead $\delta_q+c+\min(r-c/2,v)$. Rounding each dispatch up to the next epoch changes the lead by at most one epoch under these assumptions. The two reports can then yield the same dispatch time.
-
-\paragraph{Who else can benefit?}
-Suppose unwarned arrivals are independent of residual closure time $X$ with mean intensity $\lambda(u)$. Let $\bar c(u)$ be nonnegative mean savings conditional on encountering the closure at $u$. Integrating the expected number of affected arrivals after delivery lag $a$ gives
-\[
- V(a)=\int_a^\infty\lambda(u)\bar c(u)\Pr(X>u)\,du.
-\]
-For constant $\lambda,\bar c$ and a severe gate this is $\lambda\bar c\,s(a)((d_0-a)_++20)$, decreasing strictly for positive traffic and savings. The value-based sender estimates opportunities along public paths, with no fitted homogeneous traffic rate.
-
-\paragraph{A slot spent on a query.}
-In an additive comparison with $B$ ranked push values $\lambda_1\ge\cdots\ge\lambda_B\ge0$ and a common independent expected query value $v$, the best exchange of $k$ slots for queries removes the lowest $k$ push values. The change is $kv-\sum_{i=B-k+1}^B\lambda_i$. Its successive increments are $v-\lambda_{B-k+1}$, so every positive exchange loses value exactly when $\lambda_B>v$. This comparison assumes fixed marginal values. In the rollout a warning changes later traffic, hence subsequent opportunities.
-
-\section{Why recovery makes progress}
-\paragraph{Revision count.}
-Starting idle with no prior dwell credit, each routine voluntary revision consumes a disjoint interval of length at least $d$. Earlier revisions consume distinct feedback events. Excluding first assignments, service completion and forced expiry, their number is bounded by $\lfloor t/d\rfloor+F_i(t)$. A single broadcast can create feedback for several robots, so the event count is per robot. Idle assignments and retaining a plan do not count as switches.
-
-\paragraph{Proof of Theorem 3.}
-All failure timers start at launch, and giving another command to an immobilized robot cannot restart its clock. By $Q$ each failed robot is permanently excluded. No healthy leg is falsely evicted since $T<e$. At most $M$ tasks remain. We show that from any stage start $t\ge Q$ with work outstanding some task completes within $s+d+\ell+3h+T+D$.
-
-If nothing completes sooner, recovery has a fixed focus by $r\le t+s+h$. An existing focus can be used immediately. For any ongoing service a completion occurs within $D$. Otherwise take $u$ to be the first scan at or after $r+d$ and $v$ the first at or after $u+\ell$. Thus $v\le r+d+\ell+2h$. If a completion has occurred we have progress. If service is under way at $v$, a completion occurs by $v+D$.
-
-In the remaining case the focus has not started by $v$. After clearing failures its reserved skills are nondecreasing until service, since substitution is disabled, no healthy supplier leaves the focus and no new non-focus trips start. Suppose some skill is still short after the scan at $v$. It was short throughout both scans. At $u$ every off-focus holder of that skill had satisfied dwell. A skipped check cannot renew dwell during recovery. A holder in service at $u$ would either have completed or still be serving at $v$, both excluded. A holder in the terminal travel lock at $u$ arrives by $v$ and cannot have begun another off-focus trip. The full scans must therefore have transferred every such supplier by $v$. This contradicts healthy coverage. The focus now has enough reservations, so it finishes within $T+D$ after $v$. Iterating on the decreasing number of unfinished tasks and adding $T+h$ for return proves the result. \hfill$\square$
-
-For comparison, the original stress monitor uses $U_0=T_0+e$ and the conservative bound
+If $Q_b\ge Q_a$, then
 \begin{align}
- T_{\rm ref}={}& M\big[s+\max(T+D,d,U_0)+T+D+3h\big]\nonumber\\
- &+f(U_0+h)+T+h .
+ \KL(Q\|r)&=\KL(Q\|T)+\theta(Q_b-Q_a)-\log Z\nonumber\\
+ &\ge-\log Z.
 \end{align}
-In the launch tests $d=5$, $\ell=1$, $h=2$, $T_0=T$, $e=T+h$ and $U_0\ge d+\ell$. Thus the monitor pays at least the new amount in every stage and its expiry charge covers $Q$. For each instance $T$ is computed from the static navigation graph diameter plus four grid spacings, divided by the minimum speed. The two launch groups of 120 runs have minimum margins of 318.91 and 300.58\,s under the new bound. The average reduction is the mean of $1-T_{\rm launch}/T_{\rm ref}$ over the 240 records. This derivation uses simultaneous failures. A resettable expiry clock or further unbounded failures would invalidate the single charge.
+The easiest rival to tie is one with largest $r_b$ among the competitors. This choice gives $Z=1-(\sqrt{p_1}-\sqrt{p_2})^2$. For $Q=T$ the tied entries are maximal since their common unnormalized value $\sqrt{p_1p_2}$ is at least $p_2$. Equality is attainable at a tie. If the incumbent wins the tie, moving arbitrarily little mass to the rival gives a strict overtake approaching the same infimum. A tied maximum gives threshold zero. A singleton has no competitor.
+\end{proof}
 
-\paragraph{Proof of Theorem 4.}
-For any unfinished mandatory leg let $J$ count opportunity blocks through arrival. Conditioning on the history at the start of each block gives $\Pr(J>b)\le(1-p_*)^b$ inductively and $\mathbb E J\le1/p_*$. Finite block duration almost surely implies arrival in finite time almost surely, even if mean duration is unbounded. Independence is unnecessary. A fixed path of at most $L$ edges where each of $L$ consecutive opportunities advances along the path with conditional probability at least $p>0$ gives the sufficient block probability $p^L$.
+The cases $w\notin J$, $w=a\ne c$ and $w=c$ partition observations. The event $a\ne c$ overlaps the first case and includes the second. It must be counted separately. Concentrating more mass on the incumbent can also raise divergence.
 
-After the last release, consider any interval without a completion. A focus is established in finite time. Until service its assigned suppliers cannot abandon it. Given eventual availability of needed suppliers, compulsory scans and sufficient skills, the finite number of possible additions either covers the task or some other service finishes first. For the focus, each assigned leg arrives almost surely by the block argument. Service is finite. Induction over the remaining tasks and a finite intersection over return legs complete the proof. In particular, repeated attempts during one known closure need not have a positive success probability individually. \hfill$\square$
+\subsection{Can one ordering explain the three actions?}
+\begin{proof}[Proof of Proposition 3]
+Let $x,y,z$ be the choices on the full set $F$ and two subsets $E,R$, respectively. A conflict requires opposite strict orders for two alternatives. Conversely, any two choices without a conflict can be matched. If they coincide, rank their common choice first. Otherwise at least one winner is absent from the other's set. Put that winner first, the other second and the remaining alternatives in any order.
 
-\section{Implementation and fitting}
-\begin{algorithm}[H]
-\caption{One scheduling epoch}
-\begin{algorithmic}[1]
-\State Incorporate releases, receipts and arrival evidence.
-\If{a focus is active or recovery is triggered}
- \State Keep the focus or pick the most advanced task.
- \State Scan idle robots then donors in progress order.
- \State Transfer eligible suppliers of outstanding skills.
-\Else
- \For{each idle then revisable or query-eligible robot $i$}
-  \State Read the updated ledger and local evidence.
-  \State Screen for deficits, open capacity and time.
-  \State Estimate teams with and without $i$.
-  \State Apply the readiness gate on ordinary idle turns.
-  \If{shortlisting enabled and $L>K$}
-   \State Sort by the chosen ready-first ranking.
-   \State Keep its first $K$ legal tasks in original order.
-   \State Preserve slot zero and its mask.
-   \State Carry full scale and focal commitment flags.
-  \EndIf
-  \State Score the graph and mask the pointers.
-  \State Use protocol queries in shared corridors.
-  \State Restore indices and commit the action pair.
- \EndFor
-\EndIf
-\State Advance the plant and process due events.
-\end{algorithmic}
-\end{algorithm}
+If no pairs conflict, put $x$ first. Every subset containing $x$ must choose it. The remaining subsets exclude $x$, and at most two choices remain to be matched. The preceding construction works below $x$. If one or two pairs conflict, at least one mistake is inevitable and some compatible pair can still be matched. Three conflicts allow only one match, which is attained by putting any winner first. This proves the formula. The containing set matters. For three arbitrary sets, choices of $x$ over $y$, $y$ over $z$ and $z$ over $x$ form a cycle with no pairwise conflict.
+\end{proof}
+
+\section{Arrival information and progress}
+\label{sec:routeproof}
+\subsection{Late arrival and the absence of a message}
+Under the private mixture the survival functions at age $a>0$ are $S_S(a)=e^{-a/2.5}$ and $S_L(a)=e^{-(a-25)_+/20}$. For $p>0$ the common disruption factor cancels from the class odds conditional on $D>a$. The log ratio yields the expression in the paper. By memorylessness the two residual means are 2.5 and $(25-a)_++20$ seconds. The latter residual has variance $20^2$ even during its deterministic initial phase. The mixture variance adds $p_L(1-p_L)((25-a)_++20-2.5)^2$ to the weighted conditional variances. At $p=0$ the conditioning event has zero probability.
+
+Absence of a message can carry information. Let $A$ denote nonreceipt of a specified push by the end of its delivery window and define $\eta_z(a)=\Pr(A\mid z,D>a)$. Factoring the joint likelihood within each class gives, for positive factors,
+\begin{equation}
+ \log\frac{\Pr(L\mid A,D>a)}{\Pr(S\mid A,D>a)}
+ =\ell(a)+\log\frac{\eta_L(a)}{\eta_S(a)}.
+\end{equation}
+If delivery is conditionally independent of duration given class, then $\eta_z=1-q_z^{\rm eff}$. With independent sender silence of probability $p_{\rm sil}$ and lossless delivery when sent, an audible push propensity $q_z$ gives $q_z^{\rm eff}=(1-p_{\rm sil})q_z$. In this model
+\begin{equation}
+ \Pr(L,{\rm silent}\mid A,D>a)
+ =\frac{p_{\rm sil}}{\eta_L}\Pr(L\mid A,D>a).
+\end{equation}
+As $a$ grows, the severe tail dominates for fixed positive factors and $0<\rho<1$. The joint posterior tends to $p_{\rm sil}/\eta_L$. The bilateral comparison uses fixed propensities 0.05 and 0.90 for short and severe incidents while budget remains. A history-dependent transmission rule need not satisfy the independence assumption. In that case the conditional factors depend on the information available to the receiver.
+
+\subsection{The price of approaching a closed gate}
+\begin{proof}[Proof of Theorem 2]
+For a severe closure observed at age $a_0$, write $d_0=(25-a_0)_+$. Its residual survival at lag $u$ is $s(u)=\exp[-(u-d_0)_+/20]$. Integrating the tail gives
+\begin{align}
+ \E[(X-u)_+]&=\int_u^\infty s(v)\,dv\nonumber\\
+             &=(d_0-u)_++20s(u).
+\end{align}
+An independent stop on contact adds $0.30(45)s(u)$. For a short closure the exponential residual and extra stop contribute $(2.5+0.30(2.5))e^{-u/2.5}$. These calculations require an additive stop, an isolated closure and an observation time that supplies no residual information beyond age and class.
+
+Subtracting $\min(w_z,b)$ from each fixed action cost gives the two savings. If the estimated and optimal actions differ, zero lies between $g=w_z-b$ and $\widehat g=\widehat w-\widehat b$, so the regret obeys
+\begin{equation}
+ |g|\le |g-\widehat g|\le |w_z-\widehat w|+|b-\widehat b|.
+\end{equation}
+Agreement gives zero regret. As a function of $u-d_0$, severe cost is continuous with absolute slope at most one on the left of zero and $33.5/20$ on the right. Splitting at zero and using the triangle inequality gives the stated bound. Short cost has absolute slope at most $3.25/2.5$.
+\end{proof}
+
+At $u=20$\,s, a severe closure already 25\,s old costs 12.32\,s in expectation. Treating it as new gives 38.50\,s. With a 20\,s detour the age error leads to a bypass and 7.68\,s regret. On a network the planner evaluates costs on an estimated approach, can receive later updates and may face overlapping stops. The calculation concerns a single decision with a fixed bypass.
+
+\subsection{Voluntary switches and forced recovery}
+A routine switch consumes at least $d_{\rm v}$ since the latest check and resets the check clock. These elapsed intervals are disjoint. Charging each earlier switch to a distinct qualifying event gives the switch bound in the paper. The count excludes initial assignments, retaining a destination, completions, forced transfers and expired reservations. A forced transfer of a committed donor requires assignment dwell even if fresh information would have allowed an ordinary review.
+
+\begin{proof}[Proof of Theorem 3]
+No command extends the timer of a robot frozen at launch. The last such reservation therefore disappears by $Q_0$. A healthy trip finishes sooner than the grace period $e$, so a healthy supplier cannot be lost to that timeout. Start a stage at any $t\ge Q_0$ with work remaining. We show that at least one task completes within $s+d_{\rm v}+\tau_{\rm lock}+3h+T+D$.
+
+Barring an earlier completion, the manager has a fixed focus by a time $r\le t+s+h$. An existing focus can use $r=t$. Take the first scan $u$ at or after $r+d_{\rm v}$ and the first scan $v$ at or after $u+\tau_{\rm lock}$. Thus
+\begin{equation}
+ v\le t+s+d_{\rm v}+\tau_{\rm lock}+3h .
+\end{equation}
+Any service already under way or begun by $v$ guarantees a completion by $v+D$. Otherwise focus reservations can only grow. Suppose a skill is still short just after $v$. It was short at both scans. No off-focus trip can start after $r$ while recovery holds. Every off-focus supplier has therefore satisfied dwell at $u$. Skipping a locked donor at $u$ resets neither its assignment nor its check clock. By $v$ it has arrived and retains its dwell credit. In the absence of service every holder of the missing skill is now idle, already at the focus, travelling to it or eligible for transfer. A full scan admits any supplier of a persisting deficit. A shortfall after both scans contradicts healthy coverage.
+
+The recruited crew can reach the task within $T$ and finish in a further $D$. Starting a new stage at each completion requires at most $M$ stages, with $T+h$ left for the fleet to return. The simultaneous start of the failure timers is essential. New failures during recovery or a command that renews a timer could incur further clearance time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 4]
+Fix one required leg, and let $J_{\rm leg}$ count opportunity blocks through its arrival. Given the history after $b$ blocks, conditional on nonarrival, failure in the next block has probability at most $1-p_*$. Multiplying by the nonarrival indicator and taking expectations yields
+\begin{align}
+ \Pr(J_{\rm leg}>b+1)&\le(1-p_*)\Pr(J_{\rm leg}>b),\\
+ \Pr(J_{\rm leg}>b)&\le(1-p_*)^b,\qquad
+ \E J_{\rm leg}\le 1/p_* .
+\end{align}
+No independence between blocks is needed. Almost surely finite block durations give almost surely finite travel. The bound on the number of blocks does not bound their mean duration.
+
+After the last release, suppose a stage with unfinished work has no earlier completion. A fixed focus is reached in finite time by hypothesis. Each missing supply is dispatched in almost surely finite time. The fleet is finite, the required journeys persist, and the preceding argument gives arrival for every needed traveller. Sufficient skills and finite service imply completion. If another task completes first, that completion ends the stage. Induction on the remaining tasks followed by the finite intersection of the return events proves the result.
+\end{proof}
+
+\section{Implementation of the policy}
+\label{sec:procedures}
 
 \begin{algorithm}[t]
-\caption{Severe-only alerts on the shared kinematic map}
+\caption{A dispatch epoch with a shared ledger}\label{alg:policy}
+\small
 \begin{algorithmic}[1]
-\State On contact, update local hard blocks and replan.
-\If{severe, audible and a slot is available}
- \If{no active duplicate or pending send for this robot and gate}
-  \State Debit one slot and send gate, time, class and ETA.
- \EndIf
+\State Process events due by the epoch, including expiries.
+\State Refresh the idle pool, coverage and open tasks.
+\If{a recovery trigger fires and there is no focus}
+ \State Select by coverage, open status and identifier.
 \EndIf
-\State On receipt, update relevant ETA and gate records.
-\For{each active note on a candidate crossing}
- \State Estimate lag from elapsed and approach times.
- \State Add speed times expected cost to edge length.
-\EndFor
-\State Use a minimum-cost route, preferring nominal ties.
+\If{a focus exists}
+ \For{each idle supplier, then donors by increasing progress}
+  \If{the focus still needs a skill supplied by this robot}
+   \State Skip incumbents and unavailable or locked donors.
+   \State Enforce assignment dwell for committed donors.
+   \State Transfer the supplier and update the deficits.
+  \EndIf
+ \EndFor
+ \State Keep the focus until completion. Rescan next epoch.
+\Else
+ \State Fix the turn order, with idle robots first.
+ \For{each robot $i$ in that order}
+  \State Read the current ledger and local evidence.
+  \State Screen skills, departure rights, capacity and time.
+  \State Evaluate prospective crews with and without $i$.
+  \State Apply the gate on ordinary idle turns.
+  \If{a shortlist is enabled and $L>K$}
+   \State Select $K$ legal destinations, ready tasks first.
+   \State Restore slot order and retain zero with its mask.
+   \State Preserve the full scale and focal context flags.
+  \EndIf
+  \State Encode, apply pointer masks and restore indices.
+  \State Use the designated query rule for this environment.
+  \State Check legality against the same pre-action state.
+  \State Issue any query. Update assignment or check time.
+ \EndFor
+\EndIf
+\State Advance motion and service to the next epoch or end.
 \end{algorithmic}
 \end{algorithm}
 
-A prospective finish estimate includes the latest required arrival plus service. When a supplier is missing the proxy start is twice the sum of the largest candidate arrival, service time and one second. The synchronization term sums waits relative to the projected start over the focal robot, reliable incumbents and the union of selected companions. The input graph represents released unfinished tasks, including ones unavailable for assignment. The first-epoch attention diagnostic uses eight robots in the same state of mission 200201, separately for each of five seeds and three actors. It averages per-head peaks after removing the sentinel. Of 600 full versus arrival-shortlist pairs in layer two, 240 small-scale pairs pass through unchanged. Among 360 actual crops, 292 full peaks are already below $1/16$, 353 increase and 7 decrease. For S at $50\times150$, seed 55 and robot zero, the peak falls from 0.27034 to 0.13894 and the chosen token changes from 20 to 12.
+\subsection{Ledger updates and arrival estimates}
+
+Algorithm~\ref{alg:policy} gives the execution order. The ledger distinguishes an assignment from an acknowledgement of arrival. An assignment whose nominal arrival has passed without confirmation can reopen a deficit immediately. An updated estimate alone cannot restore an overdue reservation. An overdue alert at nominal arrival plus one second is a separate event. Service requires physical coverage even if the ledger reports the team as complete. During recovery the fraction of demand covered is
+\begin{equation}
+ \frac{\sum_s\min(q_{js},b^{\rm all}_{js})}{\sum_s q_{js}},
+\end{equation}
+where $\mathbf b^{\rm all}_j$ counts all reservations. A donor is tested against the remaining \emph{reliable} deficit.
+
+For the prospective estimates, let $\widehat\tau_h$ be estimated time remaining on the current assignment and let $t_{hj}$ be travel from the observed position to $j$. The supplier array uses
+\begin{equation}
+ \widehat a_{hj}=
+ \begin{cases}
+ \widehat\tau_h,&h\text{ assigned to }j,\\
+ t_{hj},&h\text{ idle},\\
+ t_{hj}+\widehat\tau_h+d_k,&h\text{ assigned to }k\ne j .
+ \end{cases}
+\end{equation}
+Keep this array unchanged, including the focal row with any current-job offset, when evaluating the missing-supply penalty. A separate arrival for $i$ uses $t_{ij}$ on a new assignment and remaining travel for continuation. Reliable incumbents other than $i$ are compulsory in both forecasts. In each skill column select enough of the other suppliers in arrival order to cover the deficit, reducing that deficit by $\mathbf k_i$ for the forecast with $i$. The maximum over required arrivals determines the projected start. If a forecast lacks suppliers, replace its start by $2(\max_h\widehat a_{hj}+d_j+1)$, including the focal row in the maximum, then add service as usual. The rate is zero for an incomplete with-robot forecast. Predicted waiting counts the focal robot, compulsory incumbents and the union of the selected peers. No robot is counted twice for supplying two skills.
+
+The readiness channel has a narrower meaning. It counts the idle pool and reliable reservations. A committed robot considering another destination lies outside the idle pool. On its existing assignment its skills count if the reservation remains reliable. The shared low-level feature operator is implemented in C++17. The estimates can be computed before any policy-specific decision on waiting.
 
 \begin{table*}[t]\centering
-\caption{Controls without private disruptions in MA-AT (50 missions) and in rigid-body simulation with a fixed public map and local disruptions (20 missions). Dashes indicate untested combinations.}\label{tab:control}
+\caption{Learned dispatchers in the private-delay tests. The wait and destination columns apply to ordinary idle turns with eligible work, before optional input reduction.}\label{tab:settings}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllllll@{}}\toprule
+Actor & Training & Inputs & Readiness & Wait & If ready & Screen & Recovery\\\midrule
+S & Mixed & 20 / 14 & Visible & If none ready & Ready & Yes & Yes \\
+U & Mixed & 20 / 14 & Visible & If none ready & Eligible & Yes & Yes \\
+H* & Horizon & 20 / 14 & Visible & If none ready & Ready & Yes & Yes \\
+Free, hidden & Horizon & 20 / 14 & Hidden & Optional & Eligible & Yes & Yes \\
+Free, visible & Horizon & 20 / 14 & Visible & Optional & Eligible & Yes & Yes \\
+Penalty & Horizon & 20 / 14 & Visible & Optional & Eligible & Yes & Yes \\
+H1-CoSy & Separate & 20 / 13 & Absent & Never & Eligible & Yes & Yes \\
+Base actor & Separate & 18 / 6 & Absent & Never & Eligible & No & Yes \\
+MAPPO-Rev & Separate & 18 / 6 & Absent & Never & Eligible & No & Yes \\
+No revision & Separate & 18 / 6 & Absent & Never & Eligible & No & No \\
+Privileged & Separate & 18 / 6 & Absent & Never & Eligible & No & Yes \\
+\bottomrule\end{tabular*}
+\par\smallskip\raggedright Separate denotes one actor per work order. Inputs give robot and robot--task edge dimensions. The fifth and sixth columns specify when waiting is allowed and the real choices when a team can form. Otherwise every eligible destination remains legal. Screen denotes the Horizon completion check. All three penalties share these execution settings. Only the privileged actor observes hidden delays at deployment.\par
+\end{table*}
+
+\subsection{Graph inputs and two decisions}
+
+Robot features in order are position (two), speed, overdue time, observation age, severe probability, remaining time, variance, query value, sight, reply, identity of the focal robot, remaining budget fraction, five skills, time fraction and Horizon indicator. Task inputs give a sentinel bit, position (two), duration, age, weight, open status, five demands and five raw reservation counts. A severe flag follows. Robot-pair features encode a common assignment, skill overlap, peer severity and query eligibility. The query branch combines these four features with the peer's overdue time, severe probability, remaining time, variance, query value and reply bit. The four pair features also enter a separate linear score. Query slot 0 uses a learned token to decline a request.
+
+A private query requires an overdue unconfirmed peer out of view, available budget and no observation or reply already cached for that leg. An outstanding request by the observer or, under shared pending notifications, another request on the same leg suppresses a duplicate. Updates from an old leg do not overwrite the current arrival record.
+
+For an eligible private query, let $X_z$ be the remaining delay given class $z$ and the current overdue time. With $m_z=\E X_z$, define $L_z(u)=\E\min(X_z,u)+8\Pr(X_z>u)$, the expected cost in seconds of revising after $u$ seconds if the peer is still absent. Averaging over the current class posterior, the query value is
+\begin{equation}
+ \left[\min\{\E_z m_z,8,\E_z L_z(2.5)\}
+       -\E_z\min\{m_z,L_z(1)\}\right]_+ .
+ \label{eq:qvalue}
+\end{equation}
+The feature compares the best of three options (wait, revise now or review after 2.5\,s) with a class-specific choice after a 1\,s reply. The review is hypothetical. Replies can trigger reassessment at the next two-second dispatch epoch. Unavailable queries have zero value.
+
+The task's severe flag requires a member with a received report for the current trip and severe probability one. Direct sight alone can change the probability without setting this flag. The sentinel flag refers to the focal commitment. The horizon channels on robot--task edges are time left after projected finish and a binary test for nonnegative slack. In Return both take value one. Coordinates are relative to the focal robot, divided by the largest absolute relative coordinate in the full observation with a floor of 16. Selected entries use
+\begin{equation}
+ g(x)=\operatorname{sgn}(x)\log(1+\min(|x|,10^6))/4.
+\end{equation}
+Using zero-based inclusive indices, we apply $g$ to robot entries 3--4, 6--8 and 13--17, task entries 3--5 and 7--16, robot-pair entry 1 and robot--task entries 0, 2, 5--6, 8--10 and 12. A reduced graph keeps the original coordinate scale, commitment flag and severe flag of the focal trip. Attention and means exclude padding. Both readouts apply action masks, assigning $-10^9$ to invalid logits. The simulator checks legality.
+
+\begin{algorithm}[t]
+\caption{A severe alert on the kinematic map}\label{alg:notice}
+\small
+\begin{algorithmic}[1]
+\State On contact, block the crossing locally and replan.
+\State Estimate arrival from the path and perceived class.
+\If{severe label, audible sender and positive budget}
+ \If{neither an active record nor a pending push by this sender for this gate}
+  \State Spend one slot. Transmit gate, time, class and ETA.
+  \State Associate the message with its sender and leg.
+ \EndIf
+\EndIf
+\State Process a scheduled broadcast after 0.5\,s.
+\If{the report is lost or deleted}
+ \State Discard it without refund.
+\ElsIf{the report is delivered}
+ \If{the reported leg still matches the current assignment}
+  \State Refresh its arrival estimate and notify partners.
+ \EndIf
+ \State Record the gate for other robots independently.
+ \For{each affected journey of another robot, including returns}
+  \State Retain local hard exclusions.
+  \State Estimate $u$ from elapsed time and approach length.
+  \State Add $v_iw_z(u)$ to the relevant crossing cost.
+  \State Replan, preferring the nominal path on ties.
+ \EndFor
+ \State Expire the note after 120\,s unless superseded.
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Rewards, credit and fitting}
+\label{sec:train}
+
+Let $w_+$ and $n_+$ be newly completed weight and count in a step of length $\Delta t$ starting at $t$. Write $n$ for cumulative completions including this step, $I$ for termination, $b$ for spent slots and $\Delta W$ for the change in on-site waiting summed over the fleet, including ongoing spells. For each newly completed task, divide surplus units of skills by total demand. Let $U_+$ sum these ratios. The aligned rewards are
+\begin{align}
+ r_H &=2w_+-0.012\Delta W+0.5w_+(1-t/H)+3In/M,\\
+ r_R &=-\Delta t/20+0.5n_+-0.04U_+-0.01b\nonumber\\
+ &\quad+I(5R-Y/20).
+\end{align}
+Training and validation use a Return cap of 400\,s. The base Horizon reward uses 0.001 for the waiting coefficient, drops the early completion bonus and deducts $0.02U_++0.01b$. A waiting penalty further deducts its coefficient times the number of voluntary waits when a team was ready in that step.
+
+\figwide{figS1}{Waiting during training and performance on validation missions. (a,b) The share of waits among ready opportunities is pooled over 24-update blocks and training runs. The hard gate in H* gives zero throughout. (c,d) Validation means and one sample standard deviation across fits for the corresponding policies. H* is the same reference in both panels. (e) Mixed validation uses normalized scores with the same shading. The initial validation at update zero precedes the first training block.}{training}
+
+The centralized critic has 154,113 parameters. The discount is 0.99 and the GAE trace coefficient is 0.95. Three rollouts share each of four mission instances per update. The task advantage in the paper combines batch-standardized GAE and the standardized return within each group of three. Eligible query decisions receive advantage $z_{\rm eligible}(A^{\rm task}+c)$, with privileged training credit $c$. The denominator floors are $10^{-6}$ for the GAE and query standardizations and $10^{-3}$ for groups.
+
+For query credit $c$, we first classify each available peer using the true remaining trip time. A traveller less than four seconds from arrival scores $-0.65$. The fallback for a peer no longer travelling or arriving within the communication latency is $-0.5$. For the remaining peers a relevant trip requires an unstarted task, a skill still needed after earlier arrivals and either another assigned member or an idle substitute. A relevant severe delay with more than 15\,s left earns $1.5$. A relevant short delay with positive estimated query value earns $0.2$. Other issued queries score $-0.4$. Declining a possible query scores $-0.35$ if any severe opportunity qualified for $1.5$, and $0.15$ otherwise.
+
+An undelivered positive score becomes $-0.4$. To evaluate a reply, we remove it and reuse the task action's Gumbel noise. For changes of destination by the requester or involving the reported task, an issued query outside the $-0.65$ case receives one correction $\operatorname{clip}(\max_f g_f/10,-1,1)$. Here $g_f$ is the reduction in summed start times for affected tasks at change $f$. We hold other reservations fixed, couple the two prospective journeys and cap each start at the mission limit, including missing coverage. Training executes a sole feasible commitment without an actor sample when no query is possible.
+
+\begin{table*}[t]\centering
+\caption{Controls on 50 undisturbed MA-AT missions and 20 PyBullet missions in two fixed layouts with local barriers and a speed restriction. Dashes denote settings outside the comparison.}\label{tab:control}
 \footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
- & \multicolumn{3}{c}{MA-AT, $p=0$} & \multicolumn{3}{c}{Fixed public map}\\Policy & WT & $Y$ (s) & $R$ (\%) & WT & $Y$ (s) & $R$ (\%)\\\midrule
+ & \multicolumn{3}{c}{MA-AT, $p=0$} & \multicolumn{3}{c}{Fixed layouts}\\Policy & WT & $Y$ (s) & $R$ (\%) & WT & $Y$ (s) & $R$ (\%)\\\midrule
 Strict (S) & 26.18 & 147.24 & 100.0 & 20.61 & 273.40 & 49.0 \\
 Permissive (U) & 25.66 & 158.25 & 100.0 & 22.64 & 262.38 & 55.0 \\
-Horizon only (H*) & 26.36 & 152.86 & 100.0 & 22.89 & 257.94 & 56.0 \\
+Specialist (H*) & 26.36 & 152.86 & 100.0 & 22.89 & 257.94 & 56.0 \\
 H1-CoSy & 25.28 & 154.29 & 100.0 & 22.66 & 291.79 & 40.0 \\
-Earlier actor & 23.28 & 161.62 & 100.0 & 21.70 & 292.78 & 41.0 \\
+Base actor & 23.28 & 161.62 & 100.0 & 21.70 & 292.78 & 41.0 \\
 MAPPO-Rev & 23.83 & 155.74 & 100.0 & --- & --- & --- \\
 No revision & 24.00 & 170.63 & 98.4 & 20.02 & 313.46 & 26.0 \\
 PCFA & 28.14 & 134.20 & 100.0 & 24.60 & 249.61 & 65.0 \\
@@ -188,70 +355,99 @@ Greedy & 24.42 & 188.29 & 84.0 & --- & --- & --- \\
 Privileged & 24.13 & 156.64 & 100.0 & --- & --- & --- \\
 \bottomrule\end{tabular*}
 \end{table*}
-\begin{table*}[t]\centering
-\caption{Mean completions by 120\,s. The two shortlists retain up to 16 legal tasks when cropping is needed. No policy is retrained at a larger scale.}\label{tab:scale}
-\footnotesize\setlength{\tabcolsep}{5pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
-Policy & Input & $10\times20$ & $25\times50$ & $50\times150$ & $100\times300$ & $150\times500$\\\midrule
-S & Full & 10.50 & 29.81 & 77.29 & 160.95 & 247.41 \\
-S & Rate & 10.50 & 29.85 & 80.45 & 174.81 & 283.84 \\
-S & Arrival & 10.50 & 29.92 & 81.21 & 178.26 & 291.18 \\
-U & Full & 10.75 & 31.14 & 81.89 & 169.23 & 262.85 \\
-U & Rate & 10.75 & 31.13 & 84.43 & 179.77 & 287.89 \\
-U & Arrival & 10.75 & 31.21 & 85.35 & 182.92 & 295.87 \\
-H* & Full & 10.99 & 31.35 & 82.48 & 174.50 & 276.80 \\
-H* & Rate & 10.99 & 31.41 & 85.45 & 185.90 & 302.81 \\
-H* & Arrival & 10.99 & 31.47 & 85.78 & 189.89 & 314.68 \\
-H1-CoSy & Default & 10.67 & 31.53 & 80.60 & 162.94 & 248.70 \\
-Earlier & Default & 9.89 & 28.71 & 71.35 & 146.47 & 224.30 \\
-PCFA & Default & 11.47 & 33.17 & 93.33 & 199.90 & 330.40 \\
-Greedy & Default & 8.63 & 26.40 & 71.03 & 159.55 & 250.85 \\
-VoI & Default & 7.13 & 25.30 & 57.17 & 115.90 & 199.40 \\
-\bottomrule\end{tabular*}
-\end{table*}
-\subsection{Rewards, optimization and selection}
-Let $\Delta W$ denote the change in cumulative team wait including ongoing waits, $w_+$ the weight newly completed, $n_+$ its task count, $n$ total completions to date and $b$ slots spent this step. Let $U_+$ sum the excess skill units divided by total demand per newly completed task. With step start $t$, step length $\Delta t$, terminal indicator $I$ and successful return indicator $R$, the aligned rewards are
+
+For head $h$ with probability ratio $\xi_h$, we average over applicable samples,
 \begin{align}
- r_H&=2w_+-0.012\Delta W+0.5w_+(1-t/H)+3I n/M,\\
- r_R&=-\Delta t/20+0.5n_+-0.04 U_+-0.01 b\nonumber\\
-    &\quad+I(5R-Y/20).
+ J_h=\E\big[&\min\{\xi_h A^h,\operatorname{clip}(\xi_h,0.8,1.2)A^h\}\nonumber\\
+             &+\lambda_h\mathcal H(\pi_h)\big].
 \end{align}
-Here $Y$ uses the training cap of 400\,s. The base Horizon reward replaces the waiting coefficient by 0.001, removes the early completion term and subtracts $0.02U_++0.01b$. Penalty policies additionally subtract their coefficient times the step count of ready waits.
+The actor maximizes $J_{\rm task}+0.5J_{\rm query}$ with entropy weights 0.01 and 0.02 respectively. Empty query batches omit the second term. Two PPO epochs use minibatches of 128. AdamW follows a cosine decay from $1.5\times10^{-4}$ to one tenth of that rate. For both heads, sum $\xi-1-\log\xi$ over applicable samples and divide the combined sum by the task batch size. Above 0.0375 the actor skips that step and stops for the update. Critic training still proceeds in that epoch. This optimization diagnostic differs from the exact divergence of the task scores on a fixed observation.
 
-Twelve environments supply four groups of three rollouts per update. Actor advantages combine normalized GAE ($\gamma=0.99$, trace coefficient 0.95) with within-group relative return. A privileged critic with 154,113 parameters observes true regimes and remaining delays. During training, eligible query choices receive an additional privileged credit of weight one. It depends on the opportunity, delivery and the change in decision with other commitments fixed. Query advantages are standardized separately and enter the loss at weight 0.5. Entropy weights are 0.01 for tasks and 0.02 for queries. We use two PPO epochs, minibatches of 128, clipping 0.2, a target Kullback--Leibler divergence of 0.025 and AdamW at $1.5\times10^{-4}$ with cosine decay to one tenth. The task and eligible-query divergence estimates are summed and divided by batch size. Above 0.0375 the actor skips that step and stops early. The critic still updates in that epoch. During the first quarter of training, $(p,\rho)$ rises from $(0.10,0.20)$ to $(0.45,0.35)$.
+Training draws mission identifiers from 1000--99999. Fleet and workload sizes are uniform on the integer ranges 9--25 and 15--45. Probabilities for MA-AT, SA-AT and SA-BT are 0.6, 0.2 and 0.2. Open, room and aisle layouts have equal probability. Mixed training uses Horizon on odd updates and Return on even ones. The first 60 updates increase $(p,\rho)$ from $(0.10,0.20)$ to $(0.45,0.35)$. The other updates retain the final pair.
 
 \begin{table*}[t]\centering
-\caption{End-to-end decision latency for U, pooled over calls on each device. Times are milliseconds. Top-$K$ uses arrival ranking. The final column isolates the median native feature calculation.}\label{tab:latency}
+\caption{Effect of introducing private delays on the time gap between S and each comparator. Gaps are S minus comparator in seconds. $D$ subtracts the undisturbed gap from the disrupted gap within each of 50 matched MA-AT missions. Both intervals refer to $D$.}\label{tab:contrast}
 \footnotesize\setlength{\tabcolsep}{5pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
-Scale & Device & Interface & Runs & Calls & Median & 95th & Native\\\midrule
-10 by 20 & CPU & Full & 25 & 7,622 & 12.21 & 18.30 & 0.04 \\
-10 by 20 & CPU & Top-K & 25 & 7,622 & 12.16 & 18.04 & 0.04 \\
-10 by 20 & GPU & Full & 25 & 7,622 & 5.11 & 6.63 & 0.01 \\
-10 by 20 & GPU & Top-K & 25 & 7,622 & 5.13 & 6.65 & 0.01 \\
-25 by 50 & CPU & Full & 25 & 25,956 & 13.25 & 22.01 & 0.05 \\
-25 by 50 & CPU & Top-K & 25 & 26,013 & 13.49 & 21.54 & 0.05 \\
-25 by 50 & GPU & Full & 25 & 25,956 & 5.28 & 7.24 & 0.01 \\
-25 by 50 & GPU & Top-K & 25 & 26,013 & 5.28 & 7.40 & 0.01 \\
-50 by 150 & CPU & Full & 25 & 65,791 & 17.58 & 30.80 & 0.07 \\
-50 by 150 & CPU & Top-K & 25 & 65,805 & 16.36 & 28.38 & 0.06 \\
-50 by 150 & GPU & Full & 25 & 65,791 & 6.23 & 22.35 & 0.04 \\
-50 by 150 & GPU & Top-K & 25 & 65,748 & 6.28 & 20.96 & 0.02 \\
-100 by 300 & CPU & Full & 25 & 150,621 & 34.73 & 48.74 & 0.38 \\
-100 by 300 & CPU & Top-K & 25 & 146,321 & 26.87 & 43.42 & 0.35 \\
-100 by 300 & GPU & Full & 25 & 150,621 & 23.77 & 31.84 & 0.43 \\
-100 by 300 & GPU & Top-K & 25 & 146,321 & 23.59 & 31.41 & 0.40 \\
-150 by 500 & CPU & Full & 5 & 48,380 & 70.60 & 92.41 & 0.81 \\
-150 by 500 & CPU & Top-K & 25 & 225,543 & 43.31 & 81.66 & 0.86 \\
-150 by 500 & GPU & Full & 5 & 48,380 & 29.82 & 46.50 & 0.75 \\
-150 by 500 & GPU & Top-K & 25 & 225,543 & 27.43 & 43.83 & 0.83 \\
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Comparator & $p=0$ & $p=0.45$ & $D$ & Missions & Missions and seeds\\\midrule
+PCFA & $+13.03$ & $-10.97$ & $-24.01$ & $[-34.27,-14.04]$ & $[-36.93,-11.09]$ \\
+VoI & $+6.03$ & $-53.32$ & $-59.35$ & $[-71.46,-46.69]$ & $[-73.68,-44.23]$ \\
+Greedy & $-41.05$ & $-106.88$ & $-65.83$ & $[-88.06,-42.22]$ & $[-89.41,-40.90]$ \\
+U & $-11.01$ & $-9.96$ & $+1.05$ & $[-5.42,7.57]$ & $[-10.80,14.01]$ \\
+H* & $-5.62$ & $-20.52$ & $-14.90$ & $[-20.69,-9.25]$ & $[-25.54,-4.41]$ \\
+H1-CoSy & $-7.05$ & $-7.91$ & $-0.86$ & $[-6.24,4.74]$ & $[-19.12,16.15]$ \\
+Base actor & $-14.39$ & $-24.26$ & $-9.87$ & $[-15.23,-4.50]$ & $[-32.87,9.13]$ \\
+MAPPO-Rev & $-8.50$ & $-29.07$ & $-20.57$ & $[-26.63,-14.72]$ & $[-33.48,-7.61]$ \\
+No revision & $-23.40$ & $-58.96$ & $-35.56$ & $[-42.94,-27.85]$ & $[-47.70,-22.37]$ \\
 \bottomrule\end{tabular*}
 \end{table*}
+
+Evaluation on identifiers 100001--100020 occurs at initialization and every 24 updates through 240 (Fig.~\ref{fig:training}). Only the ten noninitial evaluations are eligible for selection. The best mean score selects the checkpoint. Mixed validation alternates work orders in rooms and aisles, using completed weight divided by total weight or negative time divided by 400. Single-mode validation uses 12 robots and 30 MA-AT tasks in rooms, scoring WT or negative time directly. S and H* therefore differ in both training and selection. In the last training block the penalty-5 actor still waited on 156 of 50,135 ready opportunities. H* waited on none of 94,282.
+
+\section{Paired comparisons and fixed observations}
+\label{sec:empirical}
+
+\subsection{Controls and comparison units}
+Table~\ref{tab:settings} separates the actor inputs and execution rules. H1-\CoSy{} uses prospective estimates and the aligned Horizon reward. The actors with 18 robot inputs use the base reward without the deadline screen or the two objective-related robot channels. No revision omits edge scores, learned queries, reassignment and recovery. MAPPO-Rev permits reassignment with viewing radius eight but omits hysteresis, Bayesian inference, the learned query policy and edge scores.
+
+PCFA scores a proposed crew by $w_j\|\mathbf q_j\|_1\exp(-0.055\,t_{\rm last})$ per new member, where $t_{\rm last}$ is its latest predicted arrival relative to the current time. It screens completion against the active limit, reconsiders eligible trips on a two-second decision step that crosses a five-second boundary or reveals lateness and requires a weighted marginal gain above 0.08 to switch. Table~\ref{tab:control} gives the undisturbed and fixed-layout results.
+
 \begin{table*}[t]\centering
-\caption{Protocol comparison on the same 100 missions. Each pair reports mean capped seconds and mean secondary contacts. The privileged reference can access hidden simulator information.}\label{tab:grid}
+\caption{Initial ledgers at $150\times500$. Each row pools 20 missions, eight focal observations per mission and five fits (800 comparisons). The final three means are in nats. All comparisons here require cropping.}\label{tab:replay}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+Actor & Rank & Excluded & Switched & Same & Reranked & Certified & Truncation & Context & Total\\\midrule
+S & ETA & 582 & 30 & 188 & 146 & 182 & 2.528 & 0.101 & 2.630 \\
+U & ETA & 595 & 37 & 168 & 157 & 200 & 2.073 & 0.116 & 2.188 \\
+H* & ETA & 501 & 8 & 291 & 61 & 409 & 2.015 & 0.084 & 2.099 \\
+S & Rate & 481 & 45 & 274 & 146 & 197 & 2.092 & 0.068 & 2.160 \\
+U & Rate & 518 & 76 & 206 & 181 & 184 & 1.788 & 0.069 & 1.857 \\
+H* & Rate & 369 & 26 & 405 & 77 & 354 & 1.447 & 0.057 & 1.503 \\
+\bottomrule\end{tabular*}
+\par\smallskip\raggedright Excluded, switched and same partition the full-graph choices. Reranked compares the two ways of scoring the retained set, including cases in which the full winner was excluded. Certified counts choices proven invariant relative to the restricted scores by the top-two bound.\par
+\end{table*}
+
+Standard missions use identifiers 200001--200050 and Shift 200201--200230. Pairing also requires matching family, mode, layout and scale. In both MA-AT modes the 50 pairs at $p=0$ and $p=0.45$ match on hashes of skills, depots, sites, demands, releases, speeds, durations and weights. For comparator $c$ we average fits on mission $i$ and compute $g_i(p)=Y_{i,S}(p)-Y_{i,c}(p)$. Table~\ref{tab:contrast} uses $g_i(0.45)-g_i(0)$ before rounding.
+
+For $n$ missions, bootstrap multiplicities are multinomial with $n$ draws, equal probabilities and seed 271828. We use 100,000 replicates and the 2.5th and 97.5th percentiles. In a rectangular array $d_{ik}$ of paired changes with $K_f$ matched fits, draw the fit multiplicities independently with seed 314159. A crossed replicate is
+\begin{equation}
+ \bar d^*=\frac{1}{nK_f}\sum_{i,k}u_iv_kd_{ik}.
+\end{equation}
+Here $u_i,v_k$ count mission and fit draws. Deterministic controls repeat across fits. With few fits the crossed interval diagnoses sensitivity to training seeds.
+
+Wait rates pool eligible opportunities, excluding recovery and compulsory idleness. Durations include compulsory spells. Idle percentage times elapsed time divided by 100 gives uncommitted seconds per robot. On-site time includes accruing spells and divides by fleet size. On three matched seeds H* waited in 9,177 of 9,735 eligible turns without a ready task. Mean WT was 20.71 versus 21.49 with penalty 5.
+
+\subsection{Selecting and replaying the input}
+
+All five test scales and both validation scales use a $32\times32$\,m map with four copies of the room layout on a 0.8\,m grid. Shortlist validation uses identifiers 150001--150010 at each of the two largest scales. For each candidate width we evaluate the two orderings in the paper and a third that ranks by decreasing $w_j(f^--f^+)$ before ETA. All prioritize readiness. The score averages WT divided by task count across missions, fits, scales and the two validation actors. The blind scales each begin at identifier 200201. There are 30 missions at each of the first three scales and 20 at each of the last two.
+
+\begin{table*}[t]\centering
+\caption{Evaluation time for U (ms) on the central processing unit (CPU) and graphics processing unit (GPU), pooling action calls and diagnostic re-evaluations. Top-$K$ uses ETA. Native gives median prospective feature time, counting skips as zero.}\label{tab:latency}
 \footnotesize\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}\toprule
-Protocol & \multicolumn{2}{c}{S} & \multicolumn{2}{c}{U} & \multicolumn{2}{c}{PCFA} & \multicolumn{2}{c}{H1-CoSy} & \multicolumn{2}{c}{Earlier}\\ & $Y$ & Contacts & $Y$ & Contacts & $Y$ & Contacts & $Y$ & Contacts & $Y$ & Contacts \\\midrule
+ & & & \multicolumn{4}{c}{CPU} & \multicolumn{4}{c}{GPU}\\\cmidrule(lr){4-7}\cmidrule(lr){8-11}Scale & Input & Runs & Calls & Median & 95th & Native & Calls & Median & 95th & Native\\\midrule
+$10\times20$ & Full & 25 & 7,622 & 12.21 & 18.30 & 0.04 & 7,622 & 5.11 & 6.63 & 0.01 \\
+$10\times20$ & Top-K & 25 & 7,622 & 12.16 & 18.04 & 0.04 & 7,622 & 5.13 & 6.65 & 0.01 \\
+$25\times50$ & Full & 25 & 25,956 & 13.25 & 22.01 & 0.05 & 25,956 & 5.28 & 7.24 & 0.01 \\
+$25\times50$ & Top-K & 25 & 26,013 & 13.49 & 21.54 & 0.05 & 26,013 & 5.28 & 7.40 & 0.01 \\
+$50\times150$ & Full & 25 & 65,791 & 17.58 & 30.80 & 0.07 & 65,791 & 6.23 & 22.35 & 0.04 \\
+$50\times150$ & Top-K & 25 & 65,805 & 16.36 & 28.38 & 0.06 & 65,748 & 6.28 & 20.96 & 0.02 \\
+$100\times300$ & Full & 25 & 150,621 & 34.73 & 48.74 & 0.38 & 150,621 & 23.77 & 31.84 & 0.43 \\
+$100\times300$ & Top-K & 25 & 146,321 & 26.87 & 43.42 & 0.35 & 146,321 & 23.59 & 31.41 & 0.40 \\
+$150\times500$ & Full & 5 & 48,380 & 70.60 & 92.41 & 0.81 & 48,380 & 29.82 & 46.50 & 0.75 \\
+$150\times500$ & Top-K & 25 & 225,543 & 43.31 & 81.66 & 0.86 & 225,543 & 27.43 & 43.83 & 0.83 \\
+\bottomrule\end{tabular*}
+\end{table*}
+
+For the post hoc study, we regenerate every test mission at all five scales and read the first eight robots' observations without executing any actions. The budget matches the scale experiment. Separate multiplication and addition when scaling uniform draws reproduce the original rounding. All 130 instance digests match.
+
+For inference we promote the exported weights from \texttt{float32} to \texttt{float64} in NumPy, leaving observations unchanged. For each robot, fit and policy we score the full graph once, restrict the scores to each shortlist and score each shortened graph again. Each of 31,200 rows stores the original winner, retained legal indices (padding $-1$) and their full and recomputed log probabilities. These recover both divergence terms but omit the ordering of removed slots.
+
+\begin{table*}[t]\centering
+\caption{The same 100 corridor missions under five schedulers. Each column pair gives mean capped seconds and mean secondary contacts. Priority bilateral can dispatch a substitute upon receiving a reply. Only the final row has privileged gate information.}\label{tab:grid}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}\toprule
+Protocol & \multicolumn{2}{c}{S} & \multicolumn{2}{c}{U} & \multicolumn{2}{c}{PCFA} & \multicolumn{2}{c}{H1-CoSy} & \multicolumn{2}{c}{Base actor}\\ & $Y$ & Contacts & $Y$ & Contacts & $Y$ & Contacts & $Y$ & Contacts & $Y$ & Contacts \\\midrule
 Passive & 315.98 & 31.88 & 330.49 & 34.01 & 315.74 & 31.11 & 321.29 & 33.63 & 320.21 & 29.86 \\
 Pull & 313.40 & 29.32 & 324.63 & 31.18 & 317.80 & 27.32 & 318.44 & 31.19 & 314.33 & 27.65 \\
 Bilateral & 307.80 & 25.03 & 322.52 & 27.33 & 308.93 & 23.53 & 315.26 & 26.94 & 308.08 & 22.97 \\
@@ -264,8 +460,11 @@ Severe / soft & 290.26 & 16.40 & 306.78 & 17.79 & 284.58 & 15.89 & 295.94 & 17.5
 Privileged & 197.45 & 0.00 & 211.68 & 0.00 & 170.14 & 0.00 & 200.25 & 0.00 & 210.75 & 0.00 \\
 \bottomrule\end{tabular*}
 \end{table*}
+
+In the archived log-space calculation the decomposition residual was below $2.6\times10^{-14}$ nats. Certification requires a margin above $10^{-12}$ nats. The closest absolute gap after reduction exceeded $2.3\times10^{-6}$. Of 2,267 within-set changes, 676 promoted an alternative ranked third or lower. No initial observation required reduction at 10 or 25 robots. Each ordering reduced 3,570 of 3,600 inputs at 50 robots and all at both larger scales (largest in Table~\ref{tab:replay}).
+
 \begin{table*}[t]\centering
-\caption{Capped seconds / mean slots consumed at the assigned budget. Each learned sender is averaged over three gate seeds within each mission and controller seed.}\label{tab:budget}
+\caption{Communication budgets in shared corridors. Entries give capped seconds / slots used, averaging learned policies over three sender fits for each mission and scheduler seed.}\label{tab:budget}
 \footnotesize\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 Policy & Sender / receiver & 0 & 4 & 8 & 12 & 20\\\midrule
@@ -277,16 +476,40 @@ PCFA & Learned / hard & 315.74 / 0.00 & 305.10 / 3.99 & 288.78 / 7.80 & 281.42 /
 PCFA & Learned / soft & 315.74 / 0.00 & 303.72 / 3.96 & 290.59 / 7.29 & 286.03 / 8.97 & 283.80 / 9.47 \\
 \bottomrule\end{tabular*}
 \end{table*}
-Training identifiers range from 1000 to 99999. We use seeds 11, 22, 33, 44 and 55, with the first three for penalty, voluntary waiting and architecture studies. Every 24 updates we validate on 100001--100020. Mixed policies alternate modes by update in training and by instance at validation. They use normalized throughput or negative normalized capped time. Specialists use rooms with 12 robots and their own objective. The best eligible checkpoint is selected from updates 24 through 240. The separate shortlist selection uses 150001--150010, $K\in\{16,24,32,48,64\}$ and arrival, rate or gain ranking. Standard missions use 200001--200050. Shift and scaling use identifiers starting at 200201 within each design.
 
-\subsection{Comparison configurations}
-The earlier graph actor uses six robot--task features. H1-CoSy adds team forecasts and a deadline screen. It shares the aligned Horizon reward with S, U and H*. The earlier actor, MAPPO-Rev, No revision and the privileged actor use the base Horizon reward. The Return reward is common. These five comparators each use a separate fit per mode. The no-revision adaptation disables reassignment, edge scores and learned queries. MAPPO-Rev permits revision, disables hysteresis, Bayesian delay inference, edge scores and learned queries, and extends the viewing radius to eight. The privileged core reference sees hidden states and omits queries. Greedy and No revision cannot trigger forced recovery. The simulator's deadlock flag is always false with recovery enabled, so it cannot compare policies.
+The independent probe uses mission 200201 per scale, eight robots, two layers and three inputs, averaging over heads. Its eight query slots are unused at initialization. All 1,800 single-precision actions matched the replay. We exclude slot 0 and renormalize each head over real tasks. On the largest full graph, ineligible tasks received 22.74\% of the attention in U's second layer. Across scales, seven of 360 reduced second-layer ETA cases had a lower legal peak than Full. Proposition 1 gives a sufficient condition per head.
 
-PCFA builds candidate teams by discounting skill contributions according to the latest arrival. It awards the team with the highest discounted task utility per new member. It reconsiders bids after five seconds or on overdue information and requires a gain above 0.08 to switch an existing assignment. The corridor reference can see gate information unavailable to ordinary robots. In corridors the critical sender requires a pre-overdue encounter, a severe or sufficiently costly interruption and either a coalition or predicted traffic. Pull targets overdue members of the same team. Priority bilateral permits at most $\max(1,\lfloor B/4\rfloor)$ pulls when communication is enabled. It checks for a critical skill, at least six seconds overdue and a posterior score. A stopped reply can release the old assignment, freeze its holder temporarily and dispatch the nearest eligible replacement. Broadcast silence leaves replies possible. In the payload study an ETA-only receiver infers severe delay when the estimate exceeds nominal arrival by at least 12.5\,s. Gate-only reception uses a 120\,s record from receipt. Each learned sender uses antithetic evolution strategies on PCFA missions 50001--50060 for 30 generations with six perturbation pairs. The objective penalizes capped time plus 360 times the unfinished task fraction.
+Matching scale, mission, robot, policy and fit yields 306 Full--ETA conflicts, 431 Full--Rate and 182 ETA--Rate. In the last group both winners are real tasks, with log odds above $1.58\times10^{-4}$ over each other in the respective inputs. Comparisons with Full alone miss 69 conflicts. For example, on mission 200211 at $150\times500$, S (seed 33, robot 4, indexed from zero) chose slot 74 on Full. Both lists dropped 74 and retained 70 and 152. ETA chose 70 and Rate chose 152. Among 8,370 reduced triples, 345 have one conflict, 287 two and none three. We verify the minimum by permuting the distinct winners, placing unchosen alternatives last.
 
-\section{Additional comparisons}
+If the full winner must be preserved, each conflict with Full forces a shortlist mismatch. The 69 additional conflicts each force one more. Ranking the full winner first and matching all remaining compatible choices attains $306+431+69=806$ mismatches in 16,740 shortlist decisions. Reusing the original full scores instead incurs 2,267.
+
+\subsection{Latency and numerical checks}
+Each timed call includes observation construction, optional selection, inference and index recovery, with GPU synchronization at the boundaries. The timer pools action calls with re-evaluations that withhold one reply to check for changed choices. Only the original choice is applied. The archive does not label the call types separately. Table~\ref{tab:latency} reports U on a Xeon Platinum 8280L and a dedicated RTX 2080 Ti. At the largest scale Full uses one mission and ETA five. On their common mission 200201, 48,380 Full calls and 45,081 ETA calls per device yield 95th percentiles of 92.41 and 80.46\,ms on CPU and 46.50 and 43.94\,ms on GPU.
+
+The timing code alone canonicalizes symmetric query choices. Of 230 paired single-precision trajectories, 229 matched across devices. One reduced $50\times150$ run completed 84 versus 85 tasks. Both devices gave 84 in double precision. Separately, all 3,557 small-instance choices agreed in the double-precision export check of 214 best and final actors. These tests cover the evaluated decisions.
+
+\section{Protocol comparisons}
+\label{sec:protocols}
+
+\subsection{Triggers and route changes}
 \begin{table*}[t]\centering
-\caption{Severe alerts with SoftBayes under three separate perturbations. Each pair reports capped seconds and secondary contacts per corridor mission. The default is 30\% silence with no packet loss or label error. S reuses its default point in the silence rows. Dashes mark untested settings.}\label{tab:perturb}
+\caption{Deletion of one delivered message with its slot already spent. Each contrast is deletion minus reference per removed message. Intervals resample missions with all their deletions.}\label{tab:deletion}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Actor & Sender & Messages & Secondary contacts & Capped time (s)\\\midrule
+U & Severe & 3,616 & $+1.50\ [1.05,1.93]$ & $+2.27\ [-0.06,4.68]$ \\
+U & Value & 2,847 & $+1.31\ [0.79,1.82]$ & $+1.26\ [-0.69,3.26]$ \\
+PCFA & Severe & 704 & $+1.36\ [0.44,2.27]$ & $+4.92\ [-1.08,11.08]$ \\
+PCFA & Value & 500 & $+1.86\ [1.02,2.73]$ & $+7.16\ [1.40,13.17]$ \\
+\bottomrule\end{tabular*}
+\end{table*}
+
+\figwide{figS2}{The reference budget is eight slots. (a,b) U, (c,d) PCFA. Each pair shows mean capped time and mean slots consumed on the same 100 corridor missions. Markers indicate the five tested budgets. Learned senders were fitted with PCFA.}{budget}
+
+The 100 kinematic missions, identifiers 300001--300100, alternate rooms and aisles. Each closure is severe with probability 0.35. The closure schedule is exogenous. This setting suppresses new private departure delays while retaining the default prior and query logic. Independent draws for physical stoppage and sender silence each have probability 0.30, keyed by mission, gate, closure, robot and leg. On contact a robot replans with a local hard exclusion, normally 45\,s for a severe label and 2.5\,s for a short one. The arrival estimate adds 13.5 or 0.75\,s for stoppage, respectively. Algorithm~\ref{alg:notice} describes the severe-alert protocol with soft reception. A generic receiver uses the class-independent cost $28e^{-u/25}$ seconds. The critical sender requires an encounter before nominal arrival, either a severe label or at least four seconds of estimated penalty, and either a multi-member assignment or predicted traffic. Its soft version retains a 45\,s broadcast record for duplicate suppression, separate from its 120\,s routing note.
+
+\begin{table*}[t]\centering
+\caption{One-factor sweeps in the kinematic corridors. The reference protocol uses severe alerts, SoftBayes, 30\% silence and no loss or label errors. Entries give capped seconds and contacts. S reuses the reference in the silence block. Dashes mark untested settings.}\label{tab:perturb}
 \footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
  & & \multicolumn{2}{c}{S} & \multicolumn{2}{c}{U} & \multicolumn{2}{c}{PCFA}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}Perturbation & Rate (\%) & $Y$ & Contacts & $Y$ & Contacts & $Y$ & Contacts\\\midrule
@@ -304,8 +527,22 @@ Silence & 0 & --- & --- & 302.61 & 17.26 & 289.22 & 14.22 \\
  & 60 & --- & --- & 311.48 & 20.21 & 288.62 & 17.58 \\
 \bottomrule\end{tabular*}
 \end{table*}
+
+A waiting robot can query an eligible overdue teammate. Pull selects the most overdue. Both bilateral protocols combine critical broadcasts and queries. While budget remains, both use the working delay model to update the severe probability $\tilde p_L=\Pr(L\mid A,D>a)$ and mean residual time using nonreceipt. Bilateral queries the teammate with the largest product of these two estimates if it exceeds 3\,s. Priority bilateral dispenses with this threshold. It maximizes the same product among teammates supplying a missing skill, at least six seconds late and satisfying
+\begin{equation}
+ \tilde p_L p_{\rm sil}\,0.30/[1-(1-p_{\rm sil})q_L]>0.035 .
+\end{equation}
+The factor 0.30 is a heuristic allowance for physical stoppage. Priority bilateral permits $\max(1,\lfloor B/4\rfloor)$ pulls for positive budget $B$. A silent sender may reply. If a valid reply on the current leg reports a gate and confirms a silent robot is still immobilized, the manager cancels its reservation and keeps it unavailable until the stop ends. An idle substitute must share a skill that the stalled robot supplies and the station still lacks. The manager immediately dispatches the one with the shortest estimated trip and spends no extra slot. If none qualifies it alerts the remaining team. The privileged protocol observes hidden gate information (Table~\ref{tab:grid}).
+
+For value-based transmission the sender forecasts approach times $u_i$ and additional travel $b_i$ for bypassing the gate. It includes only other unconfirmed travellers predicted to reach that crossing en route to a task. It compares $\sum_i(w_z(u_i)-b_i)_+$ with $2+4(1-B_{\rm rem}/B)$ seconds, where $B_{\rm rem}$ is the remaining budget. Both value and severe-only sending suppress a duplicate for a gate with an active record or the sender's own transmission in flight. Eligibility, receipt and later traffic can all differ between protocols.
+
+\subsection{Trained senders and communication budgets}
+For each of hard and soft routing, three sender fits use PCFA missions 50001--50060 with eight slots. A sender sees the remaining budget fraction, estimated penalty divided by ten and clipped to $[0,4]$, severe label, coalition indicator, predicted traffic divided by four and capped at one, gate presence and whether the contact precedes nominal arrival. A layer of 32 hyperbolic tangent units feeds a sigmoid with threshold 0.5. An evolution strategy uses 30 generations, each with six missions and six antithetic perturbation pairs, to minimize $Y+360(1-n/30)$. We transfer each sender to U without refitting and average over sender fits, scheduler fits and missions in that order. The sweep covers seven protocols. Table~\ref{tab:budget} and Fig.~\ref{fig:budget} compare severe alerts with soft reception and both learned senders. The other four use critical alerts, generic decay, priority bilateral queries or value-based transmission. With U, raising the allowance from 12 to 20 reduced mean time for the learned sender with hard reception from 304.40 to 297.60\,s. Severe-only sending with soft reception used fewer than ten slots at either allowance.
+
+\subsection{Changing a report and suppressing one delivery}
+
 \begin{table*}[t]\centering
-\caption{Shared gates in 3D. U in Return mode with the same severe sender, two receiver rules, 40 missions and five training seeds. Each triple reports capped seconds, full returns and secondary contacts.}\label{tab:transfer}
+\caption{Receiver sensitivity in PyBullet. Each triple reports capped seconds, return percentage and secondary contacts under U with severe alerts (40 missions, five fits).}\label{tab:transfer}
 \footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
  & &\multicolumn{3}{c}{SoftBayes}&\multicolumn{3}{c}{Generic decay}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}Loss (\%) & Label error (\%) & $Y$ & $R$ (\%) & Contacts & $Y$ & $R$ (\%) & Contacts\\\midrule
@@ -317,25 +554,52 @@ Silence & 0 & --- & --- & 302.61 & 17.26 & 289.22 & 14.22 \\
 \bottomrule\end{tabular*}
 \end{table*}
 
-\subsection{Execution cost and parity}
-Tables~\ref{tab:control} and~\ref{tab:scale} give the control and scaling results. Table~\ref{tab:latency} reports U on a Xeon Platinum 8280L and a dedicated RTX 2080 Ti. At the largest scale the full graph uses only mission 200201, while Top-$K$ uses 200201--200205. Restricting both to 200201 gives 48,380 and 45,081 calls per device. CPU medians are 70.60 and 48.04\,ms and 95th percentiles are 92.41 and 80.46\,ms. The corresponding GPU values are 29.82 and 28.13\,ms, and 46.50 and 43.94\,ms. Decision states need not coincide. The timed implementation resolves symmetric query ties canonically. Of 230 paired FP32 trajectories, 229 agree across CPU and GPU. On $50\times150$, seed 22 with arrival pruning on mission 200201, throughput is 84 versus 85. The FP64 diagnostic yields 84 on both devices. Separately, comparing all 214 best and final exports with the training framework in FP64 on 3,557 small-instance decisions gives no argmax change and maximum logit difference $8.71\times10^{-14}$ (rounded upward). This test compares implementations on the same observations.
+\begin{table*}[t]\centering
+\caption{Forced recovery tests. Unfinished counts runs with outstanding tasks at termination. Times in seconds include the fixed Horizon endpoint. Only Return requires the fleet to reach the depot.}\label{tab:stress}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Setting & Runs & Cap & Unfinished & Returned & Minimum & Maximum & Retries\\\midrule
+Private, Horizon & 240 & 120 & 193 & --- & 120.00 & 120.00 & --- \\
+Private, Return & 240 & 5000 & 0 & 240 & 29.20 & 569.37 & --- \\
+One failure & 120 & 5000 & 0 & 120 & 35.26 & 115.95 & --- \\
+Two failures & 120 & 5000 & 0 & 120 & 43.07 & 143.09 & --- \\
+Bridge, rooms & 120 & 2500 & 0 & 120 & 54.55 & 360.16 & 7,905 \\
+Bridge, aisles & 120 & 2500 & 0 & 120 & 60.18 & 381.77 & 9,308 \\
+\bottomrule\end{tabular*}
+\end{table*}
 
-\subsection{Communication and physical simulation}
-Tables~\ref{tab:grid} and~\ref{tab:budget} compare 100 missions (300001--300100). In these kinematic tests each gate first closes at a time uniform on $[0,8]$\,s. Each closure is severe with probability 0.35 and lasts according to the two laws in Eq.~(3) of the main paper. An open period of four seconds plus an exponential draw of mean 12\,s separates closures. All scheduled windows apply. Several sweeps share the default runs. The 121,500 corridor records include 1,200 reference replays for deletion. The other records contain ordinary protocol or sweep outcomes. Removing a message preserves the cost and the prefix before receipt and lets the simulation continue. For mission $i$ with $n_i$ delivered messages and changes $d_{ij}$, the reported estimate is
-\[
- \frac{\sum_i\sum_{j=1}^{n_i}d_{ij}}{\sum_i n_i}.
-\]
-Resampling entire mission clusters preserves the denominator weighting. We order clusters by mission identifier before applying multinomial draws with seed 271828. The stored summary used encounter order for deletion clusters, so finite resampling can change interval endpoints slightly. There are 3,616 and 2,847 deletions for U and 704 and 500 for PCFA under the severe and value senders, respectively. The four contact differences are 1.50, 1.31, 1.36 and 1.86. The corresponding time differences are 2.27, 1.26, 4.92 and 7.16\,s.
+A gate-only report omits the arrival update. Its receiver starts a severe record at receipt, half a second after observation. An arrival-only report omits the gate. For a matching current trip the receiver infers a severe delay if the estimated arrival exceeds nominal by at least 12.5\,s. It creates no gate record. These changes can affect later transmissions even with the same trigger logic.
 
-In the shared-gate simulation the passive and alert arms start with zero and eight slots. The task policy can read the remaining budget even though the query output is fixed at zero. For S, 109 of 200 Horizon pairs have no sends in either run. Their work differences sum to 0.595 per pair when divided by 200, and the remaining pairs contribute 1.065. For S in Return the corresponding time contributions are $-8.975$ and $-3.382$\,s. Even PCFA can take additional query-eligible turns. End-of-run records cannot identify the first decision that changed.
+For deletion tests we first check an intact replay, then verify its prefix and cumulative cost up to a selected receipt. We suppress that delivery, leave its slot spent and let the policy evolve. U and PCFA under severe and value sending provide 1,200 reference runs with 7,667 deletions. For mission $i$ with $n_i$ deletions and outcome differences $d_{ij}$, the per-message mean is
+\begin{equation}
+ \widehat\Delta=\frac{\sum_i\sum_{j=1}^{n_i}d_{ij}}{\sum_i n_i}.
+\end{equation}
+We resample missions with their counts in identifier order. Changing the order can shift finite-bootstrap endpoints. All four contact intervals in Table~\ref{tab:deletion} are positive. Only value-based sending with PCFA gives a time interval wholly above zero. Suppression changes later decisions and traffic, so individual effects need not add up.
 
-The 9,400 PyBullet 3.2.7 runs comprise 1,240 fixed-public-map and 8,160 shared-gate evaluations at 60\,Hz with no PyTorch import. The two groups use identifiers 301--320 and 401--440. The first group schedules two temporary gate obstacles and a separate speed restriction to 35\% of nominal. The second samples shared closure durations. Additional releases occur in both modes. The 3D tests use weights in $\{1,2,3\}$. On U the mean Return contact count with severe alerts is 0.255 at zero packet loss and 0.460 at 30\% loss, compared with 1.175 under passive execution. Tables~\ref{tab:perturb} and~\ref{tab:transfer} separate the effect of an unavailable sender from that of a lost message or an incorrect label.
+\subsection{Transmission and perception errors}
+We varied silence, packet loss and label errors separately (Table~\ref{tab:perturb}). For S, contacts rose from 16.40 to 21.13 at 40\% loss and to 17.66 at 30\% label error. For U, raising silence from zero to 60\% increased contacts from 17.26 to 20.21.
 
-\subsection{Sensitivity to fitted seeds}
-The mission intervals use a shared 100,000-draw resampling scheme with seed 271828. As an additional diagnostic, for a rectangular array of paired differences we independently draw mission multiplicities and training-seed multiplicities (seed 314159 for columns), applying their product to each cell. In this crossed resampling, S minus U on MA-AT ranges from $-29.20$ to $+8.37$\,s between the 2.5th and 97.5th percentiles, compared with the mission-only interval $[-15.81,-4.08]$. Two large improvements dominate the five seed means. The large-team S throughput gain retains an interval of $[35.44,51.84]$ tasks. The S corridor time change remains $[-33.79,-17.51]$\,s. For the rigid-body transfer, the S Horizon gain spans $[0.31,2.95]$, while the U time change spans $[-44.21,6.15]$\,s. The trained-seed sensitivity thus differs across comparisons.
+\section{Physical simulation and stress tests}
+\label{sec:stress}
 
-\subsection{Stress and reproducibility}
-The stress set uses identifiers 73300--73419. Private cases vary robot count, task count, mode and gate, choosing the first, last or a random legal action according to the identifier. The deterministic launch tests use 12 robots and six jobs. Bridge tests use six robots and eight jobs in two layouts. This stress mode also releases unconfirmed non-focus reservations still travelling more than 20\,s past nominal arrival, preserving physical stoppages. There were 81 such releases. Return caps are 5,000\,s in private and launch tests and 2,500\,s for bridges. The private tests check cumulative revision counts, open tasks and ready waits. The internal deadlock flag is false by construction when recovery transitions are enabled, so terminal returns and observed bound margins supply the relevant evidence.
+\subsection{Rigid-body execution}
+All 9,400 PyBullet 3.2.7 runs use fresh clients, NumPy inference, 60\,Hz integration, velocity commands every six steps and zones limiting speed to 35\% of nominal. The 1,240 fixed-layout runs (301--320) use two temporary barriers and eight query slots. Return requires all robots within 0.18\,m of their depots at once. A displaced robot must return again.
 
-The \href{https://github.com/perceptie/syncrev-neuro-symbolic-tight-rendezvous}{public SyncRev repository} includes compact mission and deletion records, model exports, numerical summaries and scripts. The analysis directory regenerates the tables and additional checks. The original symbolic checks cover component identities. The launch-bound and attention diagnostics operate on archived parameters and observations. The proofs above establish the general results.
+In the 8,160 shared-gate runs (401--440), Return ends when every robot has come within 0.32\,m of its depot at least once. Queries are disabled. Passive execution has no slots and active protocols have eight. At first contact per robot and closure, stoppage and sender silence each have probability 0.30 even on a perfect channel. A requested closure can expire while the passage is occupied. Each additional robot counts once per closure.
+
+For U with severe alerts, 30\% packet loss raised mean contacts from 0.255 to 0.460 with SoftBayes and from 0.295 to 0.485 with generic decay (Table~\ref{tab:transfer}). Budget can change a feature or a check time. In S Horizon, 109 of 200 pairs sent nothing. Their summed WT difference divided by 200 contributed 0.595 of the 1.66 gain. Group membership depends on realized traffic.
+
+\subsection{Finite tests of recovery}
+Eight settings share identifiers 73300--73419. The 480 private cases vary size, mode, gate and action rule, including first, last and random legal choices. We ran 240 launch cases with 12 robots and six tasks and 240 bridge cases with six robots and eight tasks across two layouts. The bridge test released 81 unconfirmed non-focus reservations more than 20\,s overdue, leaving physical stops in force. Table~\ref{tab:stress} reports endpoints since recovery can suppress a deadlock alarm while work remains.
+
+To compare the launch bound with the stress monitor, put $U_0=T_0+e$. The reference expression is
+\begin{align}
+ T_{\rm ref}={}&M\big[s+\max(T+D,d_{\rm v},U_0)+T+D+3h\big]\nonumber\\
+ &+f(U_0+h)+T+h .
+\end{align}
+For these static instances $d_{\rm v}=5$, $\tau_{\rm lock}=1$, $h=2$, $T_0=T$ and $e=T+h$, all in seconds. We obtain $T$ by adding four grid spacings of 0.4\,m to the navigation graph diameter of 24.0735\,m and dividing by the minimum speed. The static grid has 1,377 nodes. Since $U_0\ge d_{\rm v}+\tau_{\rm lock}$, the reference charges at least the stage time in Theorem 3, and its per-failure allowance covers the single clearance interval. Minimum margins are 318.91 and 300.58\,s. The 41.40\% reduction averages $1-T_{\rm launch}/T_{\rm ref}$ over 240 fixed records.
+
+\section{Reconstructing the results}
+The \href{https://github.com/perceptie/syncrev-neuro-symbolic-tight-rendezvous}{public repository} provides table scripts, 15 actors and slot scores. Its 175,890 mission records cover 46,190 core runs including validation, 120,300 corridor rows and 9,400 rigid-body runs. The corridor sweeps reuse 24,600 reference rows, leaving 95,700 distinct combinations of settings, missions and seeds. Separate files contain 7,667 deletions and 186,922 timed calls from the common large mission.
+
 \end{document}

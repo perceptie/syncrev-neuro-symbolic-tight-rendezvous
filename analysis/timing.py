@@ -1,4 +1,4 @@
-"""Common-mission check on the largest timing runs. Optional import of raw cells."""
+"""Common-mission check on the largest timing runs. The legacy decision column indexes evaluation calls including diagnostic re-evaluations."""
 import argparse,csv,gzip,io,json,tarfile
 from pathlib import Path
 import numpy as np
@@ -31,4 +31,4 @@ assert len(groups)==4
 for key,parts in sorted(groups.items()):
     assert sorted(parts)==[11,22,33,44,55]
     v=np.concatenate(list(parts.values()))
-    print(*key,len(v),'decisions, median and 95th percentile (ms)',np.percentile(v,[50,95]).round(2))
+    print(*key,len(v),'evaluation calls including reply checks, median and 95th percentile (ms)',np.percentile(v,[50,95]).round(2))
