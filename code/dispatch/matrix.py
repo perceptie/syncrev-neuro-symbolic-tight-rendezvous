@@ -195,13 +195,13 @@ def main():
     p.add_argument('--workers',type=int,default=64)
     a=p.parse_args()
     assert 1<=a.workers<=72 and __debug__
-    assert provenance()==json.loads((RUNS/'selected_sparse.json').read_text())['runtime']
     if a.stage=='plan':
         for stage in ('comm','pybullet'):
             groups=matrix(stage)
             print(stage,len(groups),'unique batches',sum(map(len,groups)),'cells',
                   Counter((s['model'],s['suite']) for g in groups for s in g))
         return
+    assert provenance()==json.loads((RUNS/'selected_sparse.json').read_text())['runtime']
     if a.stage=='bench':
         install()
         for group in matrix('comm'):

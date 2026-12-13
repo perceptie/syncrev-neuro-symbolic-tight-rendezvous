@@ -1,8 +1,8 @@
 """Package immutable result JSONs separately from logs, checkpoints and work files."""
+import argparse
 from pathlib import Path
 import json
 import os
-import sys
 import tarfile
 import time
 from common_v3 import ROOT, atomic, sha
@@ -12,7 +12,6 @@ out=runs/'archives'
 control=runs/'control'/'final'
 plans={'comm':{'comm':12150},'pybullet':{'pybullet':1880},
        'probe_latency':{'probe':75,'latency':25,'timing':43,'timing_symmetric':460,'control/diagnostic_graphs':4}}
-out.mkdir(exist_ok=True)
 
 
 def pack(tag):
@@ -42,6 +41,10 @@ def pack(tag):
 
 
 def manifest():
+    audit=json.loads((runs/'analysis'/'sha256.json').read_text())
+    for path,expected in audit.items():
+        if sha(runs/path)!=expected:
+            raise ValueError(f'analysis input changed: {path}')
     files=[runs/'complexity.json']
     for folder,glob in [('analysis','*.json'),('probe','*.json'),('latency','*.json'),
                         ('push_training','*.json'),('push_training','*.npz')]:
@@ -60,7 +63,16 @@ def manifest():
 
 
 if __name__=='__main__':
-    for tag in sys.argv[1:]:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--formal-only',action='store_true',
+                        help='Archive formal timing without the historical interrupted pilot.')
+    parser.add_argument('tags',nargs='+',choices=[*plans,'manifest'])
+    args=parser.parse_args()
+    if args.formal_only:
+        for stage in ('timing','control/diagnostic_graphs'):
+            del plans['probe_latency'][stage]
+    out.mkdir(exist_ok=True)
+    for tag in args.tags:
         if tag=='manifest':
             manifest()
         else:

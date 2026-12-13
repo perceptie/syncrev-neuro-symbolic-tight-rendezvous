@@ -1,4 +1,5 @@
 """Multi-model probe and exact model complexity. CPU only, preserving the locked V3 cell schema."""
+import argparse
 from itertools import product
 from multiprocessing import get_context
 from pathlib import Path
@@ -24,6 +25,9 @@ def collect(job):
 
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workers',type=int,default=64,choices=range(1,73),metavar='N')
+    args=parser.parse_args()
     import torch
     from syncrev.model import model_complexity
     torch.set_num_threads(1)
@@ -32,7 +36,7 @@ if __name__=='__main__':
     assert (choice['winner']['rank'],choice['winner']['k'])==('eta',16)
     jobs=list(product(SPARSE_MODELS,SEEDS,SCALES))
     print(time.strftime('%F %T'),len(jobs),'jobs')
-    with get_context('fork').Pool(64) as pool:
+    with get_context('fork').Pool(args.workers) as pool:
         print('probe rows',sum(pool.imap_unordered(collect,jobs)))
     table=[]
     for name in MODELS:

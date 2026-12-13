@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, checkpoints, or datasets in your research, please cite the accompanying manuscript."
-title: "Neuro-Symbolic Graph-Attention Coalition Scheduling and Soft-Cost Hazard Routing for Resilient Multi-Robot Tight Rendezvous"
+title: "Learning when to commit in multi-robot rendezvous under uncertain arrivals"
 type: software
 authors:
   - family-names: Wang
