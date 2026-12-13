@@ -1,0 +1,69 @@
+# Graphical Abstract: SyncRev-V3 Neuro-Symbolic Tight Rendezvous & Soft-Cost Corridor Routing
+# Archetype: cvpr-figure/templates/framework-with-io.yaml (Option A approved)
+figure:
+  id: graphical_abstract
+  venue: generic
+  width: 522
+  font: times
+  pad: 12
+  pad_bottom: 12
+  pptx_app: office
+  pptx_heads: shape
+
+layout: row
+gap: 12
+
+panels:
+  # ------------------------------------------------ Left: Real 3D Blender Warehouse Scene
+  - id: ga_scene
+    title: "1. Rendezvous & Corridor Hazards"
+    frame: dashed
+    frame_color: "#64748B"
+    fill: "#F8FAFC"
+    valign: middle
+    pad: 5
+    gap: 4
+    body:
+      - {id: scene_3d, shape: image, w: 178, src: "assets_blender/blender_rooms_main.png", caption: "Complementary skills, private delays & jammed gates"}
+
+  # ------------------------------------------------ Center: Neuro-Symbolic Graph Actor
+  - id: ga_core
+    title: "2. Neuro-Symbolic Graph Actor"
+    frame: dashed
+    frame_color: "#0072B2"
+    fill: "#F2F8FC"
+    valign: middle
+    pad: 6
+    gap: 5
+    body:
+      - {id: ga_cosy, text: "C++17 O(NM) CoSy Synergy\n& TGSR Hard Mask (0% ready STAY)", fill: "#DDF2EC", stroke: "#007F61"}
+      - {id: ga_topk, text: "Zero-Shot ETA Top-16 Pruning\n(prunes illegal attention, |legal|>K)", fill: "#E6F2FA", stroke: "#0072B2"}
+      - {id: ga_actor, text: "Edge-Biased Bidir. Graph Actor\n(single checkpoint for H & M modes)", fill: "#D4E8F7", stroke: "#0072B2"}
+
+  # ------------------------------------------------ Right: Dual Symbolic Execution Outputs
+  - id: ga_out
+    title: "3. Resilient Coordination"
+    frame: dashed
+    frame_color: "#00635D"
+    fill: "#F3FAF8"
+    valign: middle
+    pad: 6
+    gap: 6
+    body:
+      - {id: ga_hgcm, text: "HGCM Tight Rendezvous\n(bounded churn & Thm. 2 liveness)", fill: "#FEF3E2", stroke: "#A26700"}
+      - {id: ga_comm, text: "Severe-Only Push Broadcast\n(zero-oracle prior ETA, budget B)", fill: "#E6F4F1", stroke: "#00635D"}
+      - {id: ga_soft, text: "SoftBayes / Generic Routing\n(expected-wait detour vs. wait)", fill: "#CCEBE2", stroke: "#00635D"}
+
+edges:
+  - {from: scene_3d.e, to: ga_cosy.w, route: hv, color: "#222A35"}
+  - {from: ga_cosy.s, to: ga_topk.n, color: "#007F61"}
+  - {from: ga_topk.s, to: ga_actor.n, color: "#0072B2"}
+  - {from: ga_actor.e, to: ga_hgcm.w, route: hv, color: "#A26700"}
+  - {from: ga_actor.e, to: ga_comm.w, route: hv, color: "#00635D"}
+  - {from: ga_comm.s, to: ga_soft.n, color: "#00635D"}
+  - {from: ga_hgcm.s, to: ga_comm.n, dash: true, color: "#64748B"}
+
+caption: >-
+  Graphical abstract illustrating how SyncRev-V3 couples C++17 prospective
+  coalition synergy, team-gated strategic reserve masking, sparse bidirectional
+  graph attention, and decoupled severity-filtered soft-cost routing.

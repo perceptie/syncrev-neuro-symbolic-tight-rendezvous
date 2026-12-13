@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, checkpoints, or datasets in your research, please cite the accompanying manuscript."
+title: "Neuro-Symbolic Graph-Attention Coalition Scheduling and Soft-Cost Hazard Routing for Resilient Multi-Robot Tight Rendezvous"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zixi
+    orcid: "https://orcid.org/0009-0005-0050-1598"
+    affiliation: "State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, College of Control Science and Engineering, Zhejiang University, Hangzhou 310027, China"
+  - family-names: Wu
+    given-names: Weimin
+    orcid: "https://orcid.org/0000-0002-1958-1920"
+    affiliation: "State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, College of Control Science and Engineering, Zhejiang University, Hangzhou 310027, China"
+repository-code: "https://github.com/perceptie/syncrev-neuro-symbolic-tight-rendezvous"
+license: MIT
+keywords:
+  - multi-robot task allocation
+  - neuro-symbolic reinforcement learning
+  - heterogeneous graph transformer
+  - tight rendezvous
+  - sparse attention scaling
+  - event-triggered hazard communication

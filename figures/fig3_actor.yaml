@@ -1,0 +1,151 @@
+# Fig. 3: Edge-Biased Bidirectional Heterogeneous Graph Transformer Actor (L=2, d=128, h=8)
+# Archetype: cvpr-figure/templates/dual-branch.yaml (Option A approved)
+figure:
+  id: fig3_actor
+  venue: generic
+  width: 522
+  font: times
+  pad: 6
+  pad_bottom: 10
+  pptx_app: office
+  pptx_heads: shape
+
+layout: row
+gap: 9
+
+panels:
+  # ------------------------------------------------ Left: Dual Node & Edge Inputs
+  - id: s_in
+    title: "Inputs"
+    frame: dashed
+    frame_color: "#64748B"
+    fill: "#F8FAFC"
+    valign: middle
+    pad: 5
+    gap: 5
+    body:
+      - {id: a_feat, text: "Agent Features (20-d)\npose, belief, skills, mode", fill: "#E6F2FA", stroke: "#0072B2"}
+      - {id: a_emb, shape: trapezoid, dir: right, text: "Linear\n20 -> 128", fill: "#D4E8F7", stroke: "#0072B2"}
+      - {id: e_feat, text: "Edge Features\nAA (4-d) & CoSy AT (14-d)", fill: "#FEF3E2", stroke: "#A26700"}
+      - {id: t_emb, shape: trapezoid, dir: right, text: "Linear\n18 -> 128", fill: "#DDF2EC", stroke: "#007F61"}
+      - {id: t_feat, text: "Task Features (18-d)\npos, req, resv, weight", fill: "#E6F4F1", stroke: "#007F61"}
+
+  # ------------------------------------------------ Center: Dual-Stream HeteroLayer x2
+  - id: s_layers
+    title: "Hetero-Graph Transformer Layer (L=2, d=128, h=8)"
+    frame: dashed
+    frame_color: "#0072B2"
+    fill: "#F5F9FC"
+    valign: middle
+    pad: 6
+    padt: 14
+    padb: 14
+    gap: 7
+    badge: "×2 layers"
+    body:
+      - group:
+          id: stream_a
+          title: "Agent Stream (N × 128)"
+          title_pos: above
+          title_size: 7.2
+          title_bold: false
+          title_italic: true
+          title_color: "#0072B2"
+          frame: region
+          frame_color: "#0072B2"
+          fill: "#EBF4FB"
+          pad: 5
+          gap: 4
+          row:
+            gap: 4
+            body:
+              - {id: aa_sa, text: "Pre-LN + AA\nSelf-Attn (+b_{AA})", fill: "#D4E8F7", stroke: "#0072B2"}
+              - {id: add_a1, shape: circleop, op: "+", d: 9}
+              - {id: at_ca, text: "Pre-LN + AT\nCross-Attn (+b_{AT})", fill: "#C2E0F4", stroke: "#0072B2"}
+              - {id: add_a2, shape: circleop, op: "+", d: 9}
+              - {id: ff_a, text: "Pre-LN +\nSwiGLU", fill: "#D4E8F7", stroke: "#0072B2"}
+              - {id: add_a3, shape: circleop, op: "+", d: 9}
+      - row:
+          gap: 16
+          body:
+            - {id: bias_aa_tag, text: "AA Bias (4->8)", fill: "#FEF3E2", stroke: "#A26700", size: 6.7}
+            - {id: bias_at_tag, text: "AT/TA (14->8)", fill: "#FEF3E2", stroke: "#A26700", size: 6.7}
+            - {id: no_tt_tag, text: "TT: no bias", fill: "#EDF2F7", stroke: "#64748B", size: 6.7}
+      - group:
+          id: stream_t
+          title: "Task Stream ((M'+1) × 128)"
+          title_pos: below
+          title_size: 7.2
+          title_bold: false
+          title_italic: true
+          title_color: "#007F61"
+          frame: region
+          frame_color: "#007F61"
+          fill: "#ECF7F4"
+          pad: 5
+          gap: 4
+          row:
+            gap: 4
+            body:
+              - {id: tt_sa, text: "Pre-LN + TT\nSelf-Attn (pad mask)", fill: "#DDF2EC", stroke: "#007F61"}
+              - {id: add_t1, shape: circleop, op: "+", d: 9}
+              - {id: ta_ca, text: "Pre-LN + TA\nCross-Attn (+b_{TA})", fill: "#C5E8DF", stroke: "#007F61"}
+              - {id: add_t2, shape: circleop, op: "+", d: 9}
+              - {id: ff_t, text: "Pre-LN +\nSwiGLU", fill: "#DDF2EC", stroke: "#007F61"}
+              - {id: add_t3, shape: circleop, op: "+", d: 9}
+
+  # ------------------------------------------------ Right: Pooling & Masked Dual Pointer Heads
+  - id: s_heads
+    title: "Dual Masked Heads"
+    frame: dashed
+    frame_color: "#00635D"
+    fill: "#F5FAF8"
+    valign: middle
+    pad: 5
+    gap: 5
+    body:
+      - {id: pool, text: "Post-LN & Context MLP\n[focal; mean(A); mean(T)]", fill: "#EDF2F7", stroke: "#3D4756"}
+      - {id: task_head, text: "Task Pointer Head\n(dot + CoSy + STAY bias)", fill: "#DDF2EC", stroke: "#007F61"}
+      - {id: task_mask, text: "TGSR Legal Mask -> a_i", fill: "#CCEBE2", stroke: "#00635D"}
+      - {id: query_head, text: "Query Pointer Head\n(budget + belief + AA)", fill: "#FEF3E2", stroke: "#A26700"}
+      - {id: query_mask, text: "Eligible Peer Mask -> q_i", fill: "#FDE7C4", stroke: "#A26700"}
+
+edges:
+  # Left embeddings
+  - {from: a_feat.s, to: a_emb.n, color: "#0072B2"}
+  - {from: t_feat.n, to: t_emb.s, color: "#007F61"}
+  - {from: a_emb.e, to: aa_sa.w, route: hv, color: "#0072B2"}
+  - {from: t_emb.e, to: tt_sa.w, route: hv, color: "#007F61"}
+  - {from: e_feat.e, to: bias_aa_tag.w, route: hv, color: "#A26700"}
+  # Bias feeds
+  - {from: bias_aa_tag.n, to: aa_sa.s, color: "#A26700", lw: hairline}
+  - {from: bias_at_tag.n, to: at_ca.s, color: "#A26700", lw: hairline}
+  - {from: bias_at_tag.s, to: ta_ca.n, color: "#A26700", lw: hairline}
+  # Agent stream flow
+  - {from: aa_sa.e, to: add_a1.w, color: "#0072B2"}
+  - {from: add_a1.e, to: at_ca.w, color: "#0072B2"}
+  - {from: at_ca.e, to: add_a2.w, color: "#0072B2"}
+  - {from: add_a2.e, to: ff_a.w, color: "#0072B2"}
+  - {from: ff_a.e, to: add_a3.w, color: "#0072B2"}
+  # Task stream flow
+  - {from: tt_sa.e, to: add_t1.w, color: "#007F61"}
+  - {from: add_t1.e, to: ta_ca.w, color: "#007F61"}
+  - {from: ta_ca.e, to: add_t2.w, color: "#007F61"}
+  - {from: add_t2.e, to: ff_t.w, color: "#007F61"}
+  - {from: ff_t.e, to: add_t3.w, color: "#007F61"}
+  # Bidirectional cross-attention K/V exchange
+  - {from: add_t1.ne, to: at_ca.sw, dash: true, color: "#007F61", lw: box}
+  - {from: add_a1.se, to: ta_ca.nw, dash: true, color: "#0072B2", lw: box}
+  # Right pooling & heads
+  - {from: add_a3.e, to: pool.w, route: hv, color: "#0072B2"}
+  - {from: add_t3.e, to: pool.w, route: hv, color: "#007F61"}
+  - {from: pool.s, to: task_head.n, color: "#007F61"}
+  - {from: task_head.s, to: task_mask.n, color: "#00635D"}
+  - {from: pool.e, to: query_head.e, route: bus, bend: 10, color: "#A26700"}
+  - {from: query_head.s, to: query_mask.n, color: "#A26700"}
+
+caption: >-
+  Inner architecture of the edge-biased bidirectional heterogeneous graph
+  transformer actor showing dual Agent/Task streams, learned AA/AT/TA edge
+  biases (with no edge bias on TT), SwiGLU feed-forward blocks, context pooling,
+  and separately masked task and query pointer heads.

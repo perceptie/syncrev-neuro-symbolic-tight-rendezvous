@@ -1,0 +1,5 @@
+- Neuro-symbolic graph-attention actor unifies Horizon and Makespan tight rendezvous.
+- Team-Gated Strategic Reserve (TGSR) guarantees 0% ready-team STAY procrastination.
+- Zero-shot Top-16 ETA pruning removes illegal attention leakage at 150x500 scale.
+- Severe-Only Push cuts blind corridor contacts by 48.6% with the strict actor.
+- Zero-Torch NumPy actor transfers to 60 Hz 3D; 720/720 Makespan stress returns.

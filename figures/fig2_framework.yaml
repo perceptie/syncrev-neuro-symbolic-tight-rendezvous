@@ -1,0 +1,130 @@
+# Fig. 2: SyncRev-V3 Four-Stage Neuro-Symbolic Closed-Loop Framework
+# Archetype: cvpr-figure/templates/pipeline-4stage.yaml (Option A approved)
+figure:
+  id: fig2_framework
+  venue: generic
+  width: 522
+  font: times
+  pad: 6
+  pad_bottom: 28
+  pptx_app: office
+  pptx_heads: shape
+
+layout: row
+gap: 13
+
+panels:
+  # ------------------------------------------------ Stage 1: Belief & Commitments
+  - id: s1_belief
+    title: "1. Belief & Commitments"
+    frame: dashed
+    frame_color: "#64748B"
+    fill: "#F8FAFC"
+    valign: top
+    pad: 5
+    gap: 6
+    body:
+      - {id: ledger, text: "Public Commitment Ledger\n(pose, skills, nominal ETA)", fill: "#EDF2F7", stroke: "#3D4756"}
+      - {id: local_obs, text: "Local Sensing & Alerts\n(pose, gate hit, active notes)", fill: "#EDF2F7", stroke: "#3D4756"}
+      - {id: belief, text: "Push-Pull-Silence Belief\n(survival update, Thm. 1)", fill: "#E6F4F1", stroke: "#00635D"}
+      - {id: eta_est, text: "Soft-Routed Travel ETAs\n(zero-oracle prior arrival)", fill: "#E6F4F1", stroke: "#00635D"}
+
+  # ------------------------------------------------ Stage 2: CoSy & Symbolic Mask
+  - id: s2_symb
+    title: "2. CoSy & Symbolic Mask"
+    frame: dashed
+    frame_color: "#007F61"
+    fill: "#F3FAF8"
+    valign: top
+    pad: 5
+    gap: 6
+    body:
+      - {id: deadline, text: "Horizon Slack Pre-Filter\n(finishable tasks under H)", fill: "#E6F2FA", stroke: "#0072B2"}
+      - {id: cosy, text: "C++17 CoSy Operator\n(O(NM) 6-ch synergy)", fill: "#DDF2EC", stroke: "#007F61"}
+      - {id: comp_bit, text: "Complete-Ready Indicator\n(idle + reliable coverage)", fill: "#DDF2EC", stroke: "#007F61"}
+      - {id: tgsr, text: "TGSR Hard Action Mask\n(0% ready STAY, Thm. 4)", fill: "#CCEBE2", stroke: "#00635D"}
+
+  # ------------------------------------------------ Stage 3: Sparse Neural Policy
+  - id: s3_policy
+    title: "3. Objective-Conditioned Policy"
+    frame: dashed
+    frame_color: "#0072B2"
+    fill: "#F2F8FC"
+    valign: top
+    pad: 5
+    gap: 5
+    body:
+      - group:
+          id: train_only
+          title: "Training Only (CTDE)"
+          title_pos: inside-top
+          title_size: 7.0
+          title_italic: true
+          title_color: "#55418C"
+          frame: dashed
+          frame_color: "#55418C"
+          fill: "#F4F1FA"
+          pad: 5
+          gap: 4
+          body:
+            - {id: priv_critic, text: "Privileged Attention Critic\n(global state + GAE PPO)", fill: "#EAE4F7", stroke: "#55418C"}
+      - {id: topk, text: "Optional ETA Top-K Crop\n(K=16 pruning, Prop. 1)", fill: "#E6F2FA", stroke: "#0072B2"}
+      - {id: actor, text: "Bidir. Graph Actor (Fig. 3)\n(mode H/M, time ratio)", fill: "#D4E8F7", stroke: "#0072B2"}
+      - group:
+          id: act_out
+          frame: dashed
+          frame_color: "#64748B"
+          fill: "#F8FAFC"
+          pad: 2
+          row:
+            gap: 5
+            body:
+              - {id: act_t, text: "Task a_i", fill: "#DDF2EC", stroke: "#007F61"}
+              - {id: act_q, text: "Query q_i", fill: "#FEF3E2", stroke: "#A26700"}
+
+  # ------------------------------------------------ Stage 4: HGCM Execution & Routing
+  - id: s4_exec
+    title: "4. HGCM Execution & Routing"
+    frame: dashed
+    frame_color: "#A26700"
+    fill: "#FDFBF6"
+    valign: top
+    pad: 5
+    gap: 6
+    body:
+      - {id: hgcm, text: "Fault-Tolerant HGCM\n(dwell, cap, eviction, Thm. 2)", fill: "#FEF3E2", stroke: "#A26700"}
+      - {id: push, text: "Severe-Only Push Filter\n(budget B, prior stall ETA)", fill: "#E6F4F1", stroke: "#00635D"}
+      - {id: soft_astar, text: "SoftBayes / Generic Router\n(expected-wait cost, Thm. 3)", fill: "#E6F4F1", stroke: "#00635D"}
+      - {id: world, text: "2D Corridor / 60 Hz 3D\n(private & shared hazards)", fill: "#EDF2F7", stroke: "#3D4756"}
+
+edges:
+  # Stage 1 internal
+  - {from: ledger.s, to: local_obs.n, color: "#222A35"}
+  - {from: local_obs.s, to: belief.n, color: "#222A35"}
+  - {from: belief.s, to: eta_est.n, color: "#00635D"}
+  # Stage 1 -> Stage 2
+  - {from: eta_est.e, to: deadline.w, route: hv, color: "#222A35"}
+  # Stage 2 internal
+  - {from: deadline.s, to: cosy.n, color: "#0072B2"}
+  - {from: cosy.s, to: comp_bit.n, color: "#007F61"}
+  - {from: comp_bit.s, to: tgsr.n, color: "#00635D"}
+  # Stage 2 -> Stage 3
+  - {from: tgsr.e, to: topk.w, route: hv, color: "#007F61"}
+  # Stage 3 internal (critic advantage routed outside Top-K along right channel)
+  - {from: topk.s, to: actor.n, color: "#0072B2"}
+  - {from: priv_critic.e, to: actor.e, route: bus, bend: 12, dash: true, color: "#55418C", label: "adv.", label_dx: 3}
+  - {from: actor.s, to: act_t.n, route: vh, color: "#007F61"}
+  - {from: actor.s, to: act_q.n, route: vh, color: "#A26700"}
+  # Stage 3 -> Stage 4 (clean single exit from action pair, zero box crossing)
+  - {from: act_out.e, to: hgcm.w, route: hv, color: "#222A35"}
+  # Stage 4 internal
+  - {from: hgcm.s, to: push.n, color: "#222A35"}
+  - {from: push.s, to: soft_astar.n, color: "#00635D"}
+  - {from: soft_astar.s, to: world.n, color: "#222A35"}
+  # Closed-loop feedback wire cleanly below all four stages (Stage 4 -> Stage 1)
+  - {from: s4_exec.s, to: s1_belief.s, route: bus, bend: 17, color: "#222A35", label: "Next decision epoch: commitments, contacts, received gate alerts & soft-routed travel times", label_dy: 9}
+
+caption: >-
+  Four-stage neuro-symbolic closed-loop architecture of SyncRev-V3 separating
+  symbolic safety and routing invariants from neural coalition selection and
+  isolating the training-only privileged critic from decentralized deployment.

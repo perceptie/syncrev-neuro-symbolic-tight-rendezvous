@@ -1,0 +1,368 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\renewcommand{\ttdefault}{cmtt}
+\renewcommand{\texttt}[1]{{\fontencoding{OT1}\fontfamily{cmtt}\fontseries{m}\fontshape{n}\selectfont #1}}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}\def\cnotenum#1{}}
+\urlstyle{same}
+\usepackage{xr-hyper}
+\externaldocument[M-]{main}
+
+\journal{Neurocomputing}
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{2.5pt}\setlength{\belowdisplayskip}{2.5pt}\linespread{0.97}\selectfont}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep2\p@\@plus1\p@\relax\trivlist\item[\hskip\labelsep\itshape#1\@addpunct{.}]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\renewcommand{\thesection}{\Alph{section}}
+
+\newcommand{\STAY}{\texttt{STAY}}
+\newcommand{\CoSy}{\textup{\textsc{CoSy}}}
+\newcommand{\TGSR}{\textup{\textsc{TGSR}}}
+\newcommand{\HGCM}{\textup{\textsc{HGCM}}}
+\newcommand{\SyncRev}{\textup{\textsc{SyncRev-V3}}}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Online Technical Supplement:\\Neuro-Symbolic Graph-Attention Coalition Scheduling and Soft-Cost Hazard Routing for Resilient Multi-Robot Tight Rendezvous}
+\author[zju]{\href{https://orcid.org/0009-0005-0050-1598}{Zixi Wang}}\ead{zixi.wang@zju.edu.cn}
+\author[zju]{\href{https://orcid.org/0000-0002-1958-1920}{Weimin Wu}\corref{cor1}}\ead{wmwu@iipc.zju.edu.cn}
+\cortext[cor1]{Corresponding author.}
+\address[zju]{State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, College of Control Science and Engineering, Zhejiang University, Hangzhou 310027, China}
+\end{frontmatter}
+\vspace{-8pt}
+\noindent References prefixed with ``Main'' denote equations, theorems, and propositions in the main manuscript.
+
+% ==========================================================================
+\section{Complete Proofs of Theorems~1--4 and Proposition~1}
+\label{sec:supp_proofs}
+
+\subsection{Proof of Theorem~1 (Push--Pull--Silence Beliefs and Discrete Budget Reallocation)}
+\begin{proof}
+\emph{Part~(a).} Under $0\%$ packet loss, $0 < \rho_{\mathrm{sev}} < 1$, $0 < \mu_L < \mu_S$, and disruption $\{D > 0\}$ in Main~\eqref{M-eq:delay_law}, robot $a_k$'s leg delay is severe ($z = L$, prior $\rho_{\mathrm{sev}}$) or short ($z = S$, prior $1 - \rho_{\mathrm{sev}}$). Given $z$, radio-silent faults occur with probability $p_{\mathrm{sil}}$ independently of $D$ (across both classes in \texttt{corridor\_env.py}/\texttt{c2\_physics.py}), Push emits and arrives with effective probability $q_z^{\mathrm{eff}} = (1 - p_{\mathrm{sil}})q_z \in [0, 1)$, and non-push $A_{\mathrm{np}}$ (for $t \ge t_{\mathrm{hit}} + \Delta_{\mathrm{comm}}/2$) is conditionally independent of $D$. Setting $Z_{\mathrm{den}}(\delta_k) \triangleq (1 - \rho_{\mathrm{sev}})(1 - q_S^{\mathrm{eff}}) S_S(\delta_k) + \rho_{\mathrm{sev}}(1 - q_L^{\mathrm{eff}}) S_L(\delta_k) > 0$, Bayes' rule on $\{D > \delta_k\} \cap A_{\mathrm{np}}$ yields
+\begin{equation}
+  p_k^{\mathrm{sev}}(\delta_k \mid A_{\mathrm{np}})
+  = \frac{\rho_{\mathrm{sev}}(1 - q_L^{\mathrm{eff}}) S_L(\delta_k)}{Z_{\mathrm{den}}(\delta_k)},
+  \label{eq:s_bayes}
+\end{equation}
+where $S_S(\delta) = e^{-\mu_S \delta}$ and $S_L(\delta) = e^{-\mu_L(\delta - \Delta_{\min})_+}$. Taking log-odds for $q_S^{\mathrm{eff}}, q_L^{\mathrm{eff}} \in [0, 1)$ gives Main~\eqref{M-eq:push_bayes}, so $q_L^{\mathrm{eff}} > q_S^{\mathrm{eff}}$ implies $\ln\frac{1 - q_L^{\mathrm{eff}}}{1 - q_S^{\mathrm{eff}}} < 0$, strictly lowering $p_k^{\mathrm{sev}}(\delta_k \mid A_{\mathrm{np}})$ below $\sigma(\ell_0(\delta_k))$. Because a radio-silent severe fault ($z = L_{\mathrm{sil}}$) is conditionally independent of $D$ given $z=L$ (sharing survival $S_L$) and produces $A_{\mathrm{np}}$ with probability~$1$,
+\begin{equation}
+  \mathbb{P}(z = L_{\mathrm{sil}} \mid D > \delta_k, A_{\mathrm{np}})
+  = \frac{\rho_{\mathrm{sev}} p_{\mathrm{sil}} S_L(\delta_k)}{Z_{\mathrm{den}}(\delta_k)},
+  \label{eq:s_sil}
+\end{equation}
+which equals $0$ at $p_{\mathrm{sil}} = 0$ and converges to $p_{\mathrm{sil}}/(1 - q_L^{\mathrm{eff}})$ as $\delta_k \to \infty$ whenever $p_{\mathrm{sil}} \in (0, 1)$, since $0 < \mu_L < \mu_S$ drives $S_L(\delta_k)/S_S(\delta_k) \to \infty$.
+
+\emph{Part~(b).} For the same substitute robot (travel time $\tau_{\mathrm{sub}} \ge 0$, successful message delivery, immediate dispatch, and availability credited no earlier than $\eta_k^{(0)}$), Receiver-Pull at overdue age $\delta_q \ge 0$ (round-trip lag $\Delta_{\mathrm{comm}} > 0$) achieves post-nominal substitute-availability delay $\delta_q + \Delta_{\mathrm{comm}} + \tau_{\mathrm{sub}}$, whereas Sender-Push at $t_{\mathrm{hit}} = \eta_k^{(0)} - \tau_{\mathrm{rem}}$ (one-way lag $\Delta_{\mathrm{comm}}/2$) achieves $(\tau_{\mathrm{sub}} - \tau_{\mathrm{rem}} + \Delta_{\mathrm{comm}}/2)_+$. Subtracting gives the substitute-availability lead time Main~\eqref{M-eq:push_timing}.
+
+\emph{Part~(c).} For residual closure $X_L = r_L + E_L$ ($E_L \sim \mathrm{Exp}(\mu_L)$), constant-rate Poisson unwarned arrivals ($\lambda_g \ge 0$) independent of $X_L$ with arrival-time-invariant mean savings $\bar{c}_{\mathrm{det}}(g) \ge 0$ over $[\Delta, X_L]$ have expected count $\lambda_g \mathbb{E}[(X_L - \Delta)_+]$. For $0 \le \Delta \le r_L$, $s_L(\Delta) = 1$ and $\mathbb{E}[(X_L - \Delta)_+] = (r_L - \Delta) + \mu_L^{-1}$; for $\Delta > r_L$,
+\begin{equation}
+  \mathbb{E}[(X_L - \Delta)_+] = \int_{\Delta - r_L}^{\infty} \bigl(x - (\Delta - r_L)\bigr)\mu_L e^{-\mu_L x}\,\mathrm{d}x = \mu_L^{-1} e^{-\mu_L(\Delta - r_L)}.
+  \label{eq:s_vmap}
+\end{equation}
+Multiplying by $\lambda_g \bar{c}_{\mathrm{det}}(g)$ establishes Main~\eqref{M-eq:vmap}, with derivative $\partial V_{\mathrm{map}}/\partial \Delta = -\lambda_g \bar{c}_{\mathrm{det}}(g) s_L(\Delta) \le 0$.
+
+\emph{Part~(d).} In the additive integer-budget reallocation model $V_{\mathrm{Push}}(B) = \sum_{r=1}^{B} \lambda_r$ ($\lambda_1 \ge \dots \ge \lambda_B \ge 0$, shared slot units, independent margins), reallocating $k_{\mathrm{pull}} \in \{1, \dots, B\}$ slots optimally displaces the lowest $k_{\mathrm{pull}}$ Push marginals $\lambda_{B - k_{\mathrm{pull}} + 1}, \dots, \lambda_B$ and adds $k_{\mathrm{pull}} p_{\mathrm{hit}} G_{\mathrm{evict}}$, establishing Main~\eqref{M-eq:cannibal}. Whenever $\lambda_B > p_{\mathrm{hit}} G_{\mathrm{evict}}$, every displaced slot exceeds $p_{\mathrm{hit}} G_{\mathrm{evict}}$ so $\Delta V(k_{\mathrm{pull}}) < 0$ for all $k_{\mathrm{pull}} \ge 1$.
+\end{proof}
+
+\subsection{Proof of Theorem~2 (Dynamic-Topology Fault-Tolerant \texorpdfstring{\HGCM{}}{HGCM} Liveness)}
+\begin{proof}
+\emph{Part~(a).} Excluding initial idle-to-task assignments, task completions, and forced overdue evictions, every voluntary commitment revision of healthy robot $a_i \notin \mathcal{F}$ over $[0, T]$ is either a routine revision preceded by a disjoint dwell interval $\ge \tau_{\mathrm{dwell}}$ (at most $\lfloor T/\tau_{\mathrm{dwell}} \rfloor$ intervals) or a feedback-triggered override consuming one distinct fresh feedback event at most once (with per-robot communication overrides bounded by $B$), giving $R_i(T) \le \lfloor T/\tau_{\mathrm{dwell}} \rfloor + F_i^{\mathrm{bi}}(T)$.
+
+\emph{Part~(b).} Consider uncapped execution (no external timeout truncation) under~(D1) (static release $t_j^{\mathrm{rel}} = 0$---or measuring from $\max_j t_j^{\mathrm{rel}}$---healthy coverage, and pre-execution permanent faults injected at departure where faulted robots freeze and remain eligible for overdue eviction). For any non-empty remaining task set $\mathcal{M}_{\mathrm{rem}}$, if no task completes within $T_{\mathrm{stall}}$, \HGCM{} enters recovery within $\Delta t$, disables \STAY{}, and locks onto one focus task $m^* \in \mathcal{M}_{\mathrm{rem}}$ without premature cancellation. Once recovery blocks new non-focus assignments, either another task completes first (strictly reducing $|\mathcal{M}_{\mathrm{rem}}|$ by induction), or every healthy supplier required for $m^*$'s uncovered skills becomes re-assignable within $\max(T_{\mathrm{tr}}^{\mathrm{eff}} + T_{\mathrm{ex}}, \tau_{\mathrm{dwell}}, T_{\mathrm{nom}}^{\max} + T_{\mathrm{evict}}) + \Delta t$: active executions finish within $T_{\mathrm{ex}}$, waiting robots finish dwell within $\tau_{\mathrm{dwell}}$, healthy in-transit robots arrive and complete any started task within $T_{\mathrm{tr}}^{\mathrm{eff}} + T_{\mathrm{ex}}$, and pre-existing faulted reservations exceed $T_{\mathrm{evict}}$ and are evicted within $T_{\mathrm{nom}}^{\max} + T_{\mathrm{evict}} + \Delta t$ (unrelated idle/waiting robots not needed for $m^*$ need not clear). Every healthy robot finishes any leg within $T_{\mathrm{tr}}^{\mathrm{eff}} < T_{\mathrm{evict}}$ and is never evicted, whereas every newly assigned faulted robot $a_j \in \mathcal{F}$ exceeds overdue age $T_{\mathrm{evict}}$ within $T_{\mathrm{nom}}^{\max} + T_{\mathrm{evict}}$ and is permanently excluded by the next epoch ($\le T_{\mathrm{nom}}^{\max} + T_{\mathrm{evict}} + \Delta t$). Letting $f_k \ge 0$ count faulted robots newly excluded during the $k$-th task completion step ($\sum_{k=1}^M f_k \le f$), healthy suppliers are dispatched within $\Delta t$ to cover $\mathbf{q}_{m^*}$ and finish $m^*$ within $T_{\mathrm{tr}}^{\mathrm{eff}} + T_{\mathrm{ex}} + \Delta t$. Summing over $k=1,\dots,M$ plus final depot return ($T_{\mathrm{tr}}^{\mathrm{eff}} + \Delta t$) gives Main~\eqref{M-eq:liveness} (and under any finite cap $T_{\mathrm{cap}} \ge T_{\max}^{\mathrm{dyn}}$, all tasks and returns finish before truncation).
+
+\emph{Part~(c).} Consider uncapped execution under~(D2) ($\mathcal{F} = \emptyset$, healthy skill coverage $\sum_{a_i \in \mathcal{A}} \mathbf{k}_i \ge \mathbf{q}_j$, finite latest release time, no permanent exclusion, fair compulsory dispatch of needed suppliers, and non-cancellation of locked $m^*$). After $T_{\mathrm{stall}}$ without completion, \HGCM{} locks onto $m^*$ and compulsorily dispatches eligible non-executing suppliers of uncovered skills within $\Delta t$. Each needed supplier not yet committed to $m^*$ becomes eligible in a.s.-finite time (idle: $\le \Delta t$; executing $m' \neq m^*$: finishes within $T_{\mathrm{ex}}$; waiting at $m'$: dwell $\le \tau_{\mathrm{dwell}}$; traveling to $m'$: non-focus overdue reservation release within $T_{\mathrm{nom}}^{\max} + T_{\mathrm{evict}} + \Delta t$ or earlier arrival plus any a.s.-finite crossing stall and remaining dwell). Once assigned to $m^*$ (or depot $d_i$), partitioning the leg into non-overlapping blocks of $\le L_{\max}$ steps gives history-conditioned non-arrival probability $\mathbb{P}(\mathcal{E}_b \mid \mathcal{G}_{b-1}) \le 1 - p_{\mathrm{leg}}$ per block (for fixed acyclic paths, iterated expectation over history-conditioned crossing lower bounds gives $p_{\mathrm{leg}} \ge p_{\mathrm{cross}}^{L_{\max}} > 0$; for general replanning, $p_{\mathrm{leg}} > 0$ holds directly by assumption). Thus $\mathbb{P}(\bigcap_{r=1}^b \mathcal{E}_r) \le (1 - p_{\mathrm{leg}})^b \to 0$, so arrival occurs at an a.s.-finite block $B_{\mathrm{arr}} < \infty$, yielding a.s.-finite completion over all $M$ tasks and $N$ return legs (without implying guaranteed completion before an arbitrary finite cap $T_{\mathrm{cap}}$).
+\end{proof}
+
+\subsection{Proof of Theorem~3 (Single-Decision Detour--Wait Weak Dominance)}
+\begin{proof}
+\emph{Part~(a).} Under known closure age $\mathrm{age}_0$ and independent secondary stall risk $p_{\mathrm{stall}}$ ($c_{\mathrm{stall}} = p_{\mathrm{stall}}\mathbb{E}[D \mid z]$), short closures $R \sim \mathrm{Exp}(\mu_S)$ give $\mathbb{E}[(R - u)_+] + c_{\mathrm{stall}}\mathbb{P}(R > u) = (\mu_S^{-1} + c_{\mathrm{stall}}) e^{-\mu_S u}$ with negative derivative $-(1 + \mu_S c_{\mathrm{stall}})e^{-\mu_S u} < 0$. Severe closures $R = d_0 + E_L$ ($d_0 = (\Delta_{\min} - \mathrm{age}_0)_+$) give $(d_0 - u) + \mu_L^{-1} + c_{\mathrm{stall}}$ (slope $-1$) on $0 \le u \le d_0$ and $(\mu_L^{-1} + c_{\mathrm{stall}}) e^{-\mu_L(u - d_0)}$ (right slope $-(1 + \mu_L c_{\mathrm{stall}})$ at $d_0^+$) on $u > d_0$. Both limits equal $\mu_L^{-1} + c_{\mathrm{stall}}$ at $u = d_0$, proving continuity, piecewise smoothness (with kink at $d_0 > 0$ when $c_{\mathrm{stall}} > 0$), and strict decrease on $u \ge 0$.
+
+\emph{Part~(b).} For a single active alert ($t_{\mathrm{dec}} - t_0 < \mathrm{TTL}$), common nominal path, and finite deterministic bypass $\Delta T_{\mathrm{det}}$ without subsequent replanning intervention, Silence incurs $w_{\mathrm{soft}}(u)$, Hard-Block incurs $\Delta T_{\mathrm{det}}$, and SoftBayes detours iff $\Delta T_{\mathrm{det}} < w_{\mathrm{soft}}(u)$ (breaking exact ties toward the nominal path), achieving $C_{\mathrm{Soft}}(u) = \min(w_{\mathrm{soft}}(u), \Delta T_{\mathrm{det}})$ and exact regret identities Main~\eqref{M-eq:soft_regret}.
+\end{proof}
+
+\subsection{Proof of Theorem~4 (Two-Sided Reserve Trap and \texorpdfstring{\TGSR{}}{TGSR})}
+\begin{proof}
+\emph{Part~(a).} Let $\tau_k^{\mathrm{busy}}$ denote the earliest supply lower bound measured from decision time across all available sources (including re-assignable and in-transit suppliers) for missing skill $k \in \mathcal{K}_{\mathrm{miss}}(j) \neq \emptyset$. If $\mathcal{J}_{\mathrm{comp}}(i) = \emptyset$ and no earlier/idle substitute can cover $\mathcal{K}_{\mathrm{miss}}(j)$, task $j \in \mathcal{J}_{\mathrm{feas}}(i)$ cannot start before $\min_{k \in \mathcal{K}_{\mathrm{miss}}(j)} \tau_k^{\mathrm{busy}}$, so an agent arriving after realized travel time $t_{\mathrm{tr}}^{\mathrm{real}}(i, j)$ (bounded above by $\overline{t}_{\mathrm{tr}}(i, j)$) waits at least $(\min_{k \in \mathcal{K}_{\mathrm{miss}}(j)} \tau_k^{\mathrm{busy}} - t_{\mathrm{tr}}^{\mathrm{real}}(i, j))_+ \ge (\min_{k \in \mathcal{K}_{\mathrm{miss}}(j)} \tau_k^{\mathrm{busy}} - \overline{t}_{\mathrm{tr}}(i, j))_+$.
+
+\emph{Part~(b).} For any complete-ready task $j \in \mathcal{J}_{\mathrm{comp}}(i)$ under the one-step deferral model, $A(\text{join } j) - A(\STAY{}) = \alpha_i \tilde{r}_j (1 - \beta) - \lambda_w W_i(j) < 0$ iff $W_i(j) > W_{\mathrm{crit}} = \alpha_i \tilde{r}_j (1 - \beta)/\lambda_w$.
+
+\emph{Part~(c).} By Main~\eqref{M-eq:tgsr_mask}, during normal idle decisions $\STAY{} \notin \mathcal{A}_{\mathrm{TGSR}}(i)$ whenever $\mathcal{J}_{\mathrm{comp}}(i) \neq \emptyset$ under both Soft and Strict modes (even though the \STAY{} sentinel token remains in the input graph), while $\STAY{} \in \mathcal{A}_{\mathrm{TGSR}}(i)$ when $\mathcal{J}_{\mathrm{comp}}(i) = \emptyset$. Because \HGCM{} recovery overrides normal masking after $T_{\mathrm{stall}}$ and disables \STAY{}, Theorem~2(b)--(c) holds identically under their uncapped execution regimes.
+\end{proof}
+
+\subsection{Proof of Proposition~1 (Softmax Attention Dilution and \texorpdfstring{Top-$K$}{Top-K} Bound)}
+\begin{proof}
+Shift all \texttt{AT} cross-attention logits for focal robot $a_i$ over real tasks by subtracting their common minimum; softmax probabilities are invariant, every unnormalized weight satisfies $w_j \ge 1$, and legal weights satisfy $w_j \in [1, E]$ ($E \ge 1$). Let $W_{\mathcal{L}} = \sum_{j \in \mathcal{L}} w_j \le L E$ and $W_{\mathcal{I}} = \sum_{j \in \mathcal{I}} w_j \ge I$. Setting nonnegative slacks $A = L E - W_{\mathcal{L}} \ge 0$ and $B = W_{\mathcal{I}} - I \ge 0$,
+\begin{equation}
+  \frac{LE}{LE + I} - \frac{W_{\mathcal{L}}}{W_{\mathcal{L}} + W_{\mathcal{I}}}
+  = \frac{A I + (W_{\mathcal{L}} + A) B}{(W_{\mathcal{L}} + A + I)(W_{\mathcal{L}} + I + B)} \;\ge\; 0,
+  \label{eq:s_prop1_mass}
+\end{equation}
+proving $\sum_{j \in \mathcal{L}} p_j \le \frac{LE}{LE + I} = (1 + \frac{I}{LE})^{-1}$. Similarly, letting $w^* = \max_{j \in \mathcal{L}} w_j \le E$, the remaining $L - 1$ legal tokens sum to at least $L - 1$ plus illegal weight $S = W_{\mathcal{I}} \ge 0$, yielding $p^* \le \frac{E}{E + L - 1}$ (decaying as $O(1/L)$ whenever $E$ is uniformly bounded in $L$; including \STAY{} in the denominator only tightens both upper bounds). On cropped decision steps ($|\mathcal{A}_{\mathrm{TGSR}}(i) \setminus \{\STAY{}\}| > K$), $I = 0$ so renormalized real-task legal mass equals $1$ identically; letting $H = \max_{j \in \mathcal{K}} w_j$ over the $K$ retained legal real tasks and $S_K = \sum_{j \in \mathcal{K}} (H - w_j) \ge 0$,
+\begin{equation}
+  \frac{H}{\sum_{j \in \mathcal{K}} w_j} - \frac{1}{K} = \frac{H}{KH - S_K} - \frac{1}{K} = \frac{S_K}{K(KH - S_K)} \;\ge\; 0,
+  \label{eq:s_prop1_floor}
+\end{equation}
+establishing peak attention $\ge 1/K$ over the renormalized real-task distribution (and $\ge 1/(K+1)$ for the largest retained token across all $K+1$ tokens including \STAY{}). Finally, the $QK^{\top}$ and $AV$ attention-product MACs per \texttt{AT} or \texttt{TA} call shrink by $2 N (M - K) d$, alongside $O((M - K)d^2)$ task-side projection savings and $14 h N (M - K)$ edge-bias MAC savings.
+\end{proof}
+
+\paragraph{Symbolic and Monte Carlo Verification}
+The standalone script \texttt{verify\_v3\_theory.py} (under \texttt{theory/} in the public repository) verifies all \textbf{26/26 SymPy identities} to exact zero residual (11 for Theorem~1(a)--(c), 9 for Theorems~1(d), 3(a)--(b), 4(b), and 6 for Proposition~1), passes \textbf{10{,}000 random attention graphs} for Proposition~1 bounds, and confirms \textbf{100{,}000-path Monte Carlo} agreement for Theorem~1, Theorem~2(c) geometric block tails, Theorem~3 matched-stall costs (max error $0.086~\mathrm{s}$), and Theorem~4(b) wait deferral thresholds.
+
+\newpage
+% ==========================================================================
+\section{Decentralized Execution and Hazard Protocols}
+\label{sec:supp_algs}
+
+Algorithms~\ref{alg:syncrev_v3}--\ref{alg:comm_v3} mirror the released \SyncRev{} codebase (\texttt{env.py}, \texttt{cosy\_ops.cpp}, \texttt{sparse.py}, \texttt{corridor\_env.py}, \texttt{soft.py}, \texttt{c2\_physics.py}).
+
+\begin{algorithm}[H]
+\caption{\SyncRev{} Decentralized Decision Epoch (Robot $a_i$)}
+\label{alg:syncrev_v3}
+\scriptsize
+\begin{algorithmic}[1]
+\Require Public ledger, local pose, soft note buffer $\mathcal{H}_i$, mode $\iota \in \{\mathrm{H}, \mathrm{M}\}$, budget $B_{\mathrm{rem}}$, sparse cap $K=16$ (\texttt{ETA})
+\State Compute batch soft-cost travel ETAs $\hat{t}_{\mathrm{tr}}(i, j)$ via single-source \texttt{gate\_tree} in \texttt{gate\_paths.so} using $w(u) \in \{w_{\mathrm{soft}}(u), w_{\mathrm{gen}}(u)\}$ for active notes in $\mathcal{H}_i$
+\State Update base survival overdue beliefs $p_k^{\mathrm{sev}}(\delta_k)$; under bilateral \texttt{bi}/\texttt{pribi} with active query budget, apply non-push adjustment Main~\eqref{M-eq:push_bayes} ($q_z^{\mathrm{eff}} = \min(0.999, (1-p_{\mathrm{sil}})q_z)$ with $q_S{=}0.05, q_L{=}0.90$ if $B_{\mathrm{rem}} > 0$ else $0$); discount overdue unarrived skills from reliable reservations
+\If{\HGCM{} recovery active (stall $\ge T_{\mathrm{stall}} = 20~\mathrm{s}$, or saturated wait: open cap reached with no ready task and no idle supplier able to cover missing skills)}
+  \State Execute deterministic focus-task dispatch to $m^*$ (no \STAY{}); \Return
+\EndIf
+\State Apply Horizon slack filter ($\hat{e}_j^{\mathrm{curr}} \le H - t$) if $\iota = \mathrm{H}$; invoke \texttt{cosy\_ops.so} for $\boldsymbol{\phi}_{\mathrm{CoSy}}$ and $\mathcal{J}_{\mathrm{comp}}(i)$
+\State Construct \TGSR{} legal mask $\mathcal{A}_{\mathrm{TGSR}}(i)$ via Main~\eqref{M-eq:tgsr_mask} (Soft or Strict)
+\If{$|\mathcal{A}_{\mathrm{TGSR}}(i) \setminus \{\STAY{}\}| > K$}
+  \State Retain \STAY{} plus top-$K$ post-mask legal real tasks by ($\mathbb{I}_{\mathrm{comp}}$ desc., focal ETA asc., task ID asc.); pass full-graph scale and commitment flags via \texttt{public\_context}
+\EndIf
+\State Evaluate policy actor (pure-NumPy export for zero-Torch 3D deployment) with $(\iota, r_{\mathrm{time}})$ under $\mathcal{A}_{\mathrm{TGSR}}(i)$ and enforce \HGCM{} dwell ($\tau_{\mathrm{dwell}}=5~\mathrm{s}$)/open-cap ($\max(3, \mathrm{round}(N/2.5))$) gates
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Decoupled Severe-Only Push \& Soft-Cost Receiver}
+\label{alg:comm_v3}
+\scriptsize
+\begin{algorithmic}[1]
+\State \textbf{On local contact with closed gate $g$ at $t_0$ (robot $a_i$):}
+\State Clear stale soft note for $g$ in $\mathcal{H}_i$; mark local hard blockage for $g$ and replan
+\If{not radio-silent \textbf{and} perceived $\mathrm{sev}_g = L$ \textbf{and} $B_{\mathrm{rem}} > 0$ \textbf{and} $g \notin \mathcal{H}_i^{\mathrm{recv}}$ \textbf{and} $(i, g) \notin \mathcal{Q}_i^{\mathrm{inflight}}$}
+  \State Decrement $B_{\mathrm{rem}}$; enqueue $(i, g)$ in $\mathcal{Q}_i^{\mathrm{inflight}}$; broadcast $(g, t_0, L, \mathrm{ETA}_i^{\mathrm{prior}})$ (zero-oracle prior ETA increment $13.5 / 0.75~\mathrm{s}$; 1-way lag $0.5~\mathrm{s}$, subject to $p_{\mathrm{loss}}$)
+\EndIf
+\State \textbf{On receiving $(g, t_0, \mathrm{sev}, \mathrm{ETA}_s)$ at time $t$ (robot $a_k$):}
+\If{sender leg still active \textbf{and} payload $\neq$ \emph{Gate-ID only}}
+  \State Update sender ETA knowledge for $a_i$ (under \emph{ETA only}, infer severe iff $\mathrm{ETA}_s - \eta_i^{(0)} \ge \Delta_{\min}/2$) and notify same-task teammates
+\EndIf
+\If{payload $=$ \emph{ETA only}}
+  \State \Return \Comment{skip map note, deduplication, and route replanning}
+\EndIf
+\State Update deduplication $\mathcal{H}_k^{\mathrm{recv}}[g] \leftarrow t + 45~\mathrm{s}$ under \emph{Soft-Critical}, else $t_0 + 120~\mathrm{s}$ (or $t + 120~\mathrm{s}$ under \emph{Gate-ID only}; all $k$, incl.\ sender $i$)
+\If{$k = i$ \textbf{or} (3D mode \textbf{and} $a_k$ holds unexpired local hard obs.\ of $g$)}
+  \State Retain local hard blockage; \Return
+\EndIf
+\State Store/refresh $(g, t_0, \mathrm{sev})$ in $\mathcal{H}_k$ ($120~\mathrm{s}$ expiry; in 3D mode, also cleared upon open sighting within $R_{\mathrm{sense}}$; \emph{Gate-ID only} stamps receipt time $t$)
+\If{$a_k$ traveling or returning}
+  \State Replan route via \texttt{gate\_astar} in \texttt{gate\_paths.so} with edge penalty $v_k w(u)$ ($w \in \{w_{\mathrm{soft}}, w_{\mathrm{gen}}\}$; local hard bitmask overrides soft notes)
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\newpage
+% ==========================================================================
+\section{Training Hyperparameters and Model Complexity}
+\label{sec:supp_train}
+
+Table~\ref{tab:s1_hyper} documents the key from-scratch \SyncRev{} training hyperparameters, exact reward equations, and three-scale actor FLOPs (complete five-scale actor/critic tables appear in \texttt{data/complexity.json}; query credit details in \texttt{train.py}).
+
+\begin{table}[H]
+\centering
+\caption{From-Scratch \SyncRev{} PPO Hyperparameters, Reward Weights, and Multi-Scale Actor Complexity (\texttt{TGSR-Mixed U}, $d=128, L=2, h=8$).}
+\label{tab:s1_hyper}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+Parameter & Exact Value \\
+\midrule
+Initialization & From scratch (\texttt{warm\_start=None}, no CoSy prior, $b_{\mathrm{stay}}{=}0$) \\
+Updates / Envs & 240 PPO updates; 12 envs (4 matched groups $\times$ size 3) \\
+Train Scale & $N \in [9, 25]$, $M \in [15, 45]$; Rooms/Aisles/Open mixed \\
+Curriculum & 25\% linear ramp ($p_{\mathrm{disrupt}}: 0.10{\to}0.45$, $\rho_{\mathrm{sev}}: 0.20{\to}0.35$) \\
+PPO / GAE & AdamW $\mathrm{lr}{=}1.5{\times}10^{-4}$ (cosine to $0.1{\times}$), $\gamma{=}0.99$, $\lambda_{\mathrm{GAE}}{=}0.95$, clip $0.2$, KL $0.025$ \\
+Advantage & $0.5$ norm.\ GAE $+ 0.5$ group-rel.; task ent.\ $0.01$ \\
+Query Head & CTDE-only privileged credit (wt.\ $1.0$, sep.\ norm., PPO loss coef.\ $0.5$, ent.\ $0.02$; \texttt{train.py:135--172,496--503}) \\
+Validation & Every 24 updates (min step 24) on \texttt{100001--100020} \\
+HGCM & $\Delta t{=}2~\mathrm{s}$, $\tau_{\mathrm{dwell}}{=}5~\mathrm{s}$, lock $1~\mathrm{s}$, $T_{\mathrm{stall}}{=}20~\mathrm{s}$, cap $\max(3,\mathrm{round}(N/2.5))$ \\
+Hor.\ Reward & $2\Delta\mathrm{WT} - 0.012\Delta W_{\mathrm{team}} + 0.5 w_{\mathrm{new}}(1{-}t_{\mathrm{pre}}/H) + 3\frac{\mathrm{done}}{M}\mathbb{I}_{\mathrm{end}}$ \\
+Mks.\ Reward & $-\frac{t_{\mathrm{post}}-t_{\mathrm{pre}}}{20} + 0.5\Delta n_{\mathrm{done}} - 0.04\,W_{\mathrm{waste,new}} - 0.01(B_{\mathrm{pre}}{-}B_{\mathrm{post}}) + (5\mathbb{I}_{\mathrm{ok}} - \frac{T_{\mathrm{end}}}{20})\mathbb{I}_{\mathrm{end}}$ \\
+\midrule
+Params & 1{,}066{,}260 trainable actor / 154{,}113 privileged critic \\
+Actor FLOPs & $10{\times}20$: 31.04M; $50{\times}150$: 240.77M; $150{\times}500$: 1{,}126.51M \\
+FP64 Audit & 214/214 best+final passed ($\max|\Delta|{=}8.70{\times}10^{-14} < 10^{-12}$, 0 flips) \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\raggedright\scriptsize
+\emph{Terms:} $t_{\mathrm{pre}}, t_{\mathrm{post}}$: pre-/post-step time; $w_{\mathrm{new}}, \Delta n_{\mathrm{done}}$: newly completed weight/count; $\Delta W_{\mathrm{team}}$: cumulative team-wait change; $W_{\mathrm{waste,new}}$: newly completed task waste; $B_{\mathrm{pre}}{-}B_{\mathrm{post}} \ge 0$: positive budget spent.\par}
+\end{table}
+
+% ==========================================================================
+\section{Deterministic Zero-Disruption Core Benchmarks}
+\label{sec:supp_det}
+
+Table~\ref{tab:s2_det} complements Main Table~\ref{M-tab:core} with the deterministic ($p_{\mathrm{disrupt}} = 0.00$) MA-AT suite ($n=50$).
+
+\begin{table}[H]
+\centering
+\caption{Deterministic MA-AT Benchmarks ($p_{\mathrm{disrupt}}=0.00$, $n=50$ blind missions \texttt{200001--200050}; Ref.\ = \texttt{TGSR-Strict S}).}
+\label{tab:s2_det}
+\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Controller & WT $\uparrow$ & $\Delta\mathrm{WT}$ vs.\ S & Mks.\ (s) $\downarrow$ & $\Delta T$ vs.\ S (s) \\
+\midrule
+TGSR-Strict (S)  & $26.18{\pm}0.99$ & Ref. & $147.24{\pm}1.91$ & Ref. \\
+TGSR-Mixed (U)   & $25.66{\pm}0.84$ & $-0.52[-0.76,-0.29]$ & $158.25{\pm}10.86$ & $+11.01[8.58,13.42]$ \\
+TGSR-Strict-H    & $26.36{\pm}0.70$ & $+0.18[-0.00,0.37]$ & $152.86{\pm}6.29$  & $+5.62[4.04,7.19]$ \\
+H1-CoSy (H/M)    & $25.28{\pm}0.51$ & $-0.89[-1.13,-0.66]$ & $154.29{\pm}12.08$ & $+7.05[4.97,9.26]$ \\
+SyncRev-v1       & $23.28{\pm}1.41$ & $-2.90[-3.31,-2.48]$ & $161.62{\pm}13.63$ & $+14.39[11.64,17.21]$ \\
+MAPPO-Rev        & $23.83{\pm}0.34$ & $-2.35[-2.82,-1.90]$ & $155.74{\pm}8.41$  & $+8.50[5.90,11.17]$ \\
+HeteroMRTA       & $24.00{\pm}0.63$ & $-2.18[-2.54,-1.83]$ & $170.63{\pm}7.28$  & $+23.40[19.07,28.35]$ \\
+Oracle-Info RL   & $24.13{\pm}0.46$ & $-2.05[-2.44,-1.68]$ & $156.64{\pm}5.28$  & $+9.41[6.98,12.04]$ \\
+PCFA-Rev         & $\mathbf{28.14}$ & $+1.96[1.64,2.28]$  & $\mathbf{134.20}$  & $-13.03[-16.54,-9.38]$ \\
+VoI-Scheduler    & $26.92$          & $+0.74[-0.08,1.42]$ & $141.21$           & $-6.03[-11.97,0.48]$ \\
+Greedy           & $24.42$          & $-1.76[-2.61,-0.96]$ & $188.29$          & $+41.05[22.08,62.37]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Complete Five-Scale Blind Transfer and Attention Probe Breakdown}
+\label{sec:supp_scale}
+
+Table~\ref{tab:s3_scale} details all five blind scaling suites and Layer-2 attention dilution diagnostics at $150\times 500$ across \texttt{U}, \texttt{S}, and \texttt{H*}.
+
+\begin{table}[H]
+\centering
+\caption{Blind Zero-Shot Scale Transfer (WT $\uparrow$) and $150\times 500$ Layer-2 Attention Probe Diagnostics.}
+\label{tab:s3_scale}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Policy / Interface & $10{\times}20$ & $25{\times}50$ & $50{\times}150$ & $100{\times}300$ & $150{\times}500$ \\
+\midrule
+U (Full)           & 10.75 & 31.14 & 81.89 & 169.23 & 262.85 \\
+U (Top-16 ETA)     & 10.75 & 31.21 & 85.35 & 182.92 & 295.87 \\
+S (Full)           & 10.50 & 29.81 & 77.29 & 160.95 & 247.41 \\
+S (Top-16 ETA)     & 10.50 & 29.92 & 81.21 & 178.26 & 291.18 \\
+H* (Full)          & 10.99 & 31.35 & 82.48 & 174.50 & 276.80 \\
+H* (Top-16 ETA)    & 10.99 & 31.47 & 85.78 & 189.89 & 314.68 \\
+H1-CoSy-H (Full)   & 10.67 & 31.53 & 80.60 & 162.94 & 248.70 \\
+SyncRev-H (Full)   & 9.89  & 28.71 & 71.35 & 146.47 & 224.30 \\
+PCFA-Rev           & \textbf{11.47} & \textbf{33.17} & \textbf{93.33} & \textbf{199.90} & \textbf{330.40} \\
+Greedy / VoI       & 8.63/7.13 & 26.4/25.3 & 71.0/57.2 & 159.6/115.9 & 250.9/199.4 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{$150\times 500$ Layer-2 Probe (Full $\to$ Top-16 ETA: Illegal\% \textbar{} Peak\% \textbar{} Action Rank):}} \\
+\multicolumn{6}{@{}l}{U: $22.74{\to}0.00\%$ \textbar{} $2.14{\to}11.87\%$ \textbar{} $75.52{\to}7.96$} \\
+\multicolumn{6}{@{}l}{S: $20.03{\to}0.00\%$ \textbar{} $2.01{\to}9.60\%$ \textbar{} $109.49{\to}10.55$} \\
+\multicolumn{6}{@{}l}{H*: $23.00{\to}0.00\%$ \textbar{} $2.72{\to}13.27\%$ \textbar{} $68.27{\to}6.79$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Extended Shared-Corridor Fusion and Learned-Push Grid}
+\label{sec:supp_comm}
+
+Table~\ref{tab:s4_comm} provides the remaining two controllers (\texttt{SyncRev-M}, \texttt{H1-CoSy-M}) from the 5-controller fusion benchmark plus the representative $B{=}8/20$ \emph{Learned-Push} vs.\ symbolic comparison (complete multi-budget/silence grids are archived in \texttt{statistics.json} and \texttt{sweep\_summary.json}).
+
+\begin{table}[H]
+\centering
+\caption{Extended Blind 100-Mission Shared-Corridor Fusion (\texttt{300001--300100}) and Learned-Push Comparison (Time (s) / Secondary Contacts / Msgs Sent).}
+\label{tab:s4_comm}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Controller & Protocol & Time (s) $\downarrow$ & Cont.\ $\downarrow$ & $\Delta T$ vs.\ Passive (s) \\
+\midrule
+SyncRev-M & Passive      & $320.21{\pm}18.17$ & 29.86 & Ref. \\
+SyncRev-M & Hard-Crit.   & $303.33{\pm}24.72$ & 18.63 & $-16.88\,[-22.12,-11.53]$ \\
+SyncRev-M & Generic+Sev. & $296.43{\pm}21.09$ & 16.74 & $-23.79\,[-29.32,-18.29]$ \\
+SyncRev-M & \textbf{Severe+SoftB.} & $\mathbf{294.87}{\pm}24.74$ & \textbf{14.62} & $\mathbf{-25.34}\,[-30.01,-20.63]$ \\
+\midrule
+H1-CoSy-M & Passive      & $321.29{\pm}22.30$ & 33.63 & Ref. \\
+H1-CoSy-M & Hard-Crit.   & $307.35{\pm}21.98$ & 22.27 & $-13.94\,[-19.15,-8.88]$ \\
+H1-CoSy-M & Generic+Sev. & $301.74{\pm}26.71$ & 19.93 & $-19.55\,[-24.95,-14.21]$ \\
+H1-CoSy-M & \textbf{Severe+SoftB.} & $\mathbf{295.94}{\pm}26.22$ & \textbf{17.51} & $\mathbf{-25.35}\,[-30.61,-20.08]$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Learned-Push (3 gate seeds) vs.\ Symbolic Severe+SoftBayes ($B{=}8$ vs.\ $B{=}20$):}} \\
+U    & Severe ($B{=}8/20$)      & \textbf{306.78} / 302.26 & 17.79 / 14.75 & Sent: 7.23 / 9.40 \\
+U    & L-Soft ($B{=}8/20$)      & 308.98 / 304.61 & 19.61 / 16.42 & Sent: 7.47 / 10.13 \\
+U    & L-Hard ($B{=}8/20$)      & 310.53 / \textbf{297.60} & 20.89 / 11.59 & Sent: 7.87 / 15.62 \\
+PCFA & Severe ($B{=}8/20$)      & \textbf{284.58} / 280.35 & 15.89 / 13.68 & Sent: 7.04 / 8.74 \\
+PCFA & L-Soft ($B{=}8/20$)      & 290.59 / 283.80 & 18.12 / 15.24 & Sent: 7.29 / 9.47 \\
+PCFA & L-Hard ($B{=}8/20$)      & 288.78 / \textbf{272.20} & 17.15 / 10.10 & Sent: 7.80 / 14.69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{3D Physics Robustness, 960-Run Liveness Stress, and Provenance}
+\label{sec:supp_stress}
+
+Table~\ref{tab:s5_stress} lists the complete 60~Hz PyBullet 3D robustness sweep on \texttt{U} and the full 960-run direct liveness stress matrix.
+
+\begin{table}[H]
+\centering
+\caption{60~Hz PyBullet 3D Robustness ($n=40$, \texttt{U}) and 960-Run Direct Liveness Stress Summary (\texttt{73300--73419}).}
+\label{tab:s5_stress}
+\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{(a) 60~Hz PyBullet 3D Shared-Gate Robustness (\texttt{TGSR-Mixed U}, $n=40$):}} \\
+Mode & Noise/Loss & Severe & Generic & Cont.S/G & Ret\% S/G \\
+\midrule
+Horizon  & $0\%/0\%$  & $22.56{\pm}1.18$ & $22.59{\pm}1.18$ & 0.30/0.32 & --- \\
+Horizon  & $0\%/10\%$ & $22.52{\pm}1.16$ & $22.52{\pm}1.18$ & 0.33/0.34 & --- \\
+Horizon  & $0\%/20\%$ & $22.37{\pm}1.24$ & $22.44{\pm}1.29$ & 0.42/0.43 & --- \\
+Horizon  & $0\%/30\%$ & $22.29{\pm}1.25$ & $22.36{\pm}1.28$ & 0.50/0.51 & --- \\
+Horizon  & $20\%/0\%$ & $22.43{\pm}1.28$ & $22.44{\pm}1.24$ & 0.38/0.39 & --- \\
+Makespan & $0\%/0\%$  & $261.07{\pm}6.30$ & $264.31{\pm}7.12$ & 0.26/0.30 & 54.0/51.5 \\
+Makespan & $0\%/10\%$ & $262.50{\pm}5.76$ & $262.82{\pm}8.02$ & 0.29/0.32 & 53.5/52.5 \\
+Makespan & $0\%/20\%$ & $262.07{\pm}7.15$ & $262.43{\pm}11.18$ & 0.40/0.42 & 54.0/53.0 \\
+Makespan & $0\%/30\%$ & $265.43{\pm}12.55$ & $264.43{\pm}15.86$ & 0.46/0.48 & 52.0/52.0 \\
+Makespan & $20\%/0\%$ & $262.09{\pm}8.69$ & $269.23{\pm}11.40$ & 0.39/0.41 & 53.5/49.0 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{(b) 960-Run Direct Liveness Stress Suite (\texttt{stress\_960.json}; 720/720 Mks.\ Return):}} \\
+Regime & Condition & Runs & Flag & Mean/Max (s) & Audit \\
+\midrule
+Priv.\ Delay & Hor.\ Soft/Str. & 240 & 0 & 120.0/120.0 & 0 cap/ch/STAY \\
+Priv.\ Delay & Mks.\ Soft/Str. & 240 & 0 & 175.3/569.4 & 240 ret., 0 viol. \\
+Perm.\ Fault & $f=1$ / $f=2$   & 240 & 0 & 74.6/143.1  & 240 ret., 360 ev. \\
+Dyn.\ Bridge & Rooms/Aisles    & 240 & 0 & 181.6/381.8 & 240 ret., 17.2k rt \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\raggedright\scriptsize
+\emph{Notes:} All 720/720 Makespan runs completed every task and returned all healthy robots with zero timeouts (in 240 Horizon runs, 193/240 still had remaining tasks at $H=120~\mathrm{s}$, consistent with fixed-horizon execution). ``Flag'' reports logged \texttt{\_structural\_deadlock()} (which returns \texttt{False} by design when open-cap + revision recovery are enabled). \texttt{TransitionAudit} verifies open-cap, cumulative revision churn, and ready-STAY on the 480 private-delay runs (per-revision dwell is not logged individually); Perm.\ Fault additionally checks Theorem~2(b) bounds (0/240 violations).\par}
+\end{table}
+
+\paragraph{Artifact Provenance}
+All 107 training runs, 214 FP64 export audits, 43{,}190 core blind evaluations, 121{,}500 blind corridor records, 9{,}400 zero-Torch 3D PyBullet missions, 3{,}600 attention probe records, 230 paired CPU/GPU timing comparisons (460 device trajectories), and 960 liveness stress records are archived with SHA-256 verification manifests; the code, symbolic verifiers, exported flagship checkpoints, aggregated datasets, and reproducible figure sources are publicly released at \url{https://github.com/perceptie/syncrev-neuro-symbolic-tight-rendezvous}.
+
+\end{document}
