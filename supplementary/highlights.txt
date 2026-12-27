@@ -1,0 +1,5 @@
+Punctual joint matching (PCFA) reverses behind learned CoSy policies under delays
+Zero-query counterfactuals preserve the -26.48 s delay reversal against PCFA
+Strict readiness gating trades wait location rather than beating U across seeds
+Simple waiting penalties beat strict horizon gating H* across all matched seeds
+Budget-matched B=8 rigid-body alerts cut contacts while return times span zero

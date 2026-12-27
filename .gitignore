@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.dylib
+.pytest_cache/
+.DS_Store
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.spl
+runs/
+tmp/

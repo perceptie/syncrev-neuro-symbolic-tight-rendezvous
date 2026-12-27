@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+sympy>=1.12
+torch>=2.4
+pybullet==3.2.7
+PuLP==3.3.0
+

@@ -1,0 +1,4484 @@
+{
+  "b1": {
+    "parity": {
+      "rows": 200,
+      "max_abs_time": 0.0,
+      "max_abs_awt": 0.0,
+      "max_abs_sent": 0
+    },
+    "pcfa_means": {
+      "p0": 134.201,
+      "p45": 235.7917,
+      "shift65": 355.7943
+    },
+    "vs_pcfa": {
+      "S_strict_B8": {
+        "mean_p0": 147.236,
+        "mean_p45": 224.82,
+        "gap_p0": {
+          "mean": 13.0347,
+          "mission_ci": [
+            9.3812,
+            16.5363
+          ],
+          "n_missions": 50,
+          "neg_missions": 6,
+          "eq_missions": 0,
+          "pos_missions": 44,
+          "mission_min": -20.794,
+          "mission_med": 14.131,
+          "mission_max": 34.986,
+          "crossed_ci": [
+            8.8561,
+            16.9759
+          ],
+          "seed_means": [
+            10.694,
+            15.426,
+            11.52,
+            13.783,
+            13.75
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -10.9718,
+          "mission_ci": [
+            -20.6165,
+            -1.8121
+          ],
+          "n_missions": 50,
+          "neg_missions": 28,
+          "eq_missions": 0,
+          "pos_missions": 22,
+          "mission_min": -105.257,
+          "mission_med": -6.317,
+          "mission_max": 46.277,
+          "crossed_ci": [
+            -24.0351,
+            2.1347
+          ],
+          "seed_means": [
+            -18.31,
+            4.115,
+            -21.387,
+            -3.506,
+            -15.771
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "reversal_D": {
+          "mean": -24.0065,
+          "mission_ci": [
+            -34.2668,
+            -14.0421
+          ],
+          "n_missions": 50,
+          "neg_missions": 36,
+          "eq_missions": 0,
+          "pos_missions": 14,
+          "mission_min": -117.49,
+          "mission_med": -19.788,
+          "mission_max": 43.71,
+          "crossed_ci": [
+            -36.9277,
+            -11.0853
+          ],
+          "seed_means": [
+            -29.003,
+            -11.311,
+            -32.908,
+            -17.289,
+            -29.521
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 326.398,
+        "return_shift65_pct": 62.67,
+        "gap_shift65": {
+          "mean": -29.3963,
+          "mission_ci": [
+            -37.9986,
+            -21.5649
+          ],
+          "n_missions": 30,
+          "neg_missions": 29,
+          "eq_missions": 1,
+          "pos_missions": 0,
+          "mission_min": -90.467,
+          "mission_med": -24.205,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -45.9442,
+            -14.0237
+          ],
+          "seed_means": [
+            -29.476,
+            -16.23,
+            -46.48,
+            -8.96,
+            -45.835
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "S_strict_B0": {
+        "mean_p0": 145.988,
+        "mean_p45": 221.1,
+        "gap_p0": {
+          "mean": 11.7868,
+          "mission_ci": [
+            8.1422,
+            15.3906
+          ],
+          "n_missions": 50,
+          "neg_missions": 10,
+          "eq_missions": 0,
+          "pos_missions": 40,
+          "mission_min": -16.643,
+          "mission_med": 15.058,
+          "mission_max": 44.262,
+          "crossed_ci": [
+            7.4353,
+            16.2501
+          ],
+          "seed_means": [
+            10.366,
+            13.967,
+            8.633,
+            15.505,
+            10.463
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -14.6921,
+          "mission_ci": [
+            -24.3322,
+            -5.4368
+          ],
+          "n_missions": 50,
+          "neg_missions": 32,
+          "eq_missions": 0,
+          "pos_missions": 18,
+          "mission_min": -106.384,
+          "mission_med": -9.044,
+          "mission_max": 51.392,
+          "crossed_ci": [
+            -29.9516,
+            0.0643
+          ],
+          "seed_means": [
+            -18.661,
+            1.987,
+            -34.214,
+            -3.243,
+            -19.329
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "reversal_D": {
+          "mean": -26.479,
+          "mission_ci": [
+            -36.1246,
+            -17.0767
+          ],
+          "n_missions": 50,
+          "neg_missions": 40,
+          "eq_missions": 0,
+          "pos_missions": 10,
+          "mission_min": -114.483,
+          "mission_med": -24.741,
+          "mission_max": 28.853,
+          "crossed_ci": [
+            -40.2788,
+            -13.1613
+          ],
+          "seed_means": [
+            -29.027,
+            -11.98,
+            -42.847,
+            -18.748,
+            -29.792
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 326.047,
+        "return_shift65_pct": 59.33,
+        "gap_shift65": {
+          "mean": -29.7477,
+          "mission_ci": [
+            -38.5613,
+            -21.8938
+          ],
+          "n_missions": 30,
+          "neg_missions": 29,
+          "eq_missions": 0,
+          "pos_missions": 1,
+          "mission_min": -97.836,
+          "mission_med": -24.539,
+          "mission_max": 1.761,
+          "crossed_ci": [
+            -50.4157,
+            -12.3381
+          ],
+          "seed_means": [
+            -17.956,
+            -15.871,
+            -39.739,
+            -12.261,
+            -62.911
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "U_soft_B8": {
+        "mean_p0": 158.245,
+        "mean_p45": 234.778,
+        "gap_p0": {
+          "mean": 24.0441,
+          "mission_ci": [
+            19.8918,
+            28.2128
+          ],
+          "n_missions": 50,
+          "neg_missions": 3,
+          "eq_missions": 0,
+          "pos_missions": 47,
+          "mission_min": -5.701,
+          "mission_med": 24.875,
+          "mission_max": 64.433,
+          "crossed_ci": [
+            14.8854,
+            33.9615
+          ],
+          "seed_means": [
+            38.188,
+            20.274,
+            13.682,
+            32.703,
+            15.373
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -1.014,
+          "mission_ci": [
+            -10.9622,
+            8.6748
+          ],
+          "n_missions": 50,
+          "neg_missions": 24,
+          "eq_missions": 0,
+          "pos_missions": 26,
+          "mission_min": -94.002,
+          "mission_med": 0.373,
+          "mission_max": 69.423,
+          "crossed_ci": [
+            -20.0327,
+            19.2818
+          ],
+          "seed_means": [
+            20.988,
+            -10.682,
+            -22.604,
+            23.42,
+            -16.193
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "reversal_D": {
+          "mean": -25.0581,
+          "mission_ci": [
+            -35.518,
+            -14.7774
+          ],
+          "n_missions": 50,
+          "neg_missions": 35,
+          "eq_missions": 0,
+          "pos_missions": 15,
+          "mission_min": -115.373,
+          "mission_med": -21.74,
+          "mission_max": 35.915,
+          "crossed_ci": [
+            -38.6976,
+            -10.635
+          ],
+          "seed_means": [
+            -17.201,
+            -30.956,
+            -36.286,
+            -9.283,
+            -31.566
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 332.788,
+        "return_shift65_pct": 54.67,
+        "gap_shift65": {
+          "mean": -23.0059,
+          "mission_ci": [
+            -29.3184,
+            -17.3463
+          ],
+          "n_missions": 30,
+          "neg_missions": 27,
+          "eq_missions": 3,
+          "pos_missions": 0,
+          "mission_min": -80.124,
+          "mission_med": -20.312,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -40.6464,
+            -6.6468
+          ],
+          "seed_means": [
+            -6.267,
+            -27.345,
+            -41.713,
+            1.714,
+            -41.418
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        }
+      },
+      "U_soft_B0": {
+        "mean_p0": 156.349,
+        "mean_p45": 232.636,
+        "gap_p0": {
+          "mean": 22.148,
+          "mission_ci": [
+            17.9502,
+            26.3577
+          ],
+          "n_missions": 50,
+          "neg_missions": 3,
+          "eq_missions": 0,
+          "pos_missions": 47,
+          "mission_min": -13.475,
+          "mission_med": 23.922,
+          "mission_max": 62.002,
+          "crossed_ci": [
+            12.961,
+            32.0317
+          ],
+          "seed_means": [
+            36.249,
+            17.2,
+            12.344,
+            30.937,
+            14.01
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -3.1552,
+          "mission_ci": [
+            -12.4483,
+            6.1402
+          ],
+          "n_missions": 50,
+          "neg_missions": 27,
+          "eq_missions": 0,
+          "pos_missions": 23,
+          "mission_min": -73.781,
+          "mission_med": -2.56,
+          "mission_max": 83.068,
+          "crossed_ci": [
+            -24.4287,
+            19.8541
+          ],
+          "seed_means": [
+            30.268,
+            -15.755,
+            -23.545,
+            18.478,
+            -25.221
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "reversal_D": {
+          "mean": -25.3033,
+          "mission_ci": [
+            -35.2365,
+            -15.5899
+          ],
+          "n_missions": 50,
+          "neg_missions": 36,
+          "eq_missions": 0,
+          "pos_missions": 14,
+          "mission_min": -119.04,
+          "mission_med": -21.946,
+          "mission_max": 37.289,
+          "crossed_ci": [
+            -40.8355,
+            -9.6778
+          ],
+          "seed_means": [
+            -5.981,
+            -32.956,
+            -35.889,
+            -12.46,
+            -39.231
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 335.567,
+        "return_shift65_pct": 49.33,
+        "gap_shift65": {
+          "mean": -20.2273,
+          "mission_ci": [
+            -27.703,
+            -13.6509
+          ],
+          "n_missions": 30,
+          "neg_missions": 28,
+          "eq_missions": 2,
+          "pos_missions": 0,
+          "mission_min": -75.586,
+          "mission_med": -13.318,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -32.7607,
+            -8.9278
+          ],
+          "seed_means": [
+            -9.142,
+            -30.217,
+            -24.429,
+            -6.884,
+            -30.465
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "H1_B8": {
+        "mean_p0": 154.29,
+        "mean_p45": 232.732,
+        "gap_p0": {
+          "mean": 20.0894,
+          "mission_ci": [
+            16.0453,
+            24.0424
+          ],
+          "n_missions": 50,
+          "neg_missions": 5,
+          "eq_missions": 0,
+          "pos_missions": 45,
+          "mission_min": -13.509,
+          "mission_med": 23.277,
+          "mission_max": 45.551,
+          "crossed_ci": [
+            9.964,
+            30.6086
+          ],
+          "seed_means": [
+            16.132,
+            12.459,
+            32.237,
+            33.262,
+            6.357
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -3.0599,
+          "mission_ci": [
+            -12.4358,
+            6.1167
+          ],
+          "n_missions": 50,
+          "neg_missions": 25,
+          "eq_missions": 0,
+          "pos_missions": 25,
+          "mission_min": -84.215,
+          "mission_med": 0.549,
+          "mission_max": 64.752,
+          "crossed_ci": [
+            -27.3198,
+            21.3568
+          ],
+          "seed_means": [
+            -7.366,
+            -20.889,
+            30.06,
+            21.251,
+            -38.355
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "reversal_D": {
+          "mean": -23.1493,
+          "mission_ci": [
+            -33.6686,
+            -12.6387
+          ],
+          "n_missions": 50,
+          "neg_missions": 36,
+          "eq_missions": 0,
+          "pos_missions": 14,
+          "mission_min": -111.489,
+          "mission_med": -12.698,
+          "mission_max": 77.746,
+          "crossed_ci": [
+            -40.2186,
+            -5.9071
+          ],
+          "seed_means": [
+            -23.498,
+            -33.349,
+            -2.177,
+            -12.011,
+            -44.712
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 336.816,
+        "return_shift65_pct": 43.33,
+        "gap_shift65": {
+          "mean": -18.9788,
+          "mission_ci": [
+            -24.9966,
+            -13.3447
+          ],
+          "n_missions": 30,
+          "neg_missions": 27,
+          "eq_missions": 3,
+          "pos_missions": 0,
+          "mission_min": -60.501,
+          "mission_med": -16.646,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -37.477,
+            -2.958
+          ],
+          "seed_means": [
+            -12.391,
+            -34.116,
+            0.686,
+            -3.072,
+            -46.0
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        }
+      },
+      "H1_B0": {
+        "mean_p0": 153.025,
+        "mean_p45": 233.458,
+        "gap_p0": {
+          "mean": 18.8243,
+          "mission_ci": [
+            14.8998,
+            22.6908
+          ],
+          "n_missions": 50,
+          "neg_missions": 7,
+          "eq_missions": 0,
+          "pos_missions": 43,
+          "mission_min": -10.948,
+          "mission_med": 20.407,
+          "mission_max": 49.044,
+          "crossed_ci": [
+            7.6869,
+            30.0262
+          ],
+          "seed_means": [
+            16.57,
+            9.543,
+            31.301,
+            33.511,
+            3.196
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -2.334,
+          "mission_ci": [
+            -11.743,
+            6.827
+          ],
+          "n_missions": 50,
+          "neg_missions": 26,
+          "eq_missions": 0,
+          "pos_missions": 24,
+          "mission_min": -73.456,
+          "mission_med": -0.412,
+          "mission_max": 56.436,
+          "crossed_ci": [
+            -22.8933,
+            18.5101
+          ],
+          "seed_means": [
+            -3.942,
+            -16.927,
+            27.145,
+            13.231,
+            -31.177
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "reversal_D": {
+          "mean": -21.1582,
+          "mission_ci": [
+            -30.9902,
+            -11.5262
+          ],
+          "n_missions": 50,
+          "neg_missions": 35,
+          "eq_missions": 0,
+          "pos_missions": 15,
+          "mission_min": -105.871,
+          "mission_med": -13.479,
+          "mission_max": 50.887,
+          "crossed_ci": [
+            -34.7144,
+            -7.6319
+          ],
+          "seed_means": [
+            -20.512,
+            -26.47,
+            -4.156,
+            -20.28,
+            -34.373
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 334.054,
+        "return_shift65_pct": 46.0,
+        "gap_shift65": {
+          "mean": -21.7407,
+          "mission_ci": [
+            -28.8116,
+            -15.2503
+          ],
+          "n_missions": 30,
+          "neg_missions": 28,
+          "eq_missions": 2,
+          "pos_missions": 0,
+          "mission_min": -67.499,
+          "mission_med": -14.663,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -44.0894,
+            -2.4899
+          ],
+          "seed_means": [
+            -13.629,
+            -40.598,
+            1.738,
+            -1.963,
+            -54.252
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        }
+      },
+      "Base_B8": {
+        "mean_p0": 161.621,
+        "mean_p45": 249.08,
+        "gap_p0": {
+          "mean": 27.4205,
+          "mission_ci": [
+            22.5149,
+            32.3644
+          ],
+          "n_missions": 50,
+          "neg_missions": 3,
+          "eq_missions": 0,
+          "pos_missions": 47,
+          "mission_min": -6.559,
+          "mission_med": 23.474,
+          "mission_max": 64.644,
+          "crossed_ci": [
+            16.0876,
+            39.934
+          ],
+          "seed_means": [
+            28.676,
+            13.738,
+            47.571,
+            31.266,
+            15.851
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": 13.2884,
+          "mission_ci": [
+            3.3094,
+            22.9408
+          ],
+          "n_missions": 50,
+          "neg_missions": 16,
+          "eq_missions": 0,
+          "pos_missions": 34,
+          "mission_min": -87.921,
+          "mission_med": 22.458,
+          "mission_max": 105.12,
+          "crossed_ci": [
+            -14.0046,
+            43.9415
+          ],
+          "seed_means": [
+            -13.296,
+            12.974,
+            65.644,
+            23.899,
+            -22.779
+          ],
+          "neg_seeds": 2,
+          "pos_seeds": 3
+        },
+        "reversal_D": {
+          "mean": -14.1321,
+          "mission_ci": [
+            -24.6904,
+            -3.9493
+          ],
+          "n_missions": 50,
+          "neg_missions": 31,
+          "eq_missions": 0,
+          "pos_missions": 19,
+          "mission_min": -109.499,
+          "mission_med": -12.588,
+          "mission_max": 63.117,
+          "crossed_ci": [
+            -37.0556,
+            8.588
+          ],
+          "seed_means": [
+            -41.972,
+            -0.764,
+            18.073,
+            -7.368,
+            -38.63
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "mean_shift65": 337.189,
+        "return_shift65_pct": 37.33,
+        "gap_shift65": {
+          "mean": -18.6052,
+          "mission_ci": [
+            -24.4009,
+            -13.0338
+          ],
+          "n_missions": 30,
+          "neg_missions": 26,
+          "eq_missions": 2,
+          "pos_missions": 2,
+          "mission_min": -62.823,
+          "mission_med": -17.275,
+          "mission_max": 15.872,
+          "crossed_ci": [
+            -43.7071,
+            1.4082
+          ],
+          "seed_means": [
+            -31.136,
+            -0.912,
+            4.206,
+            -2.981,
+            -62.202
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        }
+      },
+      "Base_B0": {
+        "mean_p0": 162.597,
+        "mean_p45": 247.23,
+        "gap_p0": {
+          "mean": 28.3964,
+          "mission_ci": [
+            23.6276,
+            33.05
+          ],
+          "n_missions": 50,
+          "neg_missions": 3,
+          "eq_missions": 0,
+          "pos_missions": 47,
+          "mission_min": -8.947,
+          "mission_med": 28.641,
+          "mission_max": 56.552,
+          "crossed_ci": [
+            14.6862,
+            45.6894
+          ],
+          "seed_means": [
+            29.126,
+            12.209,
+            59.731,
+            26.761,
+            14.155
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": 11.4387,
+          "mission_ci": [
+            1.9854,
+            20.6747
+          ],
+          "n_missions": 50,
+          "neg_missions": 18,
+          "eq_missions": 0,
+          "pos_missions": 32,
+          "mission_min": -73.476,
+          "mission_med": 12.509,
+          "mission_max": 79.07,
+          "crossed_ci": [
+            -13.9979,
+            37.7083
+          ],
+          "seed_means": [
+            -3.562,
+            12.597,
+            54.955,
+            20.548,
+            -27.344
+          ],
+          "neg_seeds": 2,
+          "pos_seeds": 3
+        },
+        "reversal_D": {
+          "mean": -16.9577,
+          "mission_ci": [
+            -27.2402,
+            -6.8191
+          ],
+          "n_missions": 50,
+          "neg_missions": 30,
+          "eq_missions": 0,
+          "pos_missions": 20,
+          "mission_min": -103.834,
+          "mission_med": -13.065,
+          "mission_max": 56.154,
+          "crossed_ci": [
+            -36.0902,
+            0.471
+          ],
+          "seed_means": [
+            -32.688,
+            0.387,
+            -4.776,
+            -6.213,
+            -41.499
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "mean_shift65": 338.894,
+        "return_shift65_pct": 36.67,
+        "gap_shift65": {
+          "mean": -16.9002,
+          "mission_ci": [
+            -22.2992,
+            -11.7565
+          ],
+          "n_missions": 30,
+          "neg_missions": 27,
+          "eq_missions": 1,
+          "pos_missions": 2,
+          "mission_min": -53.219,
+          "mission_med": -18.466,
+          "mission_max": 4.139,
+          "crossed_ci": [
+            -41.0863,
+            2.4757
+          ],
+          "seed_means": [
+            -32.034,
+            1.008,
+            4.165,
+            -0.604,
+            -57.036
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        }
+      },
+      "S_soft_B8": {
+        "mean_p0": 146.992,
+        "mean_p45": 219.195,
+        "gap_p0": {
+          "mean": 12.7915,
+          "mission_ci": [
+            8.6649,
+            16.8239
+          ],
+          "n_missions": 50,
+          "neg_missions": 11,
+          "eq_missions": 0,
+          "pos_missions": 39,
+          "mission_min": -20.764,
+          "mission_med": 15.509,
+          "mission_max": 44.526,
+          "crossed_ci": [
+            7.2291,
+            18.6935
+          ],
+          "seed_means": [
+            9.027,
+            21.32,
+            10.316,
+            12.308,
+            10.986
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -16.5963,
+          "mission_ci": [
+            -26.7587,
+            -6.9703
+          ],
+          "n_missions": 50,
+          "neg_missions": 32,
+          "eq_missions": 0,
+          "pos_missions": 18,
+          "mission_min": -108.125,
+          "mission_med": -10.047,
+          "mission_max": 43.177,
+          "crossed_ci": [
+            -30.7645,
+            -2.2142
+          ],
+          "seed_means": [
+            -23.01,
+            0.327,
+            -31.573,
+            -8.325,
+            -20.4
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "reversal_D": {
+          "mean": -29.3878,
+          "mission_ci": [
+            -40.1373,
+            -19.0331
+          ],
+          "n_missions": 50,
+          "neg_missions": 38,
+          "eq_missions": 0,
+          "pos_missions": 12,
+          "mission_min": -124.258,
+          "mission_med": -24.944,
+          "mission_max": 38.934,
+          "crossed_ci": [
+            -42.5852,
+            -16.6834
+          ],
+          "seed_means": [
+            -32.038,
+            -20.993,
+            -41.889,
+            -20.633,
+            -31.386
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 322.597,
+        "return_shift65_pct": 68.0,
+        "gap_shift65": {
+          "mean": -33.1969,
+          "mission_ci": [
+            -41.4453,
+            -25.8164
+          ],
+          "n_missions": 30,
+          "neg_missions": 30,
+          "eq_missions": 0,
+          "pos_missions": 0,
+          "mission_min": -99.21,
+          "mission_med": -27.747,
+          "mission_max": -3.678,
+          "crossed_ci": [
+            -49.8225,
+            -17.3393
+          ],
+          "seed_means": [
+            -43.26,
+            -15.787,
+            -45.418,
+            -12.606,
+            -48.914
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "S_soft_B0": {
+        "mean_p0": 147.041,
+        "mean_p45": 215.198,
+        "gap_p0": {
+          "mean": 12.8399,
+          "mission_ci": [
+            8.856,
+            16.7223
+          ],
+          "n_missions": 50,
+          "neg_missions": 9,
+          "eq_missions": 0,
+          "pos_missions": 41,
+          "mission_min": -23.358,
+          "mission_med": 14.799,
+          "mission_max": 43.148,
+          "crossed_ci": [
+            7.0754,
+            19.0942
+          ],
+          "seed_means": [
+            9.426,
+            21.931,
+            7.693,
+            13.214,
+            11.935
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -20.5939,
+          "mission_ci": [
+            -30.6994,
+            -10.9944
+          ],
+          "n_missions": 50,
+          "neg_missions": 33,
+          "eq_missions": 0,
+          "pos_missions": 17,
+          "mission_min": -105.891,
+          "mission_med": -16.615,
+          "mission_max": 31.176,
+          "crossed_ci": [
+            -34.9526,
+            -5.5652
+          ],
+          "seed_means": [
+            -21.607,
+            -1.833,
+            -33.709,
+            -14.067,
+            -31.754
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "reversal_D": {
+          "mean": -33.4338,
+          "mission_ci": [
+            -43.6729,
+            -23.4351
+          ],
+          "n_missions": 50,
+          "neg_missions": 43,
+          "eq_missions": 0,
+          "pos_missions": 7,
+          "mission_min": -125.275,
+          "mission_med": -29.104,
+          "mission_max": 49.981,
+          "crossed_ci": [
+            -46.2144,
+            -20.8482
+          ],
+          "seed_means": [
+            -31.032,
+            -23.764,
+            -41.402,
+            -27.281,
+            -43.69
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "U_strict_B8": {
+        "mean_p0": 155.527,
+        "mean_p45": 227.762,
+        "gap_p0": {
+          "mean": 21.3255,
+          "mission_ci": [
+            17.4252,
+            25.2285
+          ],
+          "n_missions": 50,
+          "neg_missions": 3,
+          "eq_missions": 0,
+          "pos_missions": 47,
+          "mission_min": -10.344,
+          "mission_med": 22.388,
+          "mission_max": 58.302,
+          "crossed_ci": [
+            14.366,
+            28.5888
+          ],
+          "seed_means": [
+            30.274,
+            17.633,
+            15.147,
+            28.35,
+            15.225
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -8.0301,
+          "mission_ci": [
+            -17.64,
+            1.3057
+          ],
+          "n_missions": 50,
+          "neg_missions": 29,
+          "eq_missions": 0,
+          "pos_missions": 21,
+          "mission_min": -85.573,
+          "mission_med": -5.198,
+          "mission_max": 58.948,
+          "crossed_ci": [
+            -24.6985,
+            9.4028
+          ],
+          "seed_means": [
+            9.803,
+            -19.895,
+            -23.783,
+            13.156,
+            -19.432
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "reversal_D": {
+          "mean": -29.3556,
+          "mission_ci": [
+            -39.5312,
+            -19.4575
+          ],
+          "n_missions": 50,
+          "neg_missions": 38,
+          "eq_missions": 0,
+          "pos_missions": 12,
+          "mission_min": -110.692,
+          "mission_med": -25.802,
+          "mission_max": 37.352,
+          "crossed_ci": [
+            -42.5465,
+            -15.7447
+          ],
+          "seed_means": [
+            -20.47,
+            -37.527,
+            -38.93,
+            -15.194,
+            -34.657
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "mean_shift65": 334.835,
+        "return_shift65_pct": 50.0,
+        "gap_shift65": {
+          "mean": -20.9589,
+          "mission_ci": [
+            -27.8165,
+            -14.7188
+          ],
+          "n_missions": 30,
+          "neg_missions": 28,
+          "eq_missions": 1,
+          "pos_missions": 1,
+          "mission_min": -68.481,
+          "mission_med": -15.606,
+          "mission_max": 5.718,
+          "crossed_ci": [
+            -37.3215,
+            -6.3939
+          ],
+          "seed_means": [
+            -1.194,
+            -24.783,
+            -40.474,
+            -4.684,
+            -33.66
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "U_strict_B0": {
+        "mean_p0": 154.341,
+        "mean_p45": 233.023,
+        "gap_p0": {
+          "mean": 20.1404,
+          "mission_ci": [
+            16.0431,
+            24.1568
+          ],
+          "n_missions": 50,
+          "neg_missions": 5,
+          "eq_missions": 0,
+          "pos_missions": 45,
+          "mission_min": -16.835,
+          "mission_med": 22.407,
+          "mission_max": 58.819,
+          "crossed_ci": [
+            13.5631,
+            26.8253
+          ],
+          "seed_means": [
+            28.277,
+            18.113,
+            14.686,
+            25.699,
+            13.927
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "gap_p45": {
+          "mean": -2.7692,
+          "mission_ci": [
+            -11.7293,
+            5.9912
+          ],
+          "n_missions": 50,
+          "neg_missions": 27,
+          "eq_missions": 0,
+          "pos_missions": 23,
+          "mission_min": -78.46,
+          "mission_med": -1.475,
+          "mission_max": 57.516,
+          "crossed_ci": [
+            -17.1257,
+            12.3135
+          ],
+          "seed_means": [
+            12.098,
+            -14.733,
+            -15.374,
+            13.879,
+            -9.715
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "reversal_D": {
+          "mean": -22.9095,
+          "mission_ci": [
+            -32.6081,
+            -13.3282
+          ],
+          "n_missions": 50,
+          "neg_missions": 37,
+          "eq_missions": 0,
+          "pos_missions": 13,
+          "mission_min": -95.787,
+          "mission_med": -21.054,
+          "mission_max": 49.899,
+          "crossed_ci": [
+            -35.1566,
+            -10.4851
+          ],
+          "seed_means": [
+            -16.179,
+            -32.846,
+            -30.06,
+            -11.82,
+            -23.643
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      }
+    },
+    "query_effects": {
+      "S_strict_B8_minus_B0_p0.0": {
+        "mean": 1.2478,
+        "mission_ci": [
+          -0.358,
+          2.8729
+        ],
+        "n_missions": 50,
+        "neg_missions": 21,
+        "eq_missions": 0,
+        "pos_missions": 29,
+        "mission_min": -10.365,
+        "mission_med": 0.84,
+        "mission_max": 15.455,
+        "crossed_ci": [
+          -1.3903,
+          3.9525
+        ],
+        "seed_means": [
+          0.328,
+          1.459,
+          2.888,
+          -1.722,
+          3.286
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "S_strict_B8_minus_B0_p0.45": {
+        "mean": 3.7203,
+        "mission_ci": [
+          -0.3701,
+          7.8981
+        ],
+        "n_missions": 50,
+        "neg_missions": 22,
+        "eq_missions": 0,
+        "pos_missions": 28,
+        "mission_min": -26.803,
+        "mission_med": 1.597,
+        "mission_max": 43.828,
+        "crossed_ci": [
+          -3.3576,
+          11.0483
+        ],
+        "seed_means": [
+          0.352,
+          2.128,
+          12.827,
+          -0.263,
+          3.558
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "S_strict_B8_minus_B8noq_p0.45": {
+        "mean": -5.5637,
+        "mission_ci": [
+          -10.2743,
+          -0.981
+        ],
+        "n_missions": 50,
+        "neg_missions": 28,
+        "eq_missions": 0,
+        "pos_missions": 22,
+        "mission_min": -47.005,
+        "mission_med": -2.405,
+        "mission_max": 34.349,
+        "crossed_ci": [
+          -12.888,
+          1.2714
+        ],
+        "seed_means": [
+          -8.107,
+          -2.912,
+          -8.232,
+          0.223,
+          -8.79
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "S_strict_B8noq_minus_B0_p0.45": {
+        "mean": 9.284,
+        "mission_ci": [
+          4.6351,
+          13.9985
+        ],
+        "n_missions": 50,
+        "neg_missions": 15,
+        "eq_missions": 0,
+        "pos_missions": 35,
+        "mission_min": -23.076,
+        "mission_med": 9.218,
+        "mission_max": 54.283,
+        "crossed_ci": [
+          0.5076,
+          18.2884
+        ],
+        "seed_means": [
+          8.459,
+          5.04,
+          21.059,
+          -0.485,
+          12.348
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "S_strict_B8noq_minus_PCFA_p0.45": {
+        "mean": -5.4081,
+        "mission_ci": [
+          -14.9824,
+          3.8352
+        ],
+        "n_missions": 50,
+        "neg_missions": 25,
+        "eq_missions": 0,
+        "pos_missions": 25,
+        "mission_min": -83.588,
+        "mission_med": 1.614,
+        "mission_max": 50.834,
+        "crossed_ci": [
+          -16.8555,
+          6.5133
+        ],
+        "seed_means": [
+          -10.203,
+          7.027,
+          -13.155,
+          -3.729,
+          -6.981
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "S_strict_B8_minus_B0_p0.65": {
+        "mean": 0.3514,
+        "mission_ci": [
+          -3.7633,
+          4.676
+        ],
+        "n_missions": 30,
+        "neg_missions": 18,
+        "eq_missions": 0,
+        "pos_missions": 12,
+        "mission_min": -19.23,
+        "mission_med": -2.963,
+        "mission_max": 30.054,
+        "crossed_ci": [
+          -10.0295,
+          11.6341
+        ],
+        "seed_means": [
+          -11.52,
+          -0.359,
+          -6.741,
+          3.301,
+          17.076
+        ],
+        "neg_seeds": 3,
+        "pos_seeds": 2
+      },
+      "U_soft_B8_minus_B0_p0.0": {
+        "mean": 1.8961,
+        "mission_ci": [
+          -0.2103,
+          4.0435
+        ],
+        "n_missions": 50,
+        "neg_missions": 23,
+        "eq_missions": 0,
+        "pos_missions": 27,
+        "mission_min": -15.626,
+        "mission_med": 1.162,
+        "mission_max": 19.209,
+        "crossed_ci": [
+          -0.8674,
+          4.6574
+        ],
+        "seed_means": [
+          1.939,
+          3.074,
+          1.338,
+          1.766,
+          1.364
+        ],
+        "neg_seeds": 0,
+        "pos_seeds": 5
+      },
+      "U_soft_B8_minus_B0_p0.45": {
+        "mean": 2.1413,
+        "mission_ci": [
+          -2.1004,
+          6.4558
+        ],
+        "n_missions": 50,
+        "neg_missions": 24,
+        "eq_missions": 0,
+        "pos_missions": 26,
+        "mission_min": -27.865,
+        "mission_med": 0.864,
+        "mission_max": 48.001,
+        "crossed_ci": [
+          -5.7578,
+          10.2374
+        ],
+        "seed_means": [
+          -9.281,
+          5.074,
+          0.942,
+          4.943,
+          9.029
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "U_soft_B8_minus_B8noq_p0.45": {
+        "mean": -10.901,
+        "mission_ci": [
+          -15.3947,
+          -6.4575
+        ],
+        "n_missions": 50,
+        "neg_missions": 37,
+        "eq_missions": 0,
+        "pos_missions": 13,
+        "mission_min": -45.928,
+        "mission_med": -11.154,
+        "mission_max": 23.939,
+        "crossed_ci": [
+          -17.4066,
+          -4.2954
+        ],
+        "seed_means": [
+          -7.326,
+          -16.163,
+          -12.513,
+          -8.588,
+          -9.917
+        ],
+        "neg_seeds": 5,
+        "pos_seeds": 0
+      },
+      "U_soft_B8noq_minus_B0_p0.45": {
+        "mean": 13.0423,
+        "mission_ci": [
+          8.3218,
+          17.7401
+        ],
+        "n_missions": 50,
+        "neg_missions": 12,
+        "eq_missions": 0,
+        "pos_missions": 38,
+        "mission_min": -24.857,
+        "mission_med": 13.91,
+        "mission_max": 52.051,
+        "crossed_ci": [
+          3.1559,
+          22.0429
+        ],
+        "seed_means": [
+          -1.955,
+          21.236,
+          13.454,
+          13.53,
+          18.945
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "U_soft_B8noq_minus_PCFA_p0.45": {
+        "mean": 9.8871,
+        "mission_ci": [
+          0.85,
+          18.8432
+        ],
+        "n_missions": 50,
+        "neg_missions": 16,
+        "eq_missions": 0,
+        "pos_missions": 34,
+        "mission_min": -55.957,
+        "mission_med": 8.601,
+        "mission_max": 79.573,
+        "crossed_ci": [
+          -7.4918,
+          28.2236
+        ],
+        "seed_means": [
+          28.313,
+          5.481,
+          -10.091,
+          32.008,
+          -6.276
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "U_soft_B8_minus_B0_p0.65": {
+        "mean": -2.7785,
+        "mission_ci": [
+          -7.6357,
+          2.0216
+        ],
+        "n_missions": 30,
+        "neg_missions": 16,
+        "eq_missions": 1,
+        "pos_missions": 13,
+        "mission_min": -39.647,
+        "mission_med": -1.495,
+        "mission_max": 35.929,
+        "crossed_ci": [
+          -14.6324,
+          7.0918
+        ],
+        "seed_means": [
+          2.875,
+          2.872,
+          -17.284,
+          8.598,
+          -10.953
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "H1_CoSy_B8_minus_B0_p0.0": {
+        "mean": 1.2652,
+        "mission_ci": [
+          -0.6681,
+          3.2415
+        ],
+        "n_missions": 50,
+        "neg_missions": 20,
+        "eq_missions": 0,
+        "pos_missions": 30,
+        "mission_min": -12.391,
+        "mission_med": 1.829,
+        "mission_max": 23.626,
+        "crossed_ci": [
+          -1.7966,
+          4.3632
+        ],
+        "seed_means": [
+          -0.438,
+          2.917,
+          0.936,
+          -0.25,
+          3.161
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "H1_CoSy_B8_minus_B0_p0.45": {
+        "mean": -0.7259,
+        "mission_ci": [
+          -5.2201,
+          3.8481
+        ],
+        "n_missions": 50,
+        "neg_missions": 26,
+        "eq_missions": 0,
+        "pos_missions": 24,
+        "mission_min": -31.662,
+        "mission_med": -0.613,
+        "mission_max": 44.398,
+        "crossed_ci": [
+          -8.1298,
+          7.4403
+        ],
+        "seed_means": [
+          -3.424,
+          -3.962,
+          2.915,
+          8.02,
+          -7.178
+        ],
+        "neg_seeds": 3,
+        "pos_seeds": 2
+      },
+      "H1_CoSy_B8_minus_B0_p0.65": {
+        "mean": 2.762,
+        "mission_ci": [
+          -2.168,
+          8.2035
+        ],
+        "n_missions": 30,
+        "neg_missions": 14,
+        "eq_missions": 1,
+        "pos_missions": 15,
+        "mission_min": -17.722,
+        "mission_med": 0.016,
+        "mission_max": 41.078,
+        "crossed_ci": [
+          -4.1074,
+          11.46
+        ],
+        "seed_means": [
+          1.238,
+          6.482,
+          -1.052,
+          -1.11,
+          8.252
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "Base_B8_minus_B0_p0.0": {
+        "mean": -0.9759,
+        "mission_ci": [
+          -3.8959,
+          1.9072
+        ],
+        "n_missions": 50,
+        "neg_missions": 24,
+        "eq_missions": 0,
+        "pos_missions": 26,
+        "mission_min": -25.27,
+        "mission_med": 0.923,
+        "mission_max": 25.631,
+        "crossed_ci": [
+          -7.8874,
+          4.6419
+        ],
+        "seed_means": [
+          -0.45,
+          1.529,
+          -12.159,
+          4.505,
+          1.696
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "Base_B8_minus_B0_p0.45": {
+        "mean": 1.8497,
+        "mission_ci": [
+          -3.4945,
+          7.0527
+        ],
+        "n_missions": 50,
+        "neg_missions": 19,
+        "eq_missions": 0,
+        "pos_missions": 31,
+        "mission_min": -42.102,
+        "mission_med": 3.455,
+        "mission_max": 38.914,
+        "crossed_ci": [
+          -7.5891,
+          10.5562
+        ],
+        "seed_means": [
+          -9.734,
+          0.378,
+          10.689,
+          3.35,
+          4.565
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "Base_B8_minus_B0_p0.65": {
+        "mean": -1.705,
+        "mission_ci": [
+          -6.4759,
+          3.0003
+        ],
+        "n_missions": 30,
+        "neg_missions": 15,
+        "eq_missions": 0,
+        "pos_missions": 15,
+        "mission_min": -30.392,
+        "mission_med": -0.177,
+        "mission_max": 26.911,
+        "crossed_ci": [
+          -9.1392,
+          5.2357
+        ],
+        "seed_means": [
+          0.898,
+          -1.92,
+          0.04,
+          -2.377,
+          -5.166
+        ],
+        "neg_seeds": 3,
+        "pos_seeds": 2
+      }
+    },
+    "mask_swaps": {
+      "S_strict_minus_S_soft_B8_p0.0": {
+        "mean": 0.2432,
+        "mission_ci": [
+          -1.2835,
+          1.7499
+        ],
+        "n_missions": 50,
+        "neg_missions": 22,
+        "eq_missions": 0,
+        "pos_missions": 28,
+        "mission_min": -10.628,
+        "mission_med": 1.457,
+        "mission_max": 11.012,
+        "crossed_ci": [
+          -3.5475,
+          3.3226
+        ],
+        "seed_means": [
+          1.666,
+          -5.894,
+          1.205,
+          1.475,
+          2.764
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "U_strict_minus_U_soft_B8_p0.0": {
+        "mean": -2.7186,
+        "mission_ci": [
+          -4.9149,
+          -0.5298
+        ],
+        "n_missions": 50,
+        "neg_missions": 32,
+        "eq_missions": 0,
+        "pos_missions": 18,
+        "mission_min": -17.325,
+        "mission_med": -2.06,
+        "mission_max": 14.532,
+        "crossed_ci": [
+          -6.7472,
+          1.2761
+        ],
+        "seed_means": [
+          -7.915,
+          -2.641,
+          1.465,
+          -4.353,
+          -0.148
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "S_strict_minus_U_strict_B8_p0.0": {
+        "mean": -8.2909,
+        "mission_ci": [
+          -10.4815,
+          -6.1749
+        ],
+        "n_missions": 50,
+        "neg_missions": 44,
+        "eq_missions": 0,
+        "pos_missions": 6,
+        "mission_min": -29.209,
+        "mission_med": -7.691,
+        "mission_max": 8.227,
+        "crossed_ci": [
+          -15.6353,
+          -1.5118
+        ],
+        "seed_means": [
+          -19.58,
+          -2.207,
+          -3.626,
+          -14.566,
+          -1.475
+        ],
+        "neg_seeds": 5,
+        "pos_seeds": 0
+      },
+      "S_soft_minus_U_soft_B8_p0.0": {
+        "mean": -11.2526,
+        "mission_ci": [
+          -13.5211,
+          -9.0846
+        ],
+        "n_missions": 50,
+        "neg_missions": 48,
+        "eq_missions": 0,
+        "pos_missions": 2,
+        "mission_min": -36.297,
+        "mission_med": -10.574,
+        "mission_max": 4.539,
+        "crossed_ci": [
+          -22.2275,
+          -1.3236
+        ],
+        "seed_means": [
+          -29.161,
+          1.046,
+          -3.366,
+          -20.395,
+          -4.387
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "S_strict_minus_S_soft_B0_p0.0": {
+        "mean": -1.0531,
+        "mission_ci": [
+          -2.509,
+          0.3842
+        ],
+        "n_missions": 50,
+        "neg_missions": 28,
+        "eq_missions": 0,
+        "pos_missions": 22,
+        "mission_min": -13.295,
+        "mission_med": -0.685,
+        "mission_max": 11.225,
+        "crossed_ci": [
+          -5.2811,
+          2.3718
+        ],
+        "seed_means": [
+          0.94,
+          -7.965,
+          0.94,
+          2.291,
+          -1.472
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "U_strict_minus_U_soft_B0_p0.0": {
+        "mean": -2.0077,
+        "mission_ci": [
+          -3.856,
+          -0.2381
+        ],
+        "n_missions": 50,
+        "neg_missions": 29,
+        "eq_missions": 0,
+        "pos_missions": 21,
+        "mission_min": -17.032,
+        "mission_med": -1.525,
+        "mission_max": 9.407,
+        "crossed_ci": [
+          -6.3118,
+          2.3349
+        ],
+        "seed_means": [
+          -7.972,
+          0.912,
+          2.342,
+          -5.238,
+          -0.082
+        ],
+        "neg_seeds": 3,
+        "pos_seeds": 2
+      },
+      "S_strict_minus_S_soft_B8_p0.45": {
+        "mean": 5.6245,
+        "mission_ci": [
+          0.4161,
+          10.9684
+        ],
+        "n_missions": 50,
+        "neg_missions": 20,
+        "eq_missions": 0,
+        "pos_missions": 30,
+        "mission_min": -50.347,
+        "mission_med": 4.16,
+        "mission_max": 52.443,
+        "crossed_ci": [
+          -1.1276,
+          12.4945
+        ],
+        "seed_means": [
+          4.7,
+          3.788,
+          10.186,
+          4.819,
+          4.629
+        ],
+        "neg_seeds": 0,
+        "pos_seeds": 5
+      },
+      "U_strict_minus_U_soft_B8_p0.45": {
+        "mean": -7.0161,
+        "mission_ci": [
+          -11.1407,
+          -3.265
+        ],
+        "n_missions": 50,
+        "neg_missions": 30,
+        "eq_missions": 0,
+        "pos_missions": 20,
+        "mission_min": -56.55,
+        "mission_med": -5.141,
+        "mission_max": 12.744,
+        "crossed_ci": [
+          -13.7014,
+          -1.223
+        ],
+        "seed_means": [
+          -11.184,
+          -9.213,
+          -1.18,
+          -10.265,
+          -3.239
+        ],
+        "neg_seeds": 5,
+        "pos_seeds": 0
+      },
+      "S_strict_minus_U_strict_B8_p0.45": {
+        "mean": -2.9417,
+        "mission_ci": [
+          -7.7591,
+          2.2054
+        ],
+        "n_missions": 50,
+        "neg_missions": 29,
+        "eq_missions": 0,
+        "pos_missions": 21,
+        "mission_min": -34.277,
+        "mission_med": -6.041,
+        "mission_max": 51.176,
+        "crossed_ci": [
+          -19.7485,
+          14.0647
+        ],
+        "seed_means": [
+          -28.113,
+          24.01,
+          2.396,
+          -16.662,
+          3.661
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "S_soft_minus_U_soft_B8_p0.45": {
+        "mean": -15.5823,
+        "mission_ci": [
+          -20.65,
+          -10.6819
+        ],
+        "n_missions": 50,
+        "neg_missions": 39,
+        "eq_missions": 0,
+        "pos_missions": 11,
+        "mission_min": -55.93,
+        "mission_med": -14.069,
+        "mission_max": 19.293,
+        "crossed_ci": [
+          -34.3522,
+          2.2029
+        ],
+        "seed_means": [
+          -43.998,
+          11.009,
+          -8.97,
+          -31.746,
+          -4.207
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "S_strict_minus_S_soft_B0_p0.45": {
+        "mean": 5.9018,
+        "mission_ci": [
+          2.1361,
+          9.7563
+        ],
+        "n_missions": 50,
+        "neg_missions": 18,
+        "eq_missions": 0,
+        "pos_missions": 32,
+        "mission_min": -21.794,
+        "mission_med": 6.056,
+        "mission_max": 37.924,
+        "crossed_ci": [
+          -0.6896,
+          13.155
+        ],
+        "seed_means": [
+          2.945,
+          3.82,
+          -0.505,
+          10.823,
+          12.426
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "U_strict_minus_U_soft_B0_p0.45": {
+        "mean": 0.3861,
+        "mission_ci": [
+          -4.3245,
+          5.1103
+        ],
+        "n_missions": 50,
+        "neg_missions": 23,
+        "eq_missions": 0,
+        "pos_missions": 27,
+        "mission_min": -41.896,
+        "mission_med": 0.72,
+        "mission_max": 42.637,
+        "crossed_ci": [
+          -11.6243,
+          11.8173
+        ],
+        "seed_means": [
+          -18.17,
+          1.022,
+          8.171,
+          -4.599,
+          15.506
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "S_strict_minus_S_soft_B8_p0.65": {
+        "mean": 3.8006,
+        "mission_ci": [
+          -0.465,
+          7.7935
+        ],
+        "n_missions": 30,
+        "neg_missions": 10,
+        "eq_missions": 0,
+        "pos_missions": 20,
+        "mission_min": -26.344,
+        "mission_med": 5.183,
+        "mission_max": 20.78,
+        "crossed_ci": [
+          -4.1231,
+          11.964
+        ],
+        "seed_means": [
+          13.783,
+          -0.443,
+          -1.062,
+          3.647,
+          3.079
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "U_strict_minus_U_soft_B8_p0.65": {
+        "mean": 2.0469,
+        "mission_ci": [
+          -2.6308,
+          6.4562
+        ],
+        "n_missions": 30,
+        "neg_missions": 13,
+        "eq_missions": 0,
+        "pos_missions": 17,
+        "mission_min": -39.439,
+        "mission_med": 2.189,
+        "mission_max": 31.039,
+        "crossed_ci": [
+          -5.6106,
+          10.2478
+        ],
+        "seed_means": [
+          5.074,
+          2.563,
+          1.239,
+          -6.398,
+          7.758
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "S_strict_minus_U_strict_B8_p0.65": {
+        "mean": -8.4374,
+        "mission_ci": [
+          -13.9343,
+          -2.9921
+        ],
+        "n_missions": 30,
+        "neg_missions": 20,
+        "eq_missions": 1,
+        "pos_missions": 9,
+        "mission_min": -36.353,
+        "mission_med": -7.227,
+        "mission_max": 20.213,
+        "crossed_ci": [
+          -21.3065,
+          4.3716
+        ],
+        "seed_means": [
+          -28.283,
+          8.553,
+          -6.006,
+          -4.276,
+          -12.175
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "S_soft_minus_U_soft_B8_p0.65": {
+        "mean": -10.1911,
+        "mission_ci": [
+          -16.7502,
+          -3.7699
+        ],
+        "n_missions": 30,
+        "neg_missions": 23,
+        "eq_missions": 0,
+        "pos_missions": 7,
+        "mission_min": -59.553,
+        "mission_med": -11.456,
+        "mission_max": 28.376,
+        "crossed_ci": [
+          -27.0373,
+          5.5965
+        ],
+        "seed_means": [
+          -36.992,
+          11.559,
+          -3.705,
+          -14.32,
+          -7.496
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "Horizon_S_strict_minus_S_soft_wt": {
+        "mean": 0.412,
+        "mission_ci": [
+          0.108,
+          0.72
+        ],
+        "n_missions": 50,
+        "neg_missions": 16,
+        "eq_missions": 3,
+        "pos_missions": 31,
+        "mission_min": -2.6,
+        "mission_med": 0.4,
+        "mission_max": 3.4,
+        "crossed_ci": [
+          -0.016,
+          0.872
+        ],
+        "seed_means": [
+          0.86,
+          0.18,
+          0.36,
+          0.24,
+          0.42
+        ],
+        "neg_seeds": 0,
+        "pos_seeds": 5
+      },
+      "Horizon_U_strict_minus_U_soft_wt": {
+        "mean": 0.384,
+        "mission_ci": [
+          0.144,
+          0.62
+        ],
+        "n_missions": 50,
+        "neg_missions": 12,
+        "eq_missions": 6,
+        "pos_missions": 32,
+        "mission_min": -1.8,
+        "mission_med": 0.4,
+        "mission_max": 2.4,
+        "crossed_ci": [
+          0.024,
+          0.7561
+        ],
+        "seed_means": [
+          0.3,
+          0.28,
+          0.26,
+          0.74,
+          0.34
+        ],
+        "neg_seeds": 0,
+        "pos_seeds": 5
+      },
+      "Horizon_Hstar_strict_minus_Hstar_soft_wt": {
+        "mean": 0.104,
+        "mission_ci": [
+          -0.084,
+          0.292
+        ],
+        "n_missions": 50,
+        "neg_missions": 16,
+        "eq_missions": 10,
+        "pos_missions": 24,
+        "mission_min": -1.6,
+        "mission_med": 0.0,
+        "mission_max": 1.6,
+        "crossed_ci": [
+          -0.248,
+          0.508
+        ],
+        "seed_means": [
+          -0.14,
+          0.04,
+          -0.16,
+          0.62,
+          0.16
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "Horizon_S_strict_minus_S_soft_awt": {
+        "mean": -2.3642,
+        "mission_ci": [
+          -3.3264,
+          -1.4655
+        ],
+        "n_missions": 50,
+        "neg_missions": 38,
+        "eq_missions": 0,
+        "pos_missions": 12,
+        "mission_min": -14.187,
+        "mission_med": -2.51,
+        "mission_max": 3.123,
+        "crossed_ci": [
+          -3.8291,
+          -1.0628
+        ],
+        "seed_means": [
+          -3.03,
+          -1.199,
+          -1.745,
+          -2.719,
+          -3.127
+        ],
+        "neg_seeds": 5,
+        "pos_seeds": 0
+      },
+      "Horizon_U_strict_minus_U_soft_awt": {
+        "mean": -1.8488,
+        "mission_ci": [
+          -2.6092,
+          -1.1004
+        ],
+        "n_missions": 50,
+        "neg_missions": 38,
+        "eq_missions": 0,
+        "pos_missions": 12,
+        "mission_min": -8.607,
+        "mission_med": -1.77,
+        "mission_max": 4.182,
+        "crossed_ci": [
+          -3.4289,
+          -0.4156
+        ],
+        "seed_means": [
+          -1.09,
+          -2.056,
+          -0.905,
+          -4.074,
+          -1.119
+        ],
+        "neg_seeds": 5,
+        "pos_seeds": 0
+      },
+      "Horizon_Hstar_strict_minus_Hstar_soft_awt": {
+        "mean": -0.3389,
+        "mission_ci": [
+          -0.8527,
+          0.2061
+        ],
+        "n_missions": 50,
+        "neg_missions": 33,
+        "eq_missions": 0,
+        "pos_missions": 17,
+        "mission_min": -4.724,
+        "mission_med": -0.535,
+        "mission_max": 6.456,
+        "crossed_ci": [
+          -1.8134,
+          0.9216
+        ],
+        "seed_means": [
+          0.259,
+          0.721,
+          0.685,
+          -2.746,
+          -0.612
+        ],
+        "neg_seeds": 2,
+        "pos_seeds": 3
+      },
+      "Horizon_S_strict_minus_S_soft_idle": {
+        "mean": 0.2689,
+        "mission_ci": [
+          -0.1568,
+          0.708
+        ],
+        "n_missions": 50,
+        "neg_missions": 21,
+        "eq_missions": 0,
+        "pos_missions": 29,
+        "mission_min": -2.853,
+        "mission_med": 0.327,
+        "mission_max": 4.301,
+        "crossed_ci": [
+          -0.3433,
+          0.9879
+        ],
+        "seed_means": [
+          0.836,
+          -0.191,
+          0.104,
+          0.036,
+          0.559
+        ],
+        "neg_seeds": 1,
+        "pos_seeds": 4
+      },
+      "Horizon_U_strict_minus_U_soft_idle": {
+        "mean": -0.2369,
+        "mission_ci": [
+          -0.7214,
+          0.2329
+        ],
+        "n_missions": 50,
+        "neg_missions": 23,
+        "eq_missions": 0,
+        "pos_missions": 27,
+        "mission_min": -4.36,
+        "mission_med": 0.154,
+        "mission_max": 3.579,
+        "crossed_ci": [
+          -0.916,
+          0.4752
+        ],
+        "seed_means": [
+          -0.253,
+          -0.537,
+          -0.577,
+          0.469,
+          -0.287
+        ],
+        "neg_seeds": 4,
+        "pos_seeds": 1
+      },
+      "Horizon_Hstar_strict_minus_Hstar_soft_idle": {
+        "mean": -0.6309,
+        "mission_ci": [
+          -0.984,
+          -0.2677
+        ],
+        "n_missions": 50,
+        "neg_missions": 36,
+        "eq_missions": 0,
+        "pos_missions": 14,
+        "mission_min": -3.458,
+        "mission_med": -0.51,
+        "mission_max": 2.517,
+        "crossed_ci": [
+          -1.2145,
+          -0.0761
+        ],
+        "seed_means": [
+          -0.924,
+          -0.314,
+          -0.715,
+          -1.03,
+          -0.171
+        ],
+        "neg_seeds": 5,
+        "pos_seeds": 0
+      }
+    }
+  },
+  "b2": {
+    "parity": {
+      "rows": 22,
+      "max_abs_wt": 0.0,
+      "max_abs_awt": 0.0
+    },
+    "scale_ready_ablation": {
+      "N50_tgsr_mixed": {
+        "wt_ready_first": 85.353,
+        "wt_no_ready": 88.593,
+        "wt_diff_ready_minus_noready": {
+          "mean": -3.24,
+          "mission_ci": [
+            -4.3133,
+            -2.1333
+          ],
+          "n_missions": 30,
+          "neg_missions": 24,
+          "eq_missions": 1,
+          "pos_missions": 5,
+          "mission_min": -8.0,
+          "mission_med": -4.3,
+          "mission_max": 3.2,
+          "crossed_ci": [
+            -5.34,
+            -1.0533
+          ],
+          "seed_means": [
+            -4.833,
+            -1.333,
+            -0.533,
+            -4.067,
+            -5.433
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "awt_ready_first": 28.113,
+        "awt_no_ready": 29.121,
+        "awt_diff_ready_minus_noready": {
+          "mean": -1.007,
+          "mission_ci": [
+            -1.4845,
+            -0.5023
+          ],
+          "n_missions": 30,
+          "neg_missions": 23,
+          "eq_missions": 0,
+          "pos_missions": 7,
+          "mission_min": -3.09,
+          "mission_med": -1.145,
+          "mission_max": 2.151,
+          "crossed_ci": [
+            -1.7989,
+            -0.195
+          ],
+          "seed_means": [
+            -0.373,
+            -1.027,
+            -0.562,
+            -1.224,
+            -1.848
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "total_cropped_turns": 139153,
+        "mixed_ready_cropped_turns": 100663,
+        "shortlist_diff_turns": 30535
+      },
+      "N50_tgsr_mixed_strict": {
+        "wt_ready_first": 81.207,
+        "wt_no_ready": 81.94,
+        "wt_diff_ready_minus_noready": {
+          "mean": -0.7333,
+          "mission_ci": [
+            -1.3933,
+            -0.0867
+          ],
+          "n_missions": 30,
+          "neg_missions": 20,
+          "eq_missions": 0,
+          "pos_missions": 10,
+          "mission_min": -4.4,
+          "mission_med": -0.4,
+          "mission_max": 3.2,
+          "crossed_ci": [
+            -1.84,
+            0.4267
+          ],
+          "seed_means": [
+            -0.733,
+            -1.8,
+            -0.567,
+            -0.867,
+            0.3
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "awt_ready_first": 28.995,
+        "awt_no_ready": 29.959,
+        "awt_diff_ready_minus_noready": {
+          "mean": -0.9635,
+          "mission_ci": [
+            -1.4117,
+            -0.5182
+          ],
+          "n_missions": 30,
+          "neg_missions": 22,
+          "eq_missions": 0,
+          "pos_missions": 8,
+          "mission_min": -3.567,
+          "mission_med": -0.956,
+          "mission_max": 1.248,
+          "crossed_ci": [
+            -1.7171,
+            -0.2776
+          ],
+          "seed_means": [
+            -0.401,
+            -0.953,
+            -0.91,
+            -1.591,
+            -0.962
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "total_cropped_turns": 183351,
+        "mixed_ready_cropped_turns": 129773,
+        "shortlist_diff_turns": 21779
+      },
+      "N100_tgsr_mixed": {
+        "wt_ready_first": 182.92,
+        "wt_no_ready": 192.57,
+        "wt_diff_ready_minus_noready": {
+          "mean": -9.65,
+          "mission_ci": [
+            -11.2,
+            -7.94
+          ],
+          "n_missions": 20,
+          "neg_missions": 20,
+          "eq_missions": 0,
+          "pos_missions": 0,
+          "mission_min": -15.4,
+          "mission_med": -10.7,
+          "mission_max": -1.0,
+          "crossed_ci": [
+            -13.66,
+            -5.35
+          ],
+          "seed_means": [
+            -10.85,
+            -7.05,
+            -3.05,
+            -12.8,
+            -14.5
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "awt_ready_first": 30.123,
+        "awt_no_ready": 31.111,
+        "awt_diff_ready_minus_noready": {
+          "mean": -0.9876,
+          "mission_ci": [
+            -1.3513,
+            -0.6405
+          ],
+          "n_missions": 20,
+          "neg_missions": 17,
+          "eq_missions": 0,
+          "pos_missions": 3,
+          "mission_min": -3.065,
+          "mission_med": -0.958,
+          "mission_max": 0.468,
+          "crossed_ci": [
+            -1.7688,
+            -0.3454
+          ],
+          "seed_means": [
+            -1.417,
+            -0.819,
+            -0.486,
+            -1.695,
+            -0.52
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "total_cropped_turns": 248157,
+        "mixed_ready_cropped_turns": 170261,
+        "shortlist_diff_turns": 46691
+      },
+      "N100_tgsr_mixed_strict": {
+        "wt_ready_first": 178.26,
+        "wt_no_ready": 183.36,
+        "wt_diff_ready_minus_noready": {
+          "mean": -5.1,
+          "mission_ci": [
+            -6.14,
+            -4.0
+          ],
+          "n_missions": 20,
+          "neg_missions": 19,
+          "eq_missions": 1,
+          "pos_missions": 0,
+          "mission_min": -9.0,
+          "mission_med": -6.1,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -7.49,
+            -2.77
+          ],
+          "seed_means": [
+            -6.85,
+            -8.15,
+            -4.65,
+            -2.6,
+            -3.25
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "awt_ready_first": 31.966,
+        "awt_no_ready": 32.329,
+        "awt_diff_ready_minus_noready": {
+          "mean": -0.3633,
+          "mission_ci": [
+            -0.8963,
+            0.1399
+          ],
+          "n_missions": 20,
+          "neg_missions": 12,
+          "eq_missions": 0,
+          "pos_missions": 8,
+          "mission_min": -2.811,
+          "mission_med": -0.091,
+          "mission_max": 1.521,
+          "crossed_ci": [
+            -1.123,
+            0.3204
+          ],
+          "seed_means": [
+            -0.382,
+            -0.531,
+            -0.628,
+            0.144,
+            -0.42
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "total_cropped_turns": 338702,
+        "mixed_ready_cropped_turns": 228721,
+        "shortlist_diff_turns": 38899
+      },
+      "N150_tgsr_mixed": {
+        "wt_ready_first": 295.87,
+        "wt_no_ready": 303.97,
+        "wt_diff_ready_minus_noready": {
+          "mean": -8.1,
+          "mission_ci": [
+            -12.13,
+            -4.15
+          ],
+          "n_missions": 20,
+          "neg_missions": 16,
+          "eq_missions": 0,
+          "pos_missions": 4,
+          "mission_min": -24.2,
+          "mission_med": -7.1,
+          "mission_max": 10.0,
+          "crossed_ci": [
+            -13.19,
+            -2.8398
+          ],
+          "seed_means": [
+            -7.65,
+            -12.25,
+            -8.6,
+            -3.55,
+            -8.45
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "awt_ready_first": 31.962,
+        "awt_no_ready": 33.312,
+        "awt_diff_ready_minus_noready": {
+          "mean": -1.3505,
+          "mission_ci": [
+            -1.927,
+            -0.841
+          ],
+          "n_missions": 20,
+          "neg_missions": 17,
+          "eq_missions": 0,
+          "pos_missions": 3,
+          "mission_min": -5.214,
+          "mission_med": -1.272,
+          "mission_max": 0.708,
+          "crossed_ci": [
+            -2.5985,
+            -0.289
+          ],
+          "seed_means": [
+            -1.266,
+            0.075,
+            -0.421,
+            -2.516,
+            -2.625
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "total_cropped_turns": 422572,
+        "mixed_ready_cropped_turns": 267750,
+        "shortlist_diff_turns": 67748
+      },
+      "N150_tgsr_mixed_strict": {
+        "wt_ready_first": 291.18,
+        "wt_no_ready": 295.09,
+        "wt_diff_ready_minus_noready": {
+          "mean": -3.91,
+          "mission_ci": [
+            -6.28,
+            -1.55
+          ],
+          "n_missions": 20,
+          "neg_missions": 14,
+          "eq_missions": 0,
+          "pos_missions": 6,
+          "mission_min": -12.8,
+          "mission_med": -3.2,
+          "mission_max": 5.4,
+          "crossed_ci": [
+            -10.45,
+            1.14
+          ],
+          "seed_means": [
+            -3.0,
+            -15.2,
+            -1.5,
+            0.3,
+            -0.15
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "awt_ready_first": 35.315,
+        "awt_no_ready": 36.332,
+        "awt_diff_ready_minus_noready": {
+          "mean": -1.0174,
+          "mission_ci": [
+            -1.6876,
+            -0.3192
+          ],
+          "n_missions": 20,
+          "neg_missions": 15,
+          "eq_missions": 0,
+          "pos_missions": 5,
+          "mission_min": -3.689,
+          "mission_med": -1.29,
+          "mission_max": 2.679,
+          "crossed_ci": [
+            -2.0992,
+            -0.163
+          ],
+          "seed_means": [
+            -1.875,
+            -0.568,
+            -1.399,
+            -0.666,
+            -0.579
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "total_cropped_turns": 542542,
+        "mixed_ready_cropped_turns": 328076,
+        "shortlist_diff_turns": 55000
+      }
+    }
+  },
+  "b3": {
+    "pybullet_vs_v5_linux": {
+      "tgsr_mixed_strict_horizon": {
+        "severe_mean": 22.09,
+        "passive_b0_mean": 20.43,
+        "passive_b8_mean": 21.395,
+        "severe_ret_pct": 100.0,
+        "passive_b0_ret_pct": 100.0,
+        "passive_b8_ret_pct": 100.0,
+        "severe_contacts": 0.25,
+        "passive_b0_contacts": 1.23,
+        "passive_b8_contacts": 1.095,
+        "severe_minus_passive_b0": {
+          "mean": 1.66,
+          "mission_ci": [
+            0.87,
+            2.455
+          ],
+          "n_missions": 40,
+          "neg_missions": 10,
+          "eq_missions": 1,
+          "pos_missions": 29,
+          "mission_min": -5.6,
+          "mission_med": 1.4,
+          "mission_max": 6.6,
+          "crossed_ci": [
+            0.31,
+            2.945
+          ],
+          "seed_means": [
+            2.125,
+            0.825,
+            2.675,
+            1.85,
+            0.825
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "severe_minus_passive_b8": {
+          "mean": 0.695,
+          "mission_ci": [
+            0.245,
+            1.2
+          ],
+          "n_missions": 40,
+          "neg_missions": 4,
+          "eq_missions": 16,
+          "pos_missions": 20,
+          "mission_min": -3.4,
+          "mission_med": 0.1,
+          "mission_max": 7.0,
+          "crossed_ci": [
+            -0.04,
+            1.555
+          ],
+          "seed_means": [
+            -0.15,
+            1.225,
+            0.725,
+            0.9,
+            0.775
+          ],
+          "neg_seeds": 1,
+          "pos_seeds": 4
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": 0.965,
+          "mission_ci": [
+            0.16,
+            1.765
+          ],
+          "n_missions": 40,
+          "neg_missions": 14,
+          "eq_missions": 1,
+          "pos_missions": 25,
+          "mission_min": -6.0,
+          "mission_med": 0.8,
+          "mission_max": 6.4,
+          "crossed_ci": [
+            -0.4851,
+            2.41
+          ],
+          "seed_means": [
+            2.275,
+            -0.4,
+            1.95,
+            0.95,
+            0.05
+          ],
+          "neg_seeds": 1,
+          "pos_seeds": 4
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.845,
+          "mission_ci": [
+            -1.325,
+            -0.45
+          ],
+          "n_missions": 40,
+          "neg_missions": 21,
+          "eq_missions": 19,
+          "pos_missions": 0,
+          "mission_min": -7.0,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.355,
+            -0.42
+          ],
+          "seed_means": [
+            -1.025,
+            -0.775,
+            -0.825,
+            -0.75,
+            -0.85
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 109,
+        "unequal_zero_send_old_b0": 95,
+        "unequal_zero_send_new_b8": 2,
+        "old_zero_send_contrib": 0.595,
+        "new_zero_send_contrib": 0.015,
+        "new_sent_contrib": 0.68
+      },
+      "tgsr_mixed_strict_makespan": {
+        "severe_mean": 262.0371,
+        "passive_b0_mean": 274.3936,
+        "passive_b8_mean": 262.0467,
+        "severe_ret_pct": 54.0,
+        "passive_b0_ret_pct": 48.0,
+        "passive_b8_ret_pct": 54.0,
+        "severe_contacts": 0.325,
+        "passive_b0_contacts": 1.16,
+        "passive_b8_contacts": 1.17,
+        "severe_minus_passive_b0": {
+          "mean": -12.3565,
+          "mission_ci": [
+            -29.1432,
+            4.3474
+          ],
+          "n_missions": 40,
+          "neg_missions": 22,
+          "eq_missions": 0,
+          "pos_missions": 18,
+          "mission_min": -110.27,
+          "mission_med": -2.275,
+          "mission_max": 79.78,
+          "crossed_ci": [
+            -37.1162,
+            12.333
+          ],
+          "seed_means": [
+            -3.513,
+            -7.308,
+            -6.618,
+            -34.083,
+            -10.26
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "severe_minus_passive_b8": {
+          "mean": -0.0096,
+          "mission_ci": [
+            -15.8934,
+            15.6794
+          ],
+          "n_missions": 40,
+          "neg_missions": 15,
+          "eq_missions": 11,
+          "pos_missions": 14,
+          "mission_min": -113.453,
+          "mission_med": 0.0,
+          "mission_max": 106.467,
+          "crossed_ci": [
+            -19.8276,
+            19.2744
+          ],
+          "seed_means": [
+            -1.099,
+            13.082,
+            1.006,
+            -8.441,
+            -4.595
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -12.3469,
+          "mission_ci": [
+            -27.5442,
+            2.8424
+          ],
+          "n_missions": 40,
+          "neg_missions": 25,
+          "eq_missions": 0,
+          "pos_missions": 15,
+          "mission_min": -110.27,
+          "mission_med": -11.902,
+          "mission_max": 80.08,
+          "crossed_ci": [
+            -35.2864,
+            11.1679
+          ],
+          "seed_means": [
+            -2.414,
+            -20.39,
+            -7.624,
+            -25.642,
+            -5.664
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.845,
+          "mission_ci": [
+            -1.27,
+            -0.485
+          ],
+          "n_missions": 40,
+          "neg_missions": 23,
+          "eq_missions": 17,
+          "pos_missions": 0,
+          "mission_min": -6.0,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.38,
+            -0.41
+          ],
+          "seed_means": [
+            -1.25,
+            -0.875,
+            -0.425,
+            -0.9,
+            -0.775
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 108,
+        "unequal_zero_send_old_b0": 73,
+        "unequal_zero_send_new_b8": 6,
+        "old_zero_send_contrib": -8.975,
+        "new_zero_send_contrib": -1.0028,
+        "new_sent_contrib": 0.9932
+      },
+      "tgsr_mixed_horizon": {
+        "severe_mean": 22.565,
+        "passive_b0_mean": 21.865,
+        "passive_b8_mean": 21.7,
+        "severe_ret_pct": 100.0,
+        "passive_b0_ret_pct": 100.0,
+        "passive_b8_ret_pct": 100.0,
+        "severe_contacts": 0.305,
+        "passive_b0_contacts": 1.165,
+        "passive_b8_contacts": 1.085,
+        "severe_minus_passive_b0": {
+          "mean": 0.7,
+          "mission_ci": [
+            -0.415,
+            1.845
+          ],
+          "n_missions": 40,
+          "neg_missions": 17,
+          "eq_missions": 0,
+          "pos_missions": 23,
+          "mission_min": -8.0,
+          "mission_med": 0.5,
+          "mission_max": 10.8,
+          "crossed_ci": [
+            -0.66,
+            2.115
+          ],
+          "seed_means": [
+            0.225,
+            0.975,
+            0.075,
+            0.675,
+            1.55
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "severe_minus_passive_b8": {
+          "mean": 0.865,
+          "mission_ci": [
+            0.35,
+            1.445
+          ],
+          "n_missions": 40,
+          "neg_missions": 9,
+          "eq_missions": 13,
+          "pos_missions": 18,
+          "mission_min": -1.4,
+          "mission_med": 0.0,
+          "mission_max": 5.8,
+          "crossed_ci": [
+            0.165,
+            1.735
+          ],
+          "seed_means": [
+            0.825,
+            0.975,
+            0.45,
+            0.325,
+            1.75
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -0.165,
+          "mission_ci": [
+            -1.205,
+            0.88
+          ],
+          "n_missions": 40,
+          "neg_missions": 19,
+          "eq_missions": 1,
+          "pos_missions": 20,
+          "mission_min": -8.0,
+          "mission_med": 0.1,
+          "mission_max": 10.2,
+          "crossed_ci": [
+            -1.43,
+            1.1
+          ],
+          "seed_means": [
+            -0.6,
+            0.0,
+            -0.375,
+            0.35,
+            -0.2
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 1
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.78,
+          "mission_ci": [
+            -1.14,
+            -0.465
+          ],
+          "n_missions": 40,
+          "neg_missions": 23,
+          "eq_missions": 17,
+          "pos_missions": 0,
+          "mission_min": -4.4,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.255,
+            -0.41
+          ],
+          "seed_means": [
+            -1.15,
+            -1.0,
+            -0.6,
+            -0.65,
+            -0.5
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 106,
+        "unequal_zero_send_old_b0": 92,
+        "unequal_zero_send_new_b8": 2,
+        "old_zero_send_contrib": -0.535,
+        "new_zero_send_contrib": 0.02,
+        "new_sent_contrib": 0.845
+      },
+      "tgsr_mixed_makespan": {
+        "severe_mean": 261.071,
+        "passive_b0_mean": 280.9028,
+        "passive_b8_mean": 271.587,
+        "severe_ret_pct": 54.0,
+        "passive_b0_ret_pct": 44.0,
+        "passive_b8_ret_pct": 48.5,
+        "severe_contacts": 0.255,
+        "passive_b0_contacts": 1.175,
+        "passive_b8_contacts": 1.095,
+        "severe_minus_passive_b0": {
+          "mean": -19.8318,
+          "mission_ci": [
+            -35.5047,
+            -4.5711
+          ],
+          "n_missions": 40,
+          "neg_missions": 27,
+          "eq_missions": 0,
+          "pos_missions": 13,
+          "mission_min": -158.99,
+          "mission_med": -13.183,
+          "mission_max": 84.63,
+          "crossed_ci": [
+            -44.2113,
+            6.1526
+          ],
+          "seed_means": [
+            -31.28,
+            -30.217,
+            6.197,
+            -31.822,
+            -12.037
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "severe_minus_passive_b8": {
+          "mean": -10.516,
+          "mission_ci": [
+            -22.2383,
+            0.6445
+          ],
+          "n_missions": 40,
+          "neg_missions": 17,
+          "eq_missions": 12,
+          "pos_missions": 11,
+          "mission_min": -121.453,
+          "mission_med": 0.0,
+          "mission_max": 67.707,
+          "crossed_ci": [
+            -30.2727,
+            8.8796
+          ],
+          "seed_means": [
+            -16.04,
+            -26.987,
+            15.584,
+            -14.965,
+            -10.173
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -9.3158,
+          "mission_ci": [
+            -27.1005,
+            8.1395
+          ],
+          "n_missions": 40,
+          "neg_missions": 23,
+          "eq_missions": 0,
+          "pos_missions": 17,
+          "mission_min": -158.99,
+          "mission_med": -3.26,
+          "mission_max": 89.57,
+          "crossed_ci": [
+            -32.8858,
+            14.1779
+          ],
+          "seed_means": [
+            -15.24,
+            -3.23,
+            -9.387,
+            -16.857,
+            -1.864
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.84,
+          "mission_ci": [
+            -1.225,
+            -0.495
+          ],
+          "n_missions": 40,
+          "neg_missions": 21,
+          "eq_missions": 19,
+          "pos_missions": 0,
+          "mission_min": -4.0,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.275,
+            -0.47
+          ],
+          "seed_means": [
+            -1.025,
+            -0.95,
+            -0.775,
+            -0.65,
+            -0.8
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 108,
+        "unequal_zero_send_old_b0": 69,
+        "unequal_zero_send_new_b8": 5,
+        "old_zero_send_contrib": -10.8813,
+        "new_zero_send_contrib": -1.5595,
+        "new_sent_contrib": -8.9565
+      },
+      "pcfa_horizon": {
+        "severe_mean": 23.9,
+        "passive_b0_mean": 23.625,
+        "passive_b8_mean": 23.2,
+        "severe_ret_pct": 100.0,
+        "passive_b0_ret_pct": 100.0,
+        "passive_b8_ret_pct": 100.0,
+        "severe_contacts": 0.475,
+        "passive_b0_contacts": 1.425,
+        "passive_b8_contacts": 1.5,
+        "severe_minus_passive_b0": {
+          "mean": 0.275,
+          "mission_ci": [
+            -1.225,
+            1.875
+          ],
+          "n_missions": 40,
+          "neg_missions": 12,
+          "eq_missions": 11,
+          "pos_missions": 17,
+          "mission_min": -9.0,
+          "mission_med": 0.0,
+          "mission_max": 18.0
+        },
+        "severe_minus_passive_b8": {
+          "mean": 0.7,
+          "mission_ci": [
+            -0.425,
+            2.05
+          ],
+          "n_missions": 40,
+          "neg_missions": 6,
+          "eq_missions": 26,
+          "pos_missions": 8,
+          "mission_min": -6.0,
+          "mission_med": 0.0,
+          "mission_max": 18.0
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -0.425,
+          "mission_ci": [
+            -1.425,
+            0.525
+          ],
+          "n_missions": 40,
+          "neg_missions": 14,
+          "eq_missions": 12,
+          "pos_missions": 14,
+          "mission_min": -10.0,
+          "mission_med": 0.0,
+          "mission_max": 5.0
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -1.025,
+          "mission_ci": [
+            -1.625,
+            -0.525
+          ],
+          "n_missions": 40,
+          "neg_missions": 14,
+          "eq_missions": 26,
+          "pos_missions": 0,
+          "mission_min": -8.0,
+          "mission_med": 0.0,
+          "mission_max": 0.0
+        },
+        "zero_send_pairs": 21,
+        "unequal_zero_send_old_b0": 14,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": 0.1,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": 0.7
+      },
+      "pcfa_makespan": {
+        "severe_mean": 264.9192,
+        "passive_b0_mean": 268.5621,
+        "passive_b8_mean": 285.9454,
+        "severe_ret_pct": 50.0,
+        "passive_b0_ret_pct": 50.0,
+        "passive_b8_ret_pct": 40.0,
+        "severe_contacts": 0.475,
+        "passive_b0_contacts": 1.5,
+        "passive_b8_contacts": 1.5,
+        "severe_minus_passive_b0": {
+          "mean": -3.6429,
+          "mission_ci": [
+            -47.5794,
+            39.5798
+          ],
+          "n_missions": 40,
+          "neg_missions": 16,
+          "eq_missions": 10,
+          "pos_missions": 14,
+          "mission_min": -224.3,
+          "mission_med": 0.0,
+          "mission_max": 214.35
+        },
+        "severe_minus_passive_b8": {
+          "mean": -21.0262,
+          "mission_ci": [
+            -49.5597,
+            6.0534
+          ],
+          "n_missions": 40,
+          "neg_missions": 10,
+          "eq_missions": 24,
+          "pos_missions": 6,
+          "mission_min": -224.3,
+          "mission_med": 0.0,
+          "mission_max": 174.017
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": 17.3833,
+          "mission_ci": [
+            -22.0201,
+            56.0884
+          ],
+          "n_missions": 40,
+          "neg_missions": 12,
+          "eq_missions": 13,
+          "pos_missions": 15,
+          "mission_min": -221.783,
+          "mission_med": 0.0,
+          "mission_max": 214.35
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -1.025,
+          "mission_ci": [
+            -1.625,
+            -0.525
+          ],
+          "n_missions": 40,
+          "neg_missions": 14,
+          "eq_missions": 26,
+          "pos_missions": 0,
+          "mission_min": -8.0,
+          "mission_med": 0.0,
+          "mission_max": 0.0
+        },
+        "zero_send_pairs": 21,
+        "unequal_zero_send_old_b0": 14,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": 30.6975,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": -21.0263
+      }
+    },
+    "pybullet_samehost": {
+      "tgsr_mixed_strict_horizon": {
+        "severe_mean": 22.07,
+        "passive_b0_mean": 20.43,
+        "passive_b8_mean": 21.395,
+        "severe_ret_pct": 100.0,
+        "passive_b0_ret_pct": 100.0,
+        "passive_b8_ret_pct": 100.0,
+        "severe_contacts": 0.25,
+        "passive_b0_contacts": 1.21,
+        "passive_b8_contacts": 1.095,
+        "severe_minus_passive_b0": {
+          "mean": 1.64,
+          "mission_ci": [
+            0.85,
+            2.43
+          ],
+          "n_missions": 40,
+          "neg_missions": 11,
+          "eq_missions": 1,
+          "pos_missions": 28,
+          "mission_min": -5.6,
+          "mission_med": 1.3,
+          "mission_max": 6.6,
+          "crossed_ci": [
+            0.285,
+            2.94
+          ],
+          "seed_means": [
+            2.05,
+            0.85,
+            2.75,
+            1.775,
+            0.775
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "severe_minus_passive_b8": {
+          "mean": 0.675,
+          "mission_ci": [
+            0.225,
+            1.18
+          ],
+          "n_missions": 40,
+          "neg_missions": 4,
+          "eq_missions": 18,
+          "pos_missions": 18,
+          "mission_min": -3.4,
+          "mission_med": 0.0,
+          "mission_max": 7.0,
+          "crossed_ci": [
+            -0.06,
+            1.53
+          ],
+          "seed_means": [
+            -0.175,
+            1.175,
+            0.725,
+            0.875,
+            0.775
+          ],
+          "neg_seeds": 1,
+          "pos_seeds": 4
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": 0.965,
+          "mission_ci": [
+            0.155,
+            1.765
+          ],
+          "n_missions": 40,
+          "neg_missions": 14,
+          "eq_missions": 1,
+          "pos_missions": 25,
+          "mission_min": -6.0,
+          "mission_med": 0.8,
+          "mission_max": 6.4,
+          "crossed_ci": [
+            -0.48,
+            2.42
+          ],
+          "seed_means": [
+            2.225,
+            -0.325,
+            2.025,
+            0.9,
+            0.0
+          ],
+          "neg_seeds": 1,
+          "pos_seeds": 3
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.845,
+          "mission_ci": [
+            -1.325,
+            -0.45
+          ],
+          "n_missions": 40,
+          "neg_missions": 21,
+          "eq_missions": 19,
+          "pos_missions": 0,
+          "mission_min": -7.0,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.355,
+            -0.42
+          ],
+          "seed_means": [
+            -1.025,
+            -0.775,
+            -0.825,
+            -0.75,
+            -0.85
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 109,
+        "unequal_zero_send_old_b0": 95,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": 0.62,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": 0.675
+      },
+      "tgsr_mixed_strict_makespan": {
+        "severe_mean": 259.5406,
+        "passive_b0_mean": 274.6451,
+        "passive_b8_mean": 262.0467,
+        "severe_ret_pct": 55.0,
+        "passive_b0_ret_pct": 47.5,
+        "passive_b8_ret_pct": 54.0,
+        "severe_contacts": 0.325,
+        "passive_b0_contacts": 1.16,
+        "passive_b8_contacts": 1.17,
+        "severe_minus_passive_b0": {
+          "mean": -15.1045,
+          "mission_ci": [
+            -30.8143,
+            0.3538
+          ],
+          "n_missions": 40,
+          "neg_missions": 21,
+          "eq_missions": 1,
+          "pos_missions": 18,
+          "mission_min": -110.27,
+          "mission_med": -1.438,
+          "mission_max": 78.513,
+          "crossed_ci": [
+            -39.008,
+            8.3777
+          ],
+          "seed_means": [
+            -9.273,
+            -13.863,
+            -6.615,
+            -34.522,
+            -11.25
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "severe_minus_passive_b8": {
+          "mean": -2.5061,
+          "mission_ci": [
+            -17.2783,
+            11.6675
+          ],
+          "n_missions": 40,
+          "neg_missions": 11,
+          "eq_missions": 16,
+          "pos_missions": 13,
+          "mission_min": -113.453,
+          "mission_med": 0.0,
+          "mission_max": 71.543,
+          "crossed_ci": [
+            -21.0167,
+            15.2288
+          ],
+          "seed_means": [
+            -4.101,
+            8.815,
+            1.008,
+            -8.624,
+            -9.628
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -12.5984,
+          "mission_ci": [
+            -27.7931,
+            2.5897
+          ],
+          "n_missions": 40,
+          "neg_missions": 25,
+          "eq_missions": 0,
+          "pos_missions": 15,
+          "mission_min": -110.27,
+          "mission_med": -11.902,
+          "mission_max": 80.08,
+          "crossed_ci": [
+            -35.5338,
+            11.1854
+          ],
+          "seed_means": [
+            -5.171,
+            -22.678,
+            -7.624,
+            -25.898,
+            -1.621
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.845,
+          "mission_ci": [
+            -1.27,
+            -0.485
+          ],
+          "n_missions": 40,
+          "neg_missions": 23,
+          "eq_missions": 17,
+          "pos_missions": 0,
+          "mission_min": -6.0,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.38,
+            -0.41
+          ],
+          "seed_means": [
+            -1.25,
+            -0.875,
+            -0.425,
+            -0.9,
+            -0.775
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 108,
+        "unequal_zero_send_old_b0": 73,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": -7.7145,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": -2.5061
+      },
+      "tgsr_mixed_horizon": {
+        "severe_mean": 22.515,
+        "passive_b0_mean": 21.855,
+        "passive_b8_mean": 21.7,
+        "severe_ret_pct": 100.0,
+        "passive_b0_ret_pct": 100.0,
+        "passive_b8_ret_pct": 100.0,
+        "severe_contacts": 0.305,
+        "passive_b0_contacts": 1.165,
+        "passive_b8_contacts": 1.085,
+        "severe_minus_passive_b0": {
+          "mean": 0.66,
+          "mission_ci": [
+            -0.425,
+            1.76
+          ],
+          "n_missions": 40,
+          "neg_missions": 17,
+          "eq_missions": 0,
+          "pos_missions": 23,
+          "mission_min": -8.0,
+          "mission_med": 0.5,
+          "mission_max": 9.2,
+          "crossed_ci": [
+            -0.65,
+            2.0
+          ],
+          "seed_means": [
+            0.225,
+            0.875,
+            0.125,
+            0.7,
+            1.375
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "severe_minus_passive_b8": {
+          "mean": 0.815,
+          "mission_ci": [
+            0.295,
+            1.405
+          ],
+          "n_missions": 40,
+          "neg_missions": 8,
+          "eq_missions": 15,
+          "pos_missions": 17,
+          "mission_min": -1.4,
+          "mission_med": 0.0,
+          "mission_max": 5.8,
+          "crossed_ci": [
+            0.155,
+            1.65
+          ],
+          "seed_means": [
+            0.825,
+            0.85,
+            0.5,
+            0.35,
+            1.55
+          ],
+          "neg_seeds": 0,
+          "pos_seeds": 5
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -0.155,
+          "mission_ci": [
+            -1.19,
+            0.89
+          ],
+          "n_missions": 40,
+          "neg_missions": 19,
+          "eq_missions": 1,
+          "pos_missions": 20,
+          "mission_min": -8.0,
+          "mission_med": 0.1,
+          "mission_max": 10.2,
+          "crossed_ci": [
+            -1.415,
+            1.11
+          ],
+          "seed_means": [
+            -0.6,
+            0.025,
+            -0.375,
+            0.35,
+            -0.175
+          ],
+          "neg_seeds": 3,
+          "pos_seeds": 2
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.78,
+          "mission_ci": [
+            -1.14,
+            -0.465
+          ],
+          "n_missions": 40,
+          "neg_missions": 23,
+          "eq_missions": 17,
+          "pos_missions": 0,
+          "mission_min": -4.4,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.255,
+            -0.41
+          ],
+          "seed_means": [
+            -1.15,
+            -1.0,
+            -0.6,
+            -0.65,
+            -0.5
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 106,
+        "unequal_zero_send_old_b0": 92,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": -0.545,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": 0.815
+      },
+      "tgsr_mixed_makespan": {
+        "severe_mean": 261.6036,
+        "passive_b0_mean": 281.3921,
+        "passive_b8_mean": 271.587,
+        "severe_ret_pct": 53.5,
+        "passive_b0_ret_pct": 44.0,
+        "passive_b8_ret_pct": 48.5,
+        "severe_contacts": 0.255,
+        "passive_b0_contacts": 1.175,
+        "passive_b8_contacts": 1.095,
+        "severe_minus_passive_b0": {
+          "mean": -19.7885,
+          "mission_ci": [
+            -35.5905,
+            -4.3622
+          ],
+          "n_missions": 40,
+          "neg_missions": 24,
+          "eq_missions": 0,
+          "pos_missions": 16,
+          "mission_min": -158.99,
+          "mission_med": -9.128,
+          "mission_max": 84.63,
+          "crossed_ci": [
+            -42.8386,
+            3.8809
+          ],
+          "seed_means": [
+            -28.165,
+            -24.098,
+            -5.69,
+            -32.325,
+            -8.665
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "severe_minus_passive_b8": {
+          "mean": -9.9834,
+          "mission_ci": [
+            -22.2078,
+            1.6225
+          ],
+          "n_missions": 40,
+          "neg_missions": 15,
+          "eq_missions": 16,
+          "pos_missions": 9,
+          "mission_min": -121.453,
+          "mission_med": 0.0,
+          "mission_max": 73.75,
+          "crossed_ci": [
+            -28.5915,
+            8.1787
+          ],
+          "seed_means": [
+            -11.935,
+            -21.87,
+            10.367,
+            -19.238,
+            -7.241
+          ],
+          "neg_seeds": 4,
+          "pos_seeds": 1
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -9.8051,
+          "mission_ci": [
+            -27.3175,
+            7.4481
+          ],
+          "n_missions": 40,
+          "neg_missions": 23,
+          "eq_missions": 0,
+          "pos_missions": 17,
+          "mission_min": -158.99,
+          "mission_med": -3.26,
+          "mission_max": 89.57,
+          "crossed_ci": [
+            -33.297,
+            13.3977
+          ],
+          "seed_means": [
+            -16.23,
+            -2.228,
+            -16.057,
+            -13.087,
+            -1.424
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -0.84,
+          "mission_ci": [
+            -1.225,
+            -0.495
+          ],
+          "n_missions": 40,
+          "neg_missions": 21,
+          "eq_missions": 19,
+          "pos_missions": 0,
+          "mission_min": -4.0,
+          "mission_med": -0.2,
+          "mission_max": 0.0,
+          "crossed_ci": [
+            -1.275,
+            -0.47
+          ],
+          "seed_means": [
+            -1.025,
+            -0.95,
+            -0.775,
+            -0.65,
+            -0.8
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "zero_send_pairs": 108,
+        "unequal_zero_send_old_b0": 68,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": -8.7553,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": -9.9834
+      },
+      "pcfa_horizon": {
+        "severe_mean": 23.9,
+        "passive_b0_mean": 23.525,
+        "passive_b8_mean": 23.2,
+        "severe_ret_pct": 100.0,
+        "passive_b0_ret_pct": 100.0,
+        "passive_b8_ret_pct": 100.0,
+        "severe_contacts": 0.475,
+        "passive_b0_contacts": 1.425,
+        "passive_b8_contacts": 1.5,
+        "severe_minus_passive_b0": {
+          "mean": 0.375,
+          "mission_ci": [
+            -1.15,
+            2.0
+          ],
+          "n_missions": 40,
+          "neg_missions": 12,
+          "eq_missions": 11,
+          "pos_missions": 17,
+          "mission_min": -9.0,
+          "mission_med": 0.0,
+          "mission_max": 18.0
+        },
+        "severe_minus_passive_b8": {
+          "mean": 0.7,
+          "mission_ci": [
+            -0.425,
+            2.05
+          ],
+          "n_missions": 40,
+          "neg_missions": 6,
+          "eq_missions": 26,
+          "pos_missions": 8,
+          "mission_min": -6.0,
+          "mission_med": 0.0,
+          "mission_max": 18.0
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -0.325,
+          "mission_ci": [
+            -1.35,
+            0.625
+          ],
+          "n_missions": 40,
+          "neg_missions": 13,
+          "eq_missions": 12,
+          "pos_missions": 15,
+          "mission_min": -10.0,
+          "mission_med": 0.0,
+          "mission_max": 5.0
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -1.025,
+          "mission_ci": [
+            -1.625,
+            -0.525
+          ],
+          "n_missions": 40,
+          "neg_missions": 14,
+          "eq_missions": 26,
+          "pos_missions": 0,
+          "mission_min": -8.0,
+          "mission_med": 0.0,
+          "mission_max": 0.0
+        },
+        "zero_send_pairs": 21,
+        "unequal_zero_send_old_b0": 14,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": 0.1,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": 0.7
+      },
+      "pcfa_makespan": {
+        "severe_mean": 264.9192,
+        "passive_b0_mean": 259.8962,
+        "passive_b8_mean": 285.9454,
+        "severe_ret_pct": 50.0,
+        "passive_b0_ret_pct": 55.0,
+        "passive_b8_ret_pct": 40.0,
+        "severe_contacts": 0.475,
+        "passive_b0_contacts": 1.475,
+        "passive_b8_contacts": 1.5,
+        "severe_minus_passive_b0": {
+          "mean": 5.0229,
+          "mission_ci": [
+            -38.6709,
+            47.9101
+          ],
+          "n_missions": 40,
+          "neg_missions": 16,
+          "eq_missions": 9,
+          "pos_missions": 15,
+          "mission_min": -224.3,
+          "mission_med": 0.0,
+          "mission_max": 214.35
+        },
+        "severe_minus_passive_b8": {
+          "mean": -21.0262,
+          "mission_ci": [
+            -49.5597,
+            6.0534
+          ],
+          "n_missions": 40,
+          "neg_missions": 10,
+          "eq_missions": 24,
+          "pos_missions": 6,
+          "mission_min": -224.3,
+          "mission_med": 0.0,
+          "mission_max": 174.017
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": 26.0492,
+          "mission_ci": [
+            -13.3319,
+            64.4504
+          ],
+          "n_missions": 40,
+          "neg_missions": 11,
+          "eq_missions": 12,
+          "pos_missions": 17,
+          "mission_min": -221.783,
+          "mission_med": 0.0,
+          "mission_max": 214.35
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -1.025,
+          "mission_ci": [
+            -1.625,
+            -0.525
+          ],
+          "n_missions": 40,
+          "neg_missions": 14,
+          "eq_missions": 26,
+          "pos_missions": 0,
+          "mission_min": -8.0,
+          "mission_med": 0.0,
+          "mission_max": 0.0
+        },
+        "zero_send_pairs": 21,
+        "unequal_zero_send_old_b0": 14,
+        "unequal_zero_send_new_b8": 0,
+        "old_zero_send_contrib": 30.6275,
+        "new_zero_send_contrib": 0.0,
+        "new_sent_contrib": -21.0263
+      }
+    },
+    "corridor": {
+      "tgsr_mixed_strict": {
+        "severe_mean": 290.2627,
+        "passive_b0_mean": 315.9806,
+        "passive_b8_mean": 319.7647,
+        "severe_ret_pct": 75.2,
+        "passive_b0_ret_pct": 56.4,
+        "passive_b8_ret_pct": 53.8,
+        "severe_contacts": 16.4,
+        "passive_b0_contacts": 31.882,
+        "passive_b8_contacts": 33.074,
+        "severe_minus_passive_b0": {
+          "mean": -25.7179,
+          "mission_ci": [
+            -31.6725,
+            -19.9654
+          ],
+          "n_missions": 100,
+          "neg_missions": 84,
+          "eq_missions": 1,
+          "pos_missions": 15,
+          "mission_min": -140.001,
+          "mission_med": -23.785,
+          "mission_max": 43.533,
+          "crossed_ci": [
+            -33.7905,
+            -17.5071
+          ],
+          "seed_means": [
+            -21.806,
+            -32.214,
+            -25.684,
+            -23.432,
+            -25.453
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "severe_minus_passive_b8": {
+          "mean": -29.502,
+          "mission_ci": [
+            -35.5176,
+            -23.6359
+          ],
+          "n_missions": 100,
+          "neg_missions": 87,
+          "eq_missions": 0,
+          "pos_missions": 13,
+          "mission_min": -125.389,
+          "mission_med": -28.109,
+          "mission_max": 39.036,
+          "crossed_ci": [
+            -39.573,
+            -20.4467
+          ],
+          "seed_means": [
+            -24.482,
+            -28.603,
+            -27.608,
+            -24.132,
+            -42.685
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": 3.7841,
+          "mission_ci": [
+            0.0175,
+            7.6296
+          ],
+          "n_missions": 100,
+          "neg_missions": 42,
+          "eq_missions": 3,
+          "pos_missions": 55,
+          "mission_min": -58.937,
+          "mission_med": 2.382,
+          "mission_max": 62.822,
+          "crossed_ci": [
+            -4.1495,
+            12.7411
+          ],
+          "seed_means": [
+            2.675,
+            -3.611,
+            1.924,
+            0.7,
+            17.232
+          ],
+          "neg_seeds": 1,
+          "pos_seeds": 4
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -16.674,
+          "mission_ci": [
+            -17.84,
+            -15.524
+          ],
+          "n_missions": 100,
+          "neg_missions": 100,
+          "eq_missions": 0,
+          "pos_missions": 0,
+          "mission_min": -34.4,
+          "mission_med": -16.5,
+          "mission_max": -1.0,
+          "crossed_ci": [
+            -18.242,
+            -15.13
+          ],
+          "seed_means": [
+            -17.31,
+            -17.45,
+            -16.28,
+            -16.03,
+            -16.3
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "tgsr_mixed": {
+        "severe_mean": 306.7753,
+        "passive_b0_mean": 330.4861,
+        "passive_b8_mean": 330.9561,
+        "severe_ret_pct": 64.0,
+        "passive_b0_ret_pct": 46.4,
+        "passive_b8_ret_pct": 44.4,
+        "severe_contacts": 17.788,
+        "passive_b0_contacts": 34.008,
+        "passive_b8_contacts": 34.298,
+        "severe_minus_passive_b0": {
+          "mean": -23.7108,
+          "mission_ci": [
+            -28.979,
+            -18.6519
+          ],
+          "n_missions": 100,
+          "neg_missions": 85,
+          "eq_missions": 1,
+          "pos_missions": 14,
+          "mission_min": -112.283,
+          "mission_med": -20.338,
+          "mission_max": 26.013,
+          "crossed_ci": [
+            -33.5854,
+            -14.5531
+          ],
+          "seed_means": [
+            -12.154,
+            -25.59,
+            -30.328,
+            -17.611,
+            -32.87
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "severe_minus_passive_b8": {
+          "mean": -24.1808,
+          "mission_ci": [
+            -29.255,
+            -19.3251
+          ],
+          "n_missions": 100,
+          "neg_missions": 88,
+          "eq_missions": 2,
+          "pos_missions": 10,
+          "mission_min": -108.861,
+          "mission_med": -19.196,
+          "mission_max": 26.297,
+          "crossed_ci": [
+            -34.5527,
+            -14.594
+          ],
+          "seed_means": [
+            -14.722,
+            -22.325,
+            -32.003,
+            -15.57,
+            -36.284
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": 0.47,
+          "mission_ci": [
+            -3.2736,
+            4.3372
+          ],
+          "n_missions": 100,
+          "neg_missions": 49,
+          "eq_missions": 3,
+          "pos_missions": 48,
+          "mission_min": -59.725,
+          "mission_med": 0.0,
+          "mission_max": 74.104,
+          "crossed_ci": [
+            -5.1036,
+            6.1533
+          ],
+          "seed_means": [
+            2.567,
+            -3.265,
+            1.675,
+            -2.042,
+            3.414
+          ],
+          "neg_seeds": 2,
+          "pos_seeds": 3
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -16.51,
+          "mission_ci": [
+            -17.732,
+            -15.28
+          ],
+          "n_missions": 100,
+          "neg_missions": 99,
+          "eq_missions": 0,
+          "pos_missions": 1,
+          "mission_min": -28.8,
+          "mission_med": -16.7,
+          "mission_max": 2.2,
+          "crossed_ci": [
+            -18.192,
+            -14.836
+          ],
+          "seed_means": [
+            -16.11,
+            -15.17,
+            -16.47,
+            -17.58,
+            -17.22
+          ],
+          "neg_seeds": 5,
+          "pos_seeds": 0
+        }
+      },
+      "pcfa": {
+        "severe_mean": 284.5764,
+        "passive_b0_mean": 315.7433,
+        "passive_b8_mean": 315.4519,
+        "severe_ret_pct": 76.0,
+        "passive_b0_ret_pct": 60.0,
+        "passive_b8_ret_pct": 58.0,
+        "severe_contacts": 15.89,
+        "passive_b0_contacts": 31.11,
+        "passive_b8_contacts": 31.82,
+        "severe_minus_passive_b0": {
+          "mean": -31.1669,
+          "mission_ci": [
+            -42.3335,
+            -20.2359
+          ],
+          "n_missions": 100,
+          "neg_missions": 63,
+          "eq_missions": 19,
+          "pos_missions": 18,
+          "mission_min": -150.822,
+          "mission_med": -16.509,
+          "mission_max": 135.178
+        },
+        "severe_minus_passive_b8": {
+          "mean": -30.8755,
+          "mission_ci": [
+            -42.614,
+            -19.3309
+          ],
+          "n_missions": 100,
+          "neg_missions": 62,
+          "eq_missions": 15,
+          "pos_missions": 23,
+          "mission_min": -162.129,
+          "mission_med": -30.969,
+          "mission_max": 99.795
+        },
+        "passive_b8_minus_passive_b0": {
+          "mean": -0.2914,
+          "mission_ci": [
+            -10.7778,
+            10.1915
+          ],
+          "n_missions": 100,
+          "neg_missions": 36,
+          "eq_missions": 22,
+          "pos_missions": 42,
+          "mission_min": -151.76,
+          "mission_med": 0.0,
+          "mission_max": 145.943
+        },
+        "contacts_severe_minus_passive_b8": {
+          "mean": -15.93,
+          "mission_ci": [
+            -17.96,
+            -13.89
+          ],
+          "n_missions": 100,
+          "neg_missions": 95,
+          "eq_missions": 2,
+          "pos_missions": 3,
+          "mission_min": -43.0,
+          "mission_med": -15.0,
+          "mission_max": 18.0
+        }
+      }
+    }
+  }
+}
